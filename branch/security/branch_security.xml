@@ -207,7 +207,7 @@
             <field name="name">Product Template Branch</field>
             <field name="model_id" ref="model_product_template"/>
             <field name="global" eval="True"/>
-            <field name="domain_force">[('branch_id','in',branch_ids)]</field>
+            <field name="domain_force">['|',('branch_id','=',False),('branch_id','in',branch_ids)]</field>
             <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
         </record>
 
@@ -223,7 +223,7 @@
             <field name="name">Product Product Branch</field>
             <field name="model_id" ref="product.model_product_product"/>
             <field name="global" eval="True"/>
-            <field name="domain_force">[('product_tmpl_id.branch_id','in',branch_ids)]</field>
+            <field name="domain_force">['|',('product_tmpl_id.branch_id','=',False),('product_tmpl_id.branch_id','in',branch_ids)]</field>
             <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
         </record>
 

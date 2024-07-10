@@ -5,6 +5,7 @@ from . import inherited_res_users
 from . import inherited_sale_order
 from . import inherited_stock_move
 from . import inherited_stock_picking
+from . import inherited_account_journal
 from . import inherited_account_move
 from . import inherited_account_payment
 from . import inherited_purchase_order

@@ -110,6 +110,7 @@ operating-Unit Operation for POS,operating-Unit Operation for Sales,operating-Un
         'views/inherited_product.xml',
         'views/inherited_partner.xml',
         'views/inherited_stock_quant_view.xml',
+        'views/inherited_account_journal.xml',
     ],
     'assets': {
         'web.assets_backend': [

@@ -1,0 +1,56 @@
+<odoo>
+
+    <record id="res_branch_view_form_sequence" model="ir.ui.view">
+        <field name="name">res.branch</field>
+        <field name="model">res.branch</field>
+        <field name="inherit_id" ref="branch.branch_res_branch_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="short_name" string="Short Name"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Sequence">
+                        <field name="branch_sequence_ids">
+                            <tree editable="bottom">
+                                <field name="type"/>
+
+                                <field name="sequence_id" required="0" readonly="1"/>
+                                <button name="create_branch_sequence" string="Set Sequence" type="object"
+                                        class="oe_highlight"/>
+                            </tree>
+                        </field>
+
+                    </page>
+
+
+                </notebook>
+
+
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="sale_order_separation_sequence_view_form_1" model="ir.ui.view">
+        <field name="name">sale_order.separation_sequence.view_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="order_reference" readonly="1"/>
+                <field name="quotation_reference" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_form_seq" model="ir.ui.view">
+        <field name="name">purchase.order</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="order_reference" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

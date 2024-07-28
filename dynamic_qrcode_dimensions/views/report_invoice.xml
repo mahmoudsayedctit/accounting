@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="qrcode_dimensions" inherit_id="l10n_sa.arabic_english_invoice">
+        <xpath expr="//img[@t-if='o.l10n_sa_qr_code_str']" position="replace">
+            <img t-if="o.l10n_sa_qr_code_str"
+                 style="display:block;"
+                 t-att-style="'height:' + str(o.company_id.qr_height) + 'px;width:' + str(o.company_id.qr_width) + 'px;'"
+                 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str))"/>
+        </xpath>
+    </template>
+
+</odoo>

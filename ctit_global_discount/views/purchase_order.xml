@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="purchase_order_form_ctit_global_disc" model="ir.ui.view">
+            <field name="name">purchase.order.global.discount</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/notebook/page[1]/group" position="before">
+                    <div class="ks_container">
+                        <group>
+                            <group>
+                                <field name="global_discount_type" />
+                                <field name="global_discount_percent" invisible="global_discount_type != 'percent'" />
+                                <field name="global_discount_amount" invisible="global_discount_type != 'amount'" />
+                            </group>
+                            <group>
+
+                            </group>
+                        </group>
+                    </div>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

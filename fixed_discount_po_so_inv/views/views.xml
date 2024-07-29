@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="fixed_discount_po_so_inv.list">
+      <field name="name">fixed_discount_po_so_inv list</field>
+      <field name="model">fixed_discount_po_so_inv.fixed_discount_po_so_inv</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="fixed_discount_po_so_inv.action_window">
+      <field name="name">fixed_discount_po_so_inv window</field>
+      <field name="res_model">fixed_discount_po_so_inv.fixed_discount_po_so_inv</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="fixed_discount_po_so_inv.action_server">
+      <field name="name">fixed_discount_po_so_inv server</field>
+      <field name="model_id" ref="model_fixed_discount_po_so_inv_fixed_discount_po_so_inv"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="fixed_discount_po_so_inv" id="fixed_discount_po_so_inv.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="fixed_discount_po_so_inv.menu_1" parent="fixed_discount_po_so_inv.menu_root"/>
+    <menuitem name="Menu 2" id="fixed_discount_po_so_inv.menu_2" parent="fixed_discount_po_so_inv.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="fixed_discount_po_so_inv.menu_1_list" parent="fixed_discount_po_so_inv.menu_1"
+              action="fixed_discount_po_so_inv.action_window"/>
+    <menuitem name="Server to list" id="fixed_discount_po_so_inv" parent="fixed_discount_po_so_inv.menu_2"
+              action="fixed_discount_po_so_inv.action_server"/>
+-->
+  </data>
+</odoo>

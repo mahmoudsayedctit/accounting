@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+
+    <!-- actions opening views on models -->
+
+
+    <!-- server action to the one above -->
+
+
+    <!-- Top menu item -->
+
+    <!-- menu categories -->
+
+    <!-- actions -->
+
+  </data>
+</odoo>

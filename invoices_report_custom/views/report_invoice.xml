@@ -3,9 +3,11 @@
     <data>
 
         <template id="arabic_english_invoice" inherit_id="l10n_gcc_invoice.arabic_english_invoice">
-            <xpath expr="//div[@id='informations']" position="after">
 
-            </xpath>
+<!--            <xpath expr="//t[@t-call='web.SearchPanel.Small']" position="attributes"> -->
+<!--                    <t t-call="invoices_report_custom.biladi_custom_header_footer_invoice"/>-->
+<!--            </xpath>-->
+
             <xpath expr="//t[@t-set='address']" position="before">
                 <t t-call="invoices_report_custom.biladi_custom_header_footer_invoice"/>
             </xpath>
@@ -15,17 +17,18 @@
                     <div style="width:100%;" class="row">
                         <div style="width:60%; border-radius: 8px;margin:5px; border: 1px solid black;" class="row">
                             <div style="width:40%;margin-top:60px;margin-left:5px">
+                                <t t-set="print_date" t-value="datetime.datetime.now().strftime('%m/%d - %H:%M:%S')"/>
                                 <div style="width:100%;" class="row">
                                     <div style="width:50%;">
                                         <span>Remarks :</span>
                                     </div>
                                     <div style=" width:50%;border: 1px solid black;">
-                                        <span>hhhhhhh</span>
+                                        <span></span>
                                     </div>
                                 </div>
                                 <div style="width:100%;border: 1px solid black;margin-top:5px" class="row">
-                                    <div style="width:75%">
-                                        <span>kkkkkk</span>
+                                    <div style="width:75%;margin-left:5px">
+                                        <span t-out="print_date">02/15 - 9:80:45</span>
                                     </div>
                                     <div style="width:25%;" class="text-right" dir="rtl">
                                         <span>
@@ -34,12 +37,13 @@
                                     </div>
                                 </div>
                             </div>
-                            <div style="width:40%;margin-top:60px;margin-left:5px" class="text-center">
-                                <div style="width:100%;" class="row">
+                            <div t-if="o.quotation_type == 'credit' " style="width:40%;margin-top:60px;margin-left:5px"
+                                 class="text-center">
+                                <div style="width:100%;" class="text-center">
                                     <span>الرصيد حتي هذه الفاتورة</span>
                                 </div>
-                                <div style="width:100%;border: 1px solid black;margin-top:5px" class="row">
-                                    <span>kkkkkk</span>
+                                <div style="width:100%;border: 1px solid black;margin-top:5px" class="text-center">
+                                    <span t-field="o.partner_id.credit"/>
                                 </div>
                             </div>
                         </div>
@@ -48,52 +52,47 @@
                             <div class="row">
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
                                      dir="rtl">
-                                    <span>الاجمالي</span>
-
+                                    <span style="margin-right:5px">الاجمالي</span>
+                                </div>
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
+                                    <span style="margin-left:5px"><span t-esc="o.amount_total"/></span>
+                                </div>
+                            </div>
+                            <div class="row" t-if="o.amount_discount">
+                                <div  style="width:50%; border: 1px solid black; border-radius: 8px;margin-right:5px" class="text-right"
+                                     dir="rtl">
+                                    <span style="margin-right:5px">الخصم</span>
                                 </div>
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span>rrrrrrrr</span>
+                                    <span style="margin-left:5px"><span t-esc="o.amount_discount"/></span>
+                                </div>
+                            </div>
+                            <div t-if="o.amount_discount" class="row">
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
+                                     dir="rtl">
+                                    <span style="margin-right:5px">الاجمالي بعد الخصم</span>
+                                </div>
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                    <span style="margin-left:5px"><span t-esc="o.amount_total - o.amount_discount"/></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
+                                     dir="rtl">
+                                    <span style="margin-right:5px">ضريبة القيمة المضافة</span>
+                                </div>
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                    <span></span>
 
                                 </div>
                             </div>
                             <div class="row">
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
                                      dir="rtl">
-                                    <span>الخصم</span>
+                                    <span style="margin-right:5px">الصافي</span>
                                 </div>
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span>qqqqqqq</span>
-
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
-                                     dir="rtl">
-                                    <span>الاجمالي بعد الخصم</span>
-
-                                </div>
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span>lllllll</span>
-
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
-                                     dir="rtl">
-                                    <span>ضريبة القيمة المضافة</span>
-                                </div>
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span>]]]]]]]</span>
-
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
-                                     dir="rtl">
-                                    <span>الصافي</span>
-                                </div>
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span>]]]]]]]</span>
+                                    <span style="margin-left:5px"><span t-esc="o.amount_residual"/></span>
                                 </div>
                             </div>
                         </div>
@@ -119,66 +118,65 @@
 
                 </table>
             </xpath>
-
         </template>
 
         <template id="biladi_custom_header_footer_invoice">
-            <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px" class="row">
-
-                <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" class="text-left">
-                    <div class="row" style=";margin-left:5px">
-                        <span style="font-size:20px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
-                            <span style="font-size:30px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
-                                Biladi
+                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
+                     class="row">
+                    <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" class="text-left">
+                        <div class="row" style=";margin-left:5px">
+                            <span style="font-size:20px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
+                                <span style="font-size:30px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
+                                    Biladi
+                                </span>
+                                Almutamayyizah Commercial Co.
                             </span>
-                            Almutamayyizah Commercial Co.
-                        </span>
+                        </div>
+                        <div class="row" style=";margin-left:25px">
+                            <span>Jeddah - Al-Balad – Infront Of S.T.C Bldg</span>
+                        </div>
+                        <div class="row" style=";margin-left:55px">
+                            <span>Tel: 6485151 - 6482323</span>
+                        </div>
+                        <div class="row" style=";margin-left:55px">
+                            <span>Mob:0507154915 - 0548312847</span>
+                        </div>
+                        <div class="row" style=";margin-left:75px">
+                            <span>CR:4030189861</span>
+                        </div>
+                        <div class="row" style=";margin-left:35px">
+                            <span>VAT :311239413100003</span>
+                        </div>
                     </div>
-                    <div class="row" style=";margin-left:25px">
-                        <span>Jeddah - Al-Balad – Infront Of S.T.C Bldg</span>
-                    </div>
-                    <div class="row" style=";margin-left:55px">
-                        <span>Tel: 6485151 - 6482323</span>
-                    </div>
-                    <div class="row" style=";margin-left:55px">
-                        <span>Mob:0507154915 - 0548312847</span>
-                    </div>
-                    <div class="row" style=";margin-left:75px">
-                        <span>CR:4030189861</span>
-                    </div>
-                    <div class="row" style=";margin-left:35px">
-                        <span>VAT :311239413100003</span>
+
+                    <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" dir="rtl" class="text-right">
+                        <div class="row" style=";margin-right:5px">
+                            <span style="font-size:20px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
+                                شركة
+                                <span style="font-size:30px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
+                                    بلادي
+                                </span>
+                                المتميزة التجارية
+                            </span>
+                        </div>
+                        <div class="row" style=";margin-right:25px">
+                            <span>جدة – البلد – خلف مبني الاتصالات</span>
+                        </div>
+                        <div class="row" style=";margin-right:55px">
+                            <span>تلفون : ٦٤٨٢٣٢٣- ٦٤٨٥١٥١</span>
+                        </div>
+                        <div class="row" style=";margin-right:25px">
+                            <span>جوال : ٠٥٤٨٣١٢٨٤٧ - ٠٥٠٧١٥٤٩١٥</span>
+                        </div>
+                        <div class="row" style=";margin-right:75px">
+                            <span>س.ت : ٤٠٣٠١٨٩٨٦١</span>
+                        </div>
+                        <div class="row" style=";margin-right:20px">
+                            <span>الرقم الضريبي :٣١١٢٣٩٤١٣١٠٠٠٠٣</span>
+                        </div>
                     </div>
                 </div>
 
-                <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" dir="rtl" class="text-right">
-                    <div class="row" style=";margin-right:5px">
-                        <span style="font-size:20px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
-                            شركة
-                            <span style="font-size:30px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
-                                بلادي
-                            </span>
-                            المتميزة التجارية
-                        </span>
-                    </div>
-                    <div class="row" style=";margin-right:25px">
-                        <span>جدة – البلد – خلف مبني الاتصالات</span>
-                    </div>
-                    <div class="row" style=";margin-right:55px">
-                        <span>تلفون : ٦٤٨٢٣٢٣- ٦٤٨٥١٥١</span>
-                    </div>
-                    <div class="row" style=";margin-right:25px">
-                        <span>جوال : ٠٥٤٨٣١٢٨٤٧ - ٠٥٠٧١٥٤٩١٥</span>
-                    </div>
-                    <div class="row" style=";margin-right:75px">
-                        <span>س.ت : ٤٠٣٠١٨٩٨٦١</span>
-                    </div>
-                    <div class="row" style=";margin-right:20px">
-                        <span>الرقم الضريبي :٣١١٢٣٩٤١٣١٠٠٠٠٣</span>
-                    </div>
-                </div>
-
-            </div>
             <div class="footer" style="font-size:16px">
                 <hr/>
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"

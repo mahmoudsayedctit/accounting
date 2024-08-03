@@ -5,10 +5,10 @@
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
                      class="row">
-                    <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" class="text-left">
+                    <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
-                                <span style="font-size:25px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
+                            <span style="font-size:18px;font-weight:600;color: #0000;">
+                                <span style="font-size:25px;font-weight:600;color:red;">
                                     Biladi
                                 </span>
                                 Almutamayyizah Commercial Co.
@@ -31,12 +31,12 @@
                         </div>
                     </div>
 
-                    <div style="width:50%;font-family:Almarai-Bold;margin:5px 0px 5px 0px" dir="rtl"
+                    <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;font-family:Verdana, Arial,Times New Roman;">
+                            <span style="font-size:18px;font-weight:600;color: #0000;">
                                 شركة
-                                <span style="font-size:25px;font-weight:600;color:red;font-family:Verdana, Arial,Times New Roman;">
+                                <span style="font-size:25px;font-weight:600;color:red;">
                                     بلادي
                                 </span>
                                 المتميزة التجارية
@@ -76,11 +76,11 @@
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">
 
-                    <div style="width:60%;font-family:Almarai-Bold;margin:5px 0px 5px 25px" class="text-left">
+                    <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
                         <span style="color: white;">NCB بنك الاهلي</span>
                     </div>
 
-                    <div style="width:40%;font-family:Almarai-Bold;margin:5px 0px 0px 30px " class="text-right">
+                    <div style="width:40%;margin:5px 0px 0px 30px " class="text-right">
                         <span style="color: white;">مصرف الراجحي AL Rajhi Bank</span>
                     </div>
 
@@ -88,11 +88,11 @@
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
                      class="row">
 
-                    <div style="width:70%;font-family:Almarai-Bold;margin:5px 0px 5px 15px" class="text-left">
+                    <div style="width:70%;margin:5px 0px 5px 15px" class="text-left">
                         <span>12555039000109</span>
                     </div>
 
-                    <div style="width:30%;font-family:Almarai-Bold;margin:5px 0px 0px 30px " class="text-right">
+                    <div style="width:30%;margin:5px 0px 0px 30px " class="text-right">
                         <span>391608010085501</span>
                     </div>
 

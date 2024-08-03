@@ -60,6 +60,8 @@
             <field name="model_id" ref="model_sale_order"/>
             <field name="global" eval="True"/>
             <field name="domain_force">[('branch_id','=',user.branch_id.id)]</field>
+            	
+            <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
 
         </record>
 

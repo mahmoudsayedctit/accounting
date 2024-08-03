@@ -55,6 +55,14 @@
             <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
         </record>
 
+        <record id="sale_order_see_branch_orders" model="ir.rule">
+            <field name="name">Branch Orders</field>
+            <field name="model_id" ref="model_sale_order"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('branch_id','=',user.branch_id.id)]</field>
+
+        </record>
+
         <record id="sale_order_all_manager" model="ir.rule">
             <field name="name">All Orders</field>
             <field ref="model_sale_order" name="model_id"/>

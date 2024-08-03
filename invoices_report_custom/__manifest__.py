@@ -22,7 +22,7 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-        'views/tax_invoice.xml',
+        # 'views/tax_invoice.xml',
         'views/report_invoice.xml',
     ],
 

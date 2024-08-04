@@ -3,7 +3,7 @@
     <data>
         <template id="custom_external_layout_standard">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
+                <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
@@ -63,7 +63,7 @@
             <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
                  t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
                  t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
-                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                 t-att-data-oe-lang="'en_US'">
                 <div class="pt-5">
                     <!-- This div ensures that the address is not cropped by the header. -->
                     <t t-call="web.address_layout"/>
@@ -71,7 +71,7 @@
                 <t t-out="0"/>
             </div>
 
-            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div dir="ltr" t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
                 <hr/>
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">
@@ -126,7 +126,7 @@
         </template>
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
+                <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
@@ -186,7 +186,7 @@
             <div t-attf-class="article o_report_layout_boxed o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
                  t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
                  t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
-                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                 t-att-data-oe-lang="'en_US'">
                 <div class="pt-5">
                     <!-- This div ensures that the address is not cropped by the header. -->
                     <t t-call="web.address_layout"/>
@@ -194,7 +194,7 @@
                 <t t-out="0"/>
             </div>
 
-            <div t-attf-class="footer o_company_#{company.id}_layout">
+            <div dir="ltr" t-attf-class="footer o_company_#{company.id}_layout">
                 <hr/>
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">

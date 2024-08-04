@@ -447,6 +447,33 @@
                                             </div>
                                         </t>
                                     </t>
+<!--
+                                    <t t-if="print_with_payments">
+                                        <t>
+                                            <t t-set="payments_vals"
+                                               t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
+                                            <t t-foreach="payments_vals" t-as="payment_vals">
+                                                <tr class="border-black o_total">
+                                                    <td>
+                                                        <i class="row">
+                                                            <div class="col-7 oe_form_field oe_payment_label">
+                                                                Paid on/دفعت في:
+                                                            </div>
+                                                            <div class="col-5 ps-0 oe_form_field oe_payment_label">
+                                                                <t t-out="payment_vals['date']"/>
+                                                            </div>
+                                                        </i>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <span t-out="payment_vals['amount']"
+                                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </t>
+-->
+
                                 </div>
                             </div>
                             <div class="row">

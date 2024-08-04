@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <record id="paperformat_tax_invoice" model="report.paperformat">
+            <field name="name">Invoice Reports Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">44</field>
+            <field name="margin_bottom">32</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">44</field>
+            <field name="dpi">90</field>
+        </record>
+        <record id="account.account_invoices" model="ir.actions.report">
+            <field name="paperformat_id" ref="invoices_report_custom.paperformat_tax_invoice"/>
+        </record>
+        <record id="account.account_invoices_without_payment" model="ir.actions.report">
+            <field name="paperformat_id" ref="invoices_report_custom.paperformat_tax_invoice"/>
+        </record>
+
         <template id="custom_external_layout_standard">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div style="height:10px;width:100%;"></div>
                 <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
@@ -126,7 +147,9 @@
         </template>
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
+                <div style="height:10px;width:100%;">
+                </div>
+                <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
@@ -447,32 +470,32 @@
                                             </div>
                                         </t>
                                     </t>
-<!--
-                                    <t t-if="print_with_payments">
-                                        <t>
-                                            <t t-set="payments_vals"
-                                               t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
-                                            <t t-foreach="payments_vals" t-as="payment_vals">
-                                                <tr class="border-black o_total">
-                                                    <td>
-                                                        <i class="row">
-                                                            <div class="col-7 oe_form_field oe_payment_label">
-                                                                Paid on/دفعت في:
-                                                            </div>
-                                                            <div class="col-5 ps-0 oe_form_field oe_payment_label">
-                                                                <t t-out="payment_vals['date']"/>
-                                                            </div>
-                                                        </i>
-                                                    </td>
-                                                    <td class="text-end">
-                                                        <span t-out="payment_vals['amount']"
-                                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                                    </td>
-                                                </tr>
-                                            </t>
-                                        </t>
-                                    </t>
--->
+                                    <!--
+                                                                        <t t-if="print_with_payments">
+                                                                            <t>
+                                                                                <t t-set="payments_vals"
+                                                                                   t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
+                                                                                <t t-foreach="payments_vals" t-as="payment_vals">
+                                                                                    <tr class="border-black o_total">
+                                                                                        <td>
+                                                                                            <i class="row">
+                                                                                                <div class="col-7 oe_form_field oe_payment_label">
+                                                                                                    Paid on/دفعت في:
+                                                                                                </div>
+                                                                                                <div class="col-5 ps-0 oe_form_field oe_payment_label">
+                                                                                                    <t t-out="payment_vals['date']"/>
+                                                                                                </div>
+                                                                                            </i>
+                                                                                        </td>
+                                                                                        <td class="text-end">
+                                                                                            <span t-out="payment_vals['amount']"
+                                                                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </t>
+                                                                            </t>
+                                                                        </t>
+                                    -->
 
                                 </div>
                             </div>
@@ -495,7 +518,9 @@
                             <span>only :</span>
                         </div>
                         <div style="width:80%;" class="text-center">
-                            <small class="text-muted lh-sm"><span t-field="o.amount_total_words">Thirty one dollar and Five cents</span></small>
+                            <small class="text-muted lh-sm">
+                                <span t-field="o.amount_total_words">Thirty one dollar and Five cents</span>
+                            </small>
                         </div>
 
                         <div class="text-center" style="width:10%;margin-right:5px" dir="rtl">

@@ -377,11 +377,11 @@
                             <div class="row">
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
                                      dir="rtl">
-                                    <span style="margin-right:5px">الاجمالي</span>
+                                    <span style="margin-right:5px">المبلغ قبل الضريبة</span>
                                 </div>
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
                                     <span style="margin-left:5px">
-                                        <span t-esc="o.amount_total"/>
+                                        <span t-esc="current_subtotal"/>
                                     </span>
                                 </div>
                             </div>
@@ -405,17 +405,6 @@
                                 <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                     <span style="margin-left:5px">
                                         <span t-esc="o.amount_total - o.amount_discount"/>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;" class="text-right"
-                                     dir="rtl">
-                                    <span style="margin-right:5px">الصافي</span>
-                                </div>
-                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                    <span style="margin-left:5px">
-                                        <span t-esc="o.amount_residual"/>
                                     </span>
                                 </div>
                             </div>
@@ -458,43 +447,31 @@
                                             </div>
                                         </t>
                                     </t>
-                                    <t t-if="print_with_payments">
-                                        <t t-if="o.payment_state != 'invoicing_legacy'">
-                                            <t t-set="payments_vals"
-                                               t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
-                                            <t t-foreach="payments_vals" t-as="payment_vals">
-                                                <tr class="border-black o_total">
-                                                    <td>
-                                                        <i class="row">
-                                                            <div class="col-7 oe_form_field oe_payment_label">
-                                                                Paid on/دفعت في:
-                                                            </div>
-                                                            <div class="col-5 ps-0 oe_form_field oe_payment_label">
-                                                                <t t-out="payment_vals['date']"/>
-                                                            </div>
-                                                        </i>
-                                                    </td>
-                                                    <td class="text-end">
-                                                        <span t-out="payment_vals['amount']"
-                                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                                    </td>
-                                                </tr>
-                                            </t>
-                                        </t>
-                                    </t>
-
                                 </div>
-
                             </div>
-
+                            <div class="row">
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;"
+                                     class="text-right"
+                                     dir="rtl">
+                                    <span style="margin-right:5px">الصافي</span>
+                                </div>
+                                <div style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                    <span style="margin-left:5px">
+                                        <span t-esc="o.amount_total"/>
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div style="width:60%; border-radius: 8px;margin:5px; border: 1px solid black;" class="row">
-                        <div style="width:60%;margin-left:5px" class="text-left">
+                        <div class="text-center" style="width:10%;margin-left:5px">
                             <span>only :</span>
                         </div>
+                        <div style="width:80%;" class="text-center">
+                            <small class="text-muted lh-sm"><span t-field="o.amount_total_words">Thirty one dollar and Five cents</span></small>
+                        </div>
 
-                        <div style="width:40%;margin-left:60px" class="text-center" dir="rtl">
+                        <div class="text-center" style="width:10%;margin-right:5px" dir="rtl">
                             <span>فقط :</span>
                         </div>
                     </div>

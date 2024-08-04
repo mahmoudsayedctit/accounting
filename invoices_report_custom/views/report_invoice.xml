@@ -126,14 +126,6 @@
         </template>
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div class="o_boxed_header">
-                    <div class="row mb8">
-                        <div class="col-6 text-end mb4">
-                            <div class="mt0 h4" t-field="company.report_header"/>
-                        </div>
-                    </div>
-                </div>
-
                 <div style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
@@ -202,7 +194,7 @@
                 <t t-out="0"/>
             </div>
 
-            <div t-attf-class="footer o_boxed_footer o_company_#{company.id}_layout">
+            <div t-attf-class="footer o_company_#{company.id}_layout">
                 <hr/>
                 <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">

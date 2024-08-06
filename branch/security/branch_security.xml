@@ -41,12 +41,52 @@
             <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
         </record>
 
+        <record id="sale.account_invoice_line_rule_see_personal" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="sale.account_invoice_line_rule_see_all" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="sale.account_invoice_report_rule_see_personal" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="sale.account_invoice_report_rule_see_all" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="sale.account_invoice_rule_see_personal" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="sale.account_invoice_rule_see_all" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_line_see_all" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_line_rule_group_readonly" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_line_rule_group_invoice" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_see_all" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_rule_group_readonly" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="account.account_move_rule_group_invoice" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="purchase.purchase_user_account_move_rule" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+
+
         <record id="sale.sale_order_personal_rule" model="ir.rule">
             <field name="name">Personal Orders</field>
             <field ref="model_sale_order" name="model_id"/>
             <field name="domain_force">['|','&amp;','|',('branch_id','in',branch_ids),('branch_id','=',False),('user_id','=',user.id),('user_id','=',False)]</field>
             <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
-            <field name="active" eval="False"/>
         </record>
 
         <record id="sale.sale_order_see_all" model="ir.rule">
@@ -54,32 +94,48 @@
             <field ref="model_sale_order" name="model_id"/>
             <field name="domain_force">['|',('branch_id','=',False),('branch_id','in',user.branch_ids.ids)]</field>
             <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
-            <field name="active" eval="False"/>
         </record>
-<!--        <record id="sale.sale_order_see_all" model="ir.rule">-->
 
-<!--        </record>-->
 
-        <record id="sale_order_see_branch_orders" model="ir.rule">
-            <field name="name">Branch Orders</field>
-            <field name="model_id" ref="model_sale_order"/>
-            <field name="global" eval="True"/>
-            <field name="domain_force">[('branch_id','=',user.branch_id.id)]</field>
-            <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
+        <record id="sale_order_branch_manager" model="ir.rule">
+            <field name="name">All Orders</field>
+            <field ref="model_sale_order" name="model_id"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('group_branch_user_manager'))]"/>
         </record>
-        <record id="sale_order_see_branch_orders_manager" model="ir.rule">
-            <field name="name">Manager Branch Orders</field>
-            <field name="model_id" ref="model_sale_order"/>
+        <record id="account_move_branch_manager_rule" model="ir.rule">
+            <field name="name">Account Move Branch Manager</field>
+            <field name="model_id" ref="model_account_move"/>
             <field name="global" eval="True"/>
             <field name="domain_force">[(1,'=',1)]</field>
             <field name="groups" eval="[(4, ref('branch.group_branch_user_manager'))]"/>
         </record>
 
-        <record id="sale_order_all_manager" model="ir.rule">
-            <field name="name">All Orders</field>
-            <field ref="model_sale_order" name="model_id"/>
+
+        <record id="account_move_branch_rule" model="ir.rule">
+            <field name="name">Account Move Branch</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('branch_id','=',False),('branch_id','in',user.branch_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
+        </record>
+
+
+        <record id="account_move_line_branch_manager_rule" model="ir.rule">
+            <field name="name">Account Move Line Branch Manager</field>
+            <field name="model_id" ref="model_account_move_line"/>
+            <field name="global" eval="True"/>
             <field name="domain_force">[(1,'=',1)]</field>
-            <field name="groups" eval="[(4,ref('sales_team.group_sale_manager'))]"/>
+            <field name="groups" eval="[(4, ref('branch.group_branch_user_manager'))]"/>
+        </record>
+
+
+        <record id="account_move_line_branch_rule" model="ir.rule">
+            <field name="name">Account Move Line Branch</field>
+            <field name="model_id" ref="model_account_move_line"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('branch_id','=',False),('branch_id','in',user.branch_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
         </record>
 
 
@@ -243,7 +299,9 @@
             <field name="name">Product Product Branch</field>
             <field name="model_id" ref="product.model_product_product"/>
             <field name="global" eval="True"/>
-            <field name="domain_force">['|',('product_tmpl_id.branch_id','=',False),('product_tmpl_id.branch_id','in',user.branch_ids.ids)]</field>
+            <field name="domain_force">
+                ['|',('product_tmpl_id.branch_id','=',False),('product_tmpl_id.branch_id','in',user.branch_ids.ids)]
+            </field>
             <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
         </record>
 

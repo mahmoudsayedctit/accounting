@@ -5,8 +5,8 @@
         <template id="custom_external_layout_standard">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o.sudo().branch_id.with_context(lang='ar_001')"/>
+                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
+                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
                 </div>
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
@@ -21,19 +21,19 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-left:25px">
-                            <span t-esc="branch.address"/>
+                            <span t-esc="branch and branch.address"/>
                         </div>
                         <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch.telephone"/>
+                            <span t-esc="branch and branch.telephone"/>
                         </div>
                         <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch.mobile"/>
+                            <span t-esc="branch and branch.mobile"/>
                         </div>
                         <div class="row" style=";margin-left:75px">
-                            <span t-esc="branch.cr"/>
+                            <span t-esc="branch and branch.cr"/>
                         </div>
                         <div class="row" style=";margin-left:35px">
-                            <span t-esc="branch.vat"/>
+                            <span t-esc="branch and branch.vat"/>
                         </div>
                     </div>
 
@@ -49,19 +49,19 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch.address"/>
+                            <span t-esc="ar_branch and ar_branch.address"/>
                         </div>
                         <div class="row" style=";margin-right:55px">
-                            <span t-esc="ar_branch.telephone"/>
+                            <span t-esc="ar_branch and ar_branch.telephone"/>
                         </div>
                         <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch.mobile"/>
+                            <span t-esc="ar_branch and ar_branch.mobile"/>
                         </div>
                         <div class="row" style=";margin-right:75px">
-                            <span t-esc="ar_branch.cr"/>
+                            <span t-esc="ar_branch and ar_branch.cr"/>
                         </div>
                         <div class="row" style=";margin-right:20px">
-                            <span t-esc="ar_branch.vat"/>
+                            <span t-esc="ar_branch and ar_branch.vat"/>
                         </div>
                     </div>
                 </div>
@@ -133,8 +133,8 @@
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o.sudo().branch_id.with_context(lang='ar_001')"/>
+                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
+                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
                 </div>
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
@@ -149,19 +149,19 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-left:25px">
-                            <span t-esc="branch.address"/>
+                            <span t-esc="branch and branch.address"/>
                         </div>
                         <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch.telephone"/>
+                            <span t-esc="branch and branch.telephone"/>
                         </div>
                         <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch.mobile"/>
+                            <span t-esc="branch and branch.mobile"/>
                         </div>
                         <div class="row" style=";margin-left:75px">
-                            <span t-esc="branch.cr"/>
+                            <span t-esc="branch and branch.cr"/>
                         </div>
                         <div class="row" style=";margin-left:35px">
-                            <span t-esc="branch.vat"/>
+                            <span t-esc="branch and branch.vat"/>
                         </div>
                     </div>
 
@@ -177,19 +177,19 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch.address"/>
+                            <span t-esc="ar_branch and ar_branch.address"/>
                         </div>
                         <div class="row" style=";margin-right:55px">
-                            <span t-esc="ar_branch.telephone"/>
+                            <span t-esc="ar_branch and ar_branch.telephone"/>
                         </div>
                         <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch.mobile"/>
+                            <span t-esc="ar_branch and ar_branch.mobile"/>
                         </div>
                         <div class="row" style=";margin-right:75px">
-                            <span t-esc="ar_branch.cr"/>
+                            <span t-esc="ar_branch and ar_branch.cr"/>
                         </div>
                         <div class="row" style=";margin-right:20px">
-                            <span t-esc="ar_branch.vat"/>
+                            <span t-esc="ar_branch and ar_branch.vat"/>
                         </div>
                     </div>
                 </div>

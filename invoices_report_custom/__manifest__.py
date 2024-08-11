@@ -18,10 +18,12 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','account','l10n_gcc_invoice',],
+    'depends': ['base','account','l10n_gcc_invoice','branch'],
 
     # always loaded
     'data': [
+        'views/branch.xml',
+        'views/custom_header_footer.xml',
         'views/report_invoice.xml',
     ],
 

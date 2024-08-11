@@ -149,7 +149,8 @@
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
                 </div>
-                <div dir="ltr" style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
+                <div dir="ltr"
+                     style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
@@ -274,6 +275,30 @@
         <template id="arabic_english_invoice" inherit_id="l10n_gcc_invoice.arabic_english_invoice">
             <xpath expr="//th[@name='th_taxes']" position="replace">
             </xpath>
+            <xpath expr="//div[hasclass('col-4')]//span[@t-if=&quot;o.move_type == &apos;out_invoice&apos; and o.state == &apos;posted&apos;&quot;]"
+                   position="replace">
+                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                    <t t-if="o.partner_id.vat">
+                        Tax Invoice
+                    </t>
+                    <t t-else="">
+                        Simplified Tax Invoice
+                    </t>
+                </span>
+            </xpath>
+            <xpath expr="//div[hasclass('col-4')][3]//span[@t-if=&quot;o.move_type == &apos;out_invoice&apos; and o.state == &apos;posted&apos;&quot;]"
+                   position="replace">
+                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                    <t t-if="o.partner_id.vat">
+                        فاتورة ضريبية
+                    </t>
+                    <t t-else="">
+                        فاتورة ضريبية مبسطة
+                    </t>
+                </span>
+            </xpath>
+
+
             <xpath expr="//t[@t-foreach='lines']" position="replace">
                 <t t-set="remarks" t-value="0"/>
                 <t t-foreach="lines" t-as="line">
@@ -527,13 +552,20 @@
                             <span>فقط :</span>
                         </div>
                     </div>
+                    <t t-set="o_ar" t-value="o.with_context(dict(o._context,lang='ar_001'))"/>
                     <div style="width:100%;" class="row">
                         <div style="width:50%;">
-                            <span>Recieved By : ................................................ : المستلم</span>
+                            <span>Recieved By : .......................... : المستلم</span>
                         </div>
-                        <div style="width:50%;" class="text-right" dir="rtl">
-                            <span>البائع : ...................................</span>
-                            <span>.............................. : Sales Man</span>
+                        <div style="width:50%;" class="text-center">
+                            <span style="width:10%;margin-left:50px">
+                                Sales Man :
+                            </span>
+                            <span style="width:30%;margin-left:50px" t-esc="o.user_id.name"/>
+
+                            <span style="margin-left:50px" class="text-right" dir="rtl">
+                                 البائع :
+                            </span>
                         </div>
                     </div>
 

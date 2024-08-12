@@ -21,7 +21,6 @@
         </xpath>
 
         <xpath expr="//table[@name='invoices']" position="after">
-
             <table class="table table-sm" width="100%" style="height:50px">
                 <tr>
 
@@ -34,10 +33,7 @@
 
                 </tr>
             </table>
-
         </xpath>
-
-
 
     </template>
 </odoo>

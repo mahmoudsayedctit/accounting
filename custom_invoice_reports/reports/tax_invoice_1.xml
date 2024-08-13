@@ -2,8 +2,8 @@
 <odoo>
     <data>
 
-        <record id="paperformat_roya_new_tax_invoice" model="report.paperformat">
-            <field name="name">Roya New Format</field>
+        <record id="paperformat_custom_new_tax_invoice" model="report.paperformat">
+            <field name="name">custom New Format</field>
             <field name="default" eval="True"/>
             <field name="orientation">Portrait</field>
             <field name="format">A4</field>
@@ -15,15 +15,18 @@
             <field name="header_spacing">60</field>
             <field name="dpi">95</field>
         </record>
-
-        <report
-                id="new_roya_report"
-                model="account.move"
-                string="New Tax Invoice"
-                name="roya_new_reports.roya_new_invoice_template_id"
-                file="roya_new_reports.roya_new_invoice_template_id"
-                paperformat="roya_new_reports.paperformat_roya_new_tax_invoice"
-                report_type="qweb-pdf"/>
+        <record id="new_custom_report" model="ir.actions.report">
+            <field name="name">Tax Invoice 1</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">custom_invoice_reports.custom_new_invoice_template_id</field>
+            <field name="report_file">custom_invoice_reports.custom_new_invoice_template_id</field>
+            <field name="paperformat_id" ref="custom_invoice_reports.paperformat_custom_new_tax_invoice"/>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
 
         <template id="custom_minimal_layout" inherit_id="web.minimal_layout">
             <xpath expr="//body" position="replace">
@@ -36,7 +39,7 @@
                 </body>
             </xpath>
         </template>
-        <template id="roya_new_custom_header_footer_invoice">
+        <template id="custom_new_custom_header_footer_invoice">
             <t t-set="company" t-value="doc.env.company"/>
             <div t-attf-class="header o_company_#{doc.env.company.id}_layout"
                  style="font-size:20px;width:100%;padding-right:0px !important;padding-left:0px !important;"
@@ -44,8 +47,10 @@
                 <table style="width:100%;font-family:Bahij TheSansArabic Bold;">
                     <tr>
                         <td style="width:100%;">
-                            <img class="img" src="/roya_new_reports/static/src/img/Tax Invoice_page-0001 هيدر روية.jpg"
-                                 style="height:250px;width:100%;padding-top:0px;" alt="Logo"/>
+                            <img class="img" t-att-src="image_data_uri(company.logo)"
+                                 style="height:250px;width:100%;"
+                                 alt="Logo"/>
+
                         </td>
                     </tr>
                 </table>
@@ -64,7 +69,7 @@
                     <br/>
                     <br/>
                 </div>
-                <table style="width:100%;font-size:12.3pt;color:black;" class="text-center">
+                <table style="border:0px solid white;width:100%;font-size:12.3pt;color:black;" class="text-center">
                     <tr class="last-page">
                         <td style="width:25%;vertical-align:right;">
                             <span style="margin-left:10px;color:black;font-family:Bahij TheSansArabic Bold;">Prepared
@@ -116,8 +121,9 @@
                     </tr>
                     <tr>
                         <td colspan="4" class="text-center">
-                            <img class="img" src="/roya_new_reports/static/src/img/Tax Invoice_page-0001فوتر روية.jpg"
-                                 style="height:175px;width:90%;" alt="Logo"/>
+                            <img class="img" t-att-src="image_data_uri(company.logo)"
+                                 style="height:175px;width:100%;"
+                                 alt="Logo"/>
                         </td>
                     </tr>
                     <tr>
@@ -136,10 +142,10 @@
         </template>
 
 
-        <template id="roya_new_invoice_template_id">
+        <template id="custom_new_invoice_template_id">
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.html_container">
-                    <t t-call="roya_new_reports.roya_new_custom_header_footer_invoice">
+                    <t t-call="custom_invoice_reports.custom_new_custom_header_footer_invoice">
                         <!--                    <t t-call="web.external_layout">-->
                         <t t-set="d" t-value="doc.sudo().with_context(lang=lang)"/>
                         <t t-set="address">
@@ -269,8 +275,8 @@
                             border: 1px solid #000;
                             border-radius:12px;
                             padding: 3px;
-                            width: 142px;
-                            height: 142px;
+                            width: 147px;
+                            height: 147px;
                             }
                         </style>
                         <div class="page"
@@ -311,7 +317,7 @@
                             <br/>
                             <t t-set="vals" t-value="doc.get_so_number()"/>
                             <div class="table_capsule_border">
-                                <table style="border-top-left-radius:15px;border-top-right-radius:15px;background-color: #e7d1ba;width:100%;color: #0a2c51;font-size:10.9pt;font-family:Bahij TheSansArabic Bold;padding-left:5px;">
+                                <table style="border:0px solid white;border-top-left-radius:15px;border-top-right-radius:15px;background-color: #e7d1ba;width:100%;color: #0a2c51;font-size:10.9pt;font-family:Bahij TheSansArabic Bold;padding-left:5px;">
                                     <tr width="100%;">
                                         <td class="text-left"
                                             style="padding-left:5px;font-size:10.9pt;width:20%;border-top-left-radius:15px;border-bottom:1px solid #000;">
@@ -377,7 +383,7 @@
                                         </td>
                                     </tr>
                                 </table>
-                                <table style="width:100%;color: #0a2c51;font-size:10.9pt;font-family:Bahij TheSansArabic Bold;border-bottom:1px solid #000;">
+                                <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;font-family:Bahij TheSansArabic Bold;border-bottom:1px solid #000;">
                                     <tr width="100%">
                                         <td class="text-left" style="padding-left:5px;font-size:10.9pt;width:13%;">
                                             <span t-if="doc.move_type in ['out_invoice','out_refund']">Customer Name:
@@ -393,7 +399,8 @@
                                         <td dir="rtl" class="text-center"
                                             style="padding-left:5px;width:40%;font-size:10.9pt;">
                                             <span>
-                                                <span t-field="doc.partner_id.ar_name"/>
+                                                <span t-if="'ar_name' in doc.partner_id"
+                                                      t-field="doc.partner_id.ar_name"/>
                                             </span>
                                         </td>
                                         <td dir="rtl" class="text-right"
@@ -406,10 +413,10 @@
                                         </td>
                                     </tr>
                                 </table>
-                                <table style="width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
+                                <table style="border:0px solid white;width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
                                     <tr>
                                         <td style="width:50%;border-right:1px solid #000;">
-                                            <table style="width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
+                                            <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
                                                 <tr>
                                                     <td class="text-left"
                                                         style="padding-left:5px;width:30%;font-size:10.9pt;border-bottom:1px solid #000;">
@@ -426,9 +433,9 @@
                                                     <td class="text-center"
                                                         style="padding-left:5px;margin-left:0px;font-size:10.9pt;width:40%;border-bottom:1px solid #000;">
                                                         <span>
-                                                            <span t-if="doc.move_type in ['out_invoice','out_refund']"
+                                                            <span t-if="doc.move_type in ['out_invoice','out_refund'] and 'customer_number' in doc.partner_id"
                                                                   t-field="doc.partner_id.customer_number"/>
-                                                            <span t-if="doc.move_type in ['in_invoice','in_refund']"
+                                                            <span t-if="doc.move_type in ['in_invoice','in_refund'] and 'vendor_number' in doc.partner_id"
                                                                   t-field="doc.partner_id.vendor_number"/>
                                                         </span>
                                                     </td>
@@ -444,6 +451,35 @@
                                                         </span>
                                                     </td>
                                                 </tr>
+                                            </table>
+                                        </td>
+                                        <td style="width:50%;">
+                                            <table dir="rtl"
+                                                   style="border:0px solid white;width:100%; font-size:9.2pt;color: #0a2c51;padding-left: 5px;">
+                                                <tr t-if="doc.move_type in ['out_invoice','out_refund']">
+                                                    <td class="text-right"
+                                                        style="padding-right:5px;width:33%;font-size:10.9pt;border-bottom:1px solid #000;">
+                                                        <span>رقم طلب المبيعات:</span>
+                                                    </td>
+                                                    <td class="text-center"
+                                                        style="padding-left:5px;margin-left:3px;width:37%;border-bottom:1px solid #000;font-size:10.9pt;">
+                                                        <span>
+                                                            <span t-if="doc.so_number" t-field="doc.so_number"/>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-left" dir="ltr"
+                                                        style="padding-left:5px;padding-left:5px !important;width:30%;font-size:10.9pt;border-bottom:1px solid #000;">
+                                                        <span>SO.NO :</span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="border:0px solid white;width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
+                                    <tr>
+                                        <td style="width:50%;border-right:1px solid #000;">
+                                            <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
                                                 <tr>
                                                     <td class="text-left"
                                                         style="padding-left:5px;font-size:10.9pt;border-bottom:1px solid #000;">
@@ -480,23 +516,7 @@
                                         </td>
                                         <td style="width:50%;">
                                             <table dir="rtl"
-                                                   style="text-align:right;width:100%; font-size:9.2pt;color: #0a2c51;padding-left: 5px;">
-                                                <tr t-if="doc.move_type in ['out_invoice','out_refund']">
-                                                    <td class="text-right"
-                                                        style="padding-right:5px;width:33%;font-size:10.9pt;border-bottom:1px solid #000;">
-                                                        <span>رقم طلب المبيعات:</span>
-                                                    </td>
-                                                    <td class="text-center"
-                                                        style="padding-left:5px;margin-left:3px;width:37%;border-bottom:1px solid #000;font-size:10.9pt;">
-                                                        <span>
-                                                            <span t-if="doc.so_number" t-field="doc.so_number"/>
-                                                        </span>
-                                                    </td>
-                                                    <td class="text-left" dir="ltr"
-                                                        style="padding-left:5px;padding-left:5px !important;width:30%;font-size:10.9pt;border-bottom:1px solid #000;">
-                                                        <span>SO.NO :</span>
-                                                    </td>
-                                                </tr>
+                                                   style="border:0px solid white;width:100%; font-size:9.2pt;color: #0a2c51;padding-left: 5px;">
                                                 <tr t-if="doc.move_type in ['out_invoice','out_refund']">
                                                     <td class="text-right"
                                                         style="padding-right:5px;width:30%;font-size:10.9pt;border-bottom:1px solid #000;">
@@ -530,23 +550,37 @@
                                                         <span>PO.NO :</span>
                                                     </td>
                                                 </tr>
-                                                <tr t-if="doc.expense_bill">
-                                                    <td class="text-right"
-                                                        style="padding-right:5px;font-size:10.9pt;border-bottom:1px solid #000;">
-                                                        <span>شراء من :</span>
-                                                    </td>
-                                                    <td class="text-center"
-                                                        style="padding-left:5px;margin-left:3px;border-bottom:1px solid #000;font-size:10.9pt;">
-                                                        <span>
-                                                            <span t-field="doc.pay_from"/>
-                                                        </span>
-                                                    </td>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table t-if="'expense_bill' in doc"
+                                       style="border:0px solid white;width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
+                                    <tr>
+                                        <td style="width:50%;border-right:1px solid #000;">
+                                            <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
+                                                <tr t-if="'expense_bill' in doc and doc.expense_bill">
                                                     <td class="text-left" dir="ltr"
                                                         style="padding-left:5px;padding-left:5px !important;font-size:10.9pt;border-bottom:1px solid #000;">
                                                         <span>Buy From :</span>
                                                     </td>
+                                                    <td class="text-center"
+                                                        style="padding-left:5px;margin-left:3px;border-bottom:1px solid #000;font-size:10.9pt;">
+                                                        <span>
+                                                            <span t-if="'pay_from' in doc" t-field="doc.pay_from"/>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-right"
+                                                        style="padding-right:5px;font-size:10.9pt;border-bottom:1px solid #000;">
+                                                        <span>شراء من :</span>
+                                                    </td>
                                                 </tr>
-                                                <tr t-if="doc.expense_bill">
+                                            </table>
+                                        </td>
+                                        <td style="width:50%;">
+                                            <table dir="rtl"
+                                                   style="border:0px solid white;width:100%; font-size:9.2pt;color: #0a2c51;padding-left: 5px;">
+                                                <tr t-if="'expense_bill' in doc and doc.expense_bill">
                                                     <td class="text-right"
                                                         style="padding-right:5px;font-size:10.9pt;border-bottom:1px solid #000;">
                                                         <span>الرقم الضريبي :</span>
@@ -554,7 +588,7 @@
                                                     <td class="text-center"
                                                         style="padding-left:5px;margin-left:3px;border-bottom:1px solid #000;font-size:10.9pt;">
                                                         <span>
-                                                            <span t-field="doc.vat_number"/>
+                                                            <span t-if="'vat_number' in doc" t-field="doc.vat_number"/>
                                                         </span>
                                                     </td>
                                                     <td class="text-left" dir="ltr"
@@ -566,10 +600,10 @@
                                         </td>
                                     </tr>
                                 </table>
-                                <table style="width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
+                                <table style="border:0px solid white;width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
                                     <tr>
                                         <td style="width:50%;border-right:1px solid #000;">
-                                            <table style="width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
+                                            <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
                                                 <tr>
                                                     <td class="text-left"
                                                         style="padding-left:5px;width:20%;font-size:10.9pt;border-bottom:1px solid #000;">
@@ -588,6 +622,35 @@
                                                         <span>العنوان :</span>
                                                     </td>
                                                 </tr>
+                                            </table>
+                                        </td>
+                                        <td style="width:50%;">
+                                            <table dir="rtl"
+                                                   style="border:0px solid white;width:100%; font-size:10.9pt;color: #0a2c51;padding-left: 5px;">
+                                                <tr>
+                                                    <td class="text-right"
+                                                        style="padding-right:5px;width:22%;font-size:10.9pt;border-bottom:1px solid #000;">
+                                                        <span>شروط الدفع :</span>
+                                                    </td>
+                                                    <td class="text-center"
+                                                        style="width:51%;margin-left:3px;border-bottom:1px solid #000;font-size:10.9pt;">
+                                                        <span>
+                                                            <span t-field="doc.invoice_payment_term_id.name"/>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-left" dir="ltr"
+                                                        style="width:26%;padding-left:5px !important;font-size:10.9pt;border-bottom:1px solid #000;">
+                                                        <span>Payment Terms :</span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="border:0px solid white;width:100%;font-family:Bahij TheSansArabic Bold;font-size:10.9pt;">
+                                    <tr>
+                                        <td style="width:50%;border-right:1px solid #000;">
+                                            <table style="border:0px solid white;width:100%;color: #0a2c51;font-size:10.9pt;padding-right:5px !important;">
                                                 <tr>
                                                     <td class="text-left" style="padding-left:5px;font-size:10.9pt;">
                                                         <span>Delivery No:</span>
@@ -607,23 +670,7 @@
                                         </td>
                                         <td style="width:50%;">
                                             <table dir="rtl"
-                                                   style="text-align:right;width:100%; font-size:10.9pt;color: #0a2c51;padding-left: 5px;">
-                                                <tr>
-                                                    <td class="text-right"
-                                                        style="padding-right:5px;width:22%;font-size:10.9pt;border-bottom:1px solid #000;">
-                                                        <span>شروط الدفع :</span>
-                                                    </td>
-                                                    <td class="text-center"
-                                                        style="width:51%;margin-left:3px;border-bottom:1px solid #000;font-size:10.9pt;">
-                                                        <span>
-                                                            <span t-field="doc.invoice_payment_term_id.name"/>
-                                                        </span>
-                                                    </td>
-                                                    <td class="text-left" dir="ltr"
-                                                        style="width:26%;padding-left:5px !important;font-size:10.9pt;border-bottom:1px solid #000;">
-                                                        <span>Payment Terms :</span>
-                                                    </td>
-                                                </tr>
+                                                   style="border:0px solid white;width:100%; font-size:10.9pt;color: #0a2c51;padding-left: 5px;">
                                                 <tr>
                                                     <td class="text-right" style="padding-right:5px;font-size:10.9pt;">
                                                         <span>المندوب :</span>
@@ -641,29 +688,23 @@
 
                                         </td>
                                     </tr>
-                                    <tr t-if="doc.project_name_id">
-                                        <td style="width:50%;border-right:1px solid #000;">
+                                </table>
+                                <table dir="rtl"
+                                       style="border:0px solid white;width:100%; font-size:10.9pt;color: #0a2c51;padding-left: 5px;">
+                                    <tr>
+                                        <td class="text-right"
+                                            style="padding-right:5px;width:22%;font-size:10.9pt;border-top:1px solid #000;">
+                                            <span>اسم المشروع :</span>
                                         </td>
-                                        <td style="width:50%;">
-                                            <table dir="rtl"
-                                                   style="text-align:right;width:100%; font-size:10.9pt;color: #0a2c51;padding-left: 5px;">
-                                                <tr>
-                                                    <td class="text-right"
-                                                        style="padding-right:5px;width:22%;font-size:10.9pt;border-top:1px solid #000;">
-                                                        <span>اسم المشروع :</span>
-                                                    </td>
-                                                    <td class="text-center"
-                                                        style="width:51%;margin-left:3px;border-top:1px solid #000;font-size:10.9pt;">
-                                                        <span>
-                                                            <span t-field="doc.project_name_id.name"/>
-                                                        </span>
-                                                    </td>
-                                                    <td class="text-left" dir="ltr"
-                                                        style="width:26%;padding-left:5px !important;font-size:10.9pt;border-top:1px solid #000;">
-                                                        <span>Project Name :</span>
-                                                    </td>
-                                                </tr>
-                                            </table>
+                                        <td class="text-center"
+                                            style="width:51%;margin-left:3px;border-top:1px solid #000;font-size:10.9pt;">
+                                            <span>
+                                                <span t-field="doc.project_name_id.name"/>
+                                            </span>
+                                        </td>
+                                        <td class="text-left" dir="ltr"
+                                            style="width:26%;padding-left:5px !important;font-size:10.9pt;border-top:1px solid #000;">
+                                            <span>Project Name :</span>
                                         </td>
                                     </tr>
                                 </table>
@@ -814,26 +855,21 @@
                                 </tbody>
                             </table>
                             <div style="page-break-inside: avoid;">
-                                <table style="width:100%;font-family:Bahij TheSansArabic Bold;margin-bottom:0px;">
+                                <table style="width:100%;font-family:Bahij TheSansArabic Bold;margin-bottom:0px;border:0px solid white;">
                                     <tr>
                                         <td t-if="doc.move_type == 'out_invoice'"
                                             style="width:30%;vertical-align:middle;">
                                             <div class="text-center qr_capsule_border"
                                                  style="margin-top:15px;margin-left:60px !important;">
-                                                <!--
-                                                                                                <t t-esc="doc.generate_qr_code()"/>
-                                                                                                <img t-att-src="image_data_uri(doc.qr_code)"
-                                                                                                     style="height:125px;width:125px;"
-                                                                                                     alt="QR Code"/>
-                                                -->
-                                                <img t-if="doc.l10n_sa_qr_code_str" style="margin-top:5px;"
-                                                     t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', doc.l10n_sa_qr_code_str, 125, 125)"/>
+                                                <img t-if="doc.l10n_sa_qr_code_str"
+                                                     style="display:block;"
+                                                     t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', quote_plus(doc.l10n_sa_qr_code_str), 136, 136)"/>
                                             </div>
                                         </td>
                                         <td style="width:70%;line-height: 1.7em;">
                                             <table class="invoice_table" style="font-weight: bold;">
                                                 <!--Tax totals-->
-                                                <t t-set="tax_totals" t-value="json.loads(doc.tax_totals_json)"/>
+                                                <t t-set="tax_totals" t-value="doc.tax_totals"/>
                                                 <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
                                                     <tr style="line-height: 1.7em;"
                                                         class="border-black o_subtotal text-center"
@@ -979,7 +1015,7 @@
         </template>
         <!--
                 <record id="account.email_template_edi_invoice" model="mail.template">
-                    <field name="report_template" ref="new_roya_report"/>
+                    <field name="report_template" ref="new_custom_report"/>
                 </record>
         -->
     </data>

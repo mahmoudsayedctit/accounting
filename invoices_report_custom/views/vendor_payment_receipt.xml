@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vendor_payment_receipt_inherit" inherit_id="account.report_payment_receipt_document">
+
+        <xpath expr="//div[@class='mb-4 mt-3']" position="inside">
+            <div class="col-6" t-if="o.journal_id.name">
+                الصندوق/journal : <span t-field="o.journal_id.name">الصندوق جدة</span>
+            </div>
+        </xpath>
+
+        <xpath expr="//strong[@id='payment_title']" position="replace">
+            <t t-if="o.payment_type == 'outbound' ">
+                <strong> سند الصرف : <span t-field="o.name"/></strong>
+            </t>
+            <t t-if="o.payment_type == 'inbound' ">
+                <strong> سند القبض : <span t-field="o.name"/></strong>
+            </t>
+            <t t-else="">
+                <strong> سند الدفع : <span t-field="o.name"/></strong>
+            </t>
+        </xpath>
+
+        <xpath expr="//table[@name='invoices']" position="after">
+            <table class="table table-sm" width="100%" style="height:50px">
+                <tr>
+
+                    <td style="text-align:center;vertical-align:middle;width: 40%">
+                        <span><span t-esc="o.partner_id.credit - o.amount "/></span>
+                    </td>
+                    <td style="text-align:center;vertical-align:middle;width: 60%">
+                        <span> رصيد العميل حتي هذا السند </span>
+                    </td>
+
+                </tr>
+            </table>
+        </xpath>
+
+    </template>
+</odoo>

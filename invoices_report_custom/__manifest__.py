@@ -26,6 +26,7 @@ Long description of module's purpose
         'views/custom_header_footer.xml',
         'views/report_invoice.xml',
         'views/report_sale_order.xml',
+        'views/vendor_payment_receipt.xml',
     ],
 
 }

@@ -16,11 +16,11 @@
     'category': 'branch',
     'version': '17.0',
 
-     'depends': ['account_reports' ,],
+     'depends': ['web','account_reports' ,],
 
      'data': [
         # 'security/ir.model.access.csv',
-        # 'views/custom_header_footer.xml',
+        'views/custom_header_footer.xml',
         'views/general_ledger.xml',
      ],
 

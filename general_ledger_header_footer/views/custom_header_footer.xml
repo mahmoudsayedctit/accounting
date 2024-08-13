@@ -2,212 +2,139 @@
 <odoo>
     <data>
 
-        <template id="custom_external_layout_standard">
-            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
-                </div>
-                <div dir="ltr"
-                     style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
-                     class="row">
-                    <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
-                        <div class="row" style=";margin-left:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    Biladi
-                                </span>
-                                Almutamayyizah Commercial Co.
+        <template id="custom_external_layout_standard_header">
+            <!--            <t t-set="company_names" t-value="[company['name'] for company in options['companies']]"/>-->
+<!--
+            <t t-set="ar_company"
+               t-value="env.company.with_context(lang='ar_001') for company in options['companies']"/>
+-->
+            <t t-set="ar_company" t-value="env.company.with_context(lang='ar_001')"/>
+
+            <!--
+                        <div class="row">
+                            <div class="col-10" t-out="', '.join(company_names)"/>
+                        </div>
+            -->
+            <div dir="ltr"
+                 style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
+                 class="row">
+                <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
+                    <div class="row" style=";margin-left:5px">
+                        <span style="font-size:18px;font-weight:600;color: #0000;">
+
+                            <!--<span class="row" style="font-size:25px;font-weight:600;color:red;">
+                                <div class="col-10" t-out="', '.join(company_names)"/>
+                            </span>-->
+                            <span style="font-size:25px;font-weight:600;color:red;">
+                                Biladi
                             </span>
-                        </div>
-                        <div class="row" style=";margin-left:25px">
-                            <span t-esc="branch and branch.address"/>
-                        </div>
-                        <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch and branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch and branch.mobile"/>
-                        </div>
-                        <div class="row" style=";margin-left:75px">
-                            <span t-esc="branch and branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-left:35px">
-                            <span t-esc="branch and branch.vat"/>
-                        </div>
-                    </div>
+                            Almutamayyizah Commercial Co.
 
-                    <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
-                         class="text-right">
-                        <div class="row" style=";margin-right:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                شركة
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    بلادي
-                                </span>
-                                المتميزة التجارية
+                        </span>
+                    </div>
+                    <div class="row" style=";margin-left:25px">
+                        <t t-if="env.company.street">
+                            <span class="o_text_muted">
+
+                                <t t-out="env.company.street"/>
                             </span>
-                        </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
-                        </div>
-                        <div class="row" style=";margin-right:55px">
-                            <span t-esc="ar_branch and ar_branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.mobile"/>
-                        </div>
-                        <div class="row" style=";margin-right:75px">
-                            <span t-esc="ar_branch and ar_branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-right:20px">
-                            <span t-esc="ar_branch and ar_branch.vat"/>
-                        </div>
+                        </t>
+
+                    </div>
+                    <div class="row" style=";margin-left:55px">
+                        <t t-if="env.company.phone">
+                            <span class="o_text_muted">
+                                Tel:
+                                <t t-out="env.company.phone"/>
+                            </span>
+                        </t>
+
+                    </div>
+                    <div class="row" style=";margin-left:55px">
+                        <t t-if="env.company.mobile">
+                            <span class="o_text_muted">
+                                Mob:
+                                <t t-out="env.company.mobile"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="row" style=";margin-left:75px">
+                        <t t-if="env.company.company_registry">
+                            <span class="o_text_muted">
+                                CR:
+                                <t t-out="env.company.company_registry"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="row" style=";margin-left:35px">
+                        <t t-if="env.company.vat">
+                            <span class="o_text_muted">
+                                VAT:
+                                <t t-out="env.company.vat"/>
+                            </span>
+                        </t>
                     </div>
                 </div>
+                <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
+                     class="text-right">
+                    <div class="row" style=";margin-right:5px">
+                        <span style="font-size:18px;font-weight:600;color: #0000;">
+                            شركة
+                            <span style="font-size:25px;font-weight:600;color:red;">
+                                بلادي
+                            </span>
+                            المتميزة التجارية
+                        </span>
+                    </div>
+                    <div class="row" style=";margin-right:25px">
+                        <t t-if="ar_company.street">
+                            <span class="o_text_muted">
+
+                                <t t-out="ar_company.street"/>
+                            </span>
+                        </t>
+
+                    </div>
+                    <div class="row" style=";margin-right:55px">
+                        <t t-if="ar_company.phone">
+                            <span class="o_text_muted">
+                                تلفون :
+                                <t t-out="ar_company.phone"/>
+                            </span>
+                        </t>
+
+                    </div>
+                    <div class="row" style=";margin-right:55px">
+                        <t t-if="ar_company.mobile">
+                            <span class="o_text_muted">
+                                جوال :
+                                <t t-out="ar_company.mobile"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="row" style=";margin-right:55px">
+                        <t t-if="ar_company.company_registry">
+                            <span class="o_text_muted">
+                                س.ت :
+                                <t t-out="ar_company.company_registry"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="row" style=";margin-right:20px">
+                        <t t-if="ar_company.vat">
+                            <span class="o_text_muted">
+                                الرقم الضريبي :
+                                <t t-out="ar_company.vat"/>
+                            </span>
+                        </t>
+                    </div>
+                </div>
+
             </div>
-            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
-                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
-                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
-                 t-att-data-oe-lang="'en_US'">
-                <div class="pt-5">
-                    <!-- This div ensures that the address is not cropped by the header. -->
-                    <t t-call="web.address_layout"/>
-                </div>
-                <t t-out="0"/>
-            </div>
 
-            <div dir="ltr" t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
-                <hr/>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
-                     class="row">
-
-                    <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
-                        <span style="color: white;">NCB بنك الاهلي</span>
-                    </div>
-
-                    <div style="width:40%;margin:5px 0px 0px 30px " class="text-right">
-                        <span style="color: white;">مصرف الراجحي AL Rajhi Bank</span>
-                    </div>
-
-                </div>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
-                     class="row">
-
-                    <div style="width:70%;margin:5px 0px 5px 15px" class="text-left">
-                        <span>12555039000109</span>
-                    </div>
-
-                    <div style="width:30%;margin:5px 0px 0px 30px " class="text-right">
-                        <span>391608010085501</span>
-                    </div>
-
-                </div>
-                <div style="font-size:10px;width:100%; color:red;text-align:center" class="text-center">
-                    <span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام
-                        من
-                        تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
-                    </span>
-                </div>
-                <table style="width:100%;">
-                    <tr>
-                        <td>
-                            <table style="width:100%;" class="text-center">
-                                <tr>
-                                    <td colspan="4" class="text-center">
-                                        <div t-if="report_type == 'pdf'" class="text-center"
-                                             style="margin-bottom:1px;font-size:14px;">
-                                            Page:
-                                            <span class="page"/>
-                                            /
-                                            <span class="topage"/>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
         </template>
-        <template id="custom_external_layout_boxed">
-            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
-                </div>
-                <div dir="ltr"
-                     style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
-                     class="row">
-                    <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
-                        <div class="row" style=";margin-left:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    Biladi
-                                </span>
-                                Almutamayyizah Commercial Co.
-                            </span>
-                        </div>
-                        <div class="row" style=";margin-left:25px">
-                            <span t-esc="branch and branch.address"/>
-                        </div>
-                        <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch and branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-left:55px">
-                            <span t-esc="branch and branch.mobile"/>
-                        </div>
-                        <div class="row" style=";margin-left:75px">
-                            <span t-esc="branch and branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-left:35px">
-                            <span t-esc="branch and branch.vat"/>
-                        </div>
-                    </div>
-
-                    <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
-                         class="text-right">
-                        <div class="row" style=";margin-right:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                شركة
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    بلادي
-                                </span>
-                                المتميزة التجارية
-                            </span>
-                        </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
-                        </div>
-                        <div class="row" style=";margin-right:55px">
-                            <span t-esc="ar_branch and ar_branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.mobile"/>
-                        </div>
-                        <div class="row" style=";margin-right:75px">
-                            <span t-esc="ar_branch and ar_branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-right:20px">
-                            <span t-esc="ar_branch and ar_branch.vat"/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div t-attf-class="article o_report_layout_boxed o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
-                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
-                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
-                 t-att-data-oe-lang="'en_US'">
-                <div class="pt-5">
-                    <!-- This div ensures that the address is not cropped by the header. -->
-                    <t t-call="web.address_layout"/>
-                </div>
-                <t t-out="0"/>
-            </div>
-
-            <div dir="ltr" t-attf-class="footer o_company_#{company.id}_layout">
-                <hr/>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
+        <template id="custom_external_layout_standard_footer">
+                            <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">
 
                     <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
@@ -237,7 +164,7 @@
                         تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
                     </span>
                 </div>
-                <table style="width:100%;">
+                            <table style="width:100%;">
                     <tr>
                         <td>
                             <table style="width:100%;" class="text-center">
@@ -256,7 +183,9 @@
                         </td>
                     </tr>
                 </table>
-            </div>
+
+
+
         </template>
 
         <record id="report_layout_custom_standard" model="report.layout">

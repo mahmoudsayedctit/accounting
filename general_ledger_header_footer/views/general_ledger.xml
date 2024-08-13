@@ -1,38 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-<!--
-        <template id="report_generalledger_pdf_export_main">
-            <t t-call="web.external_layout">
-                <div class="header">
-                    <div>
-                        <img src="/your_module/static/src/img/your_logo.png" style="max-height: 50px;"/>
-                    </div>
-                    <div>
-                        <h2>Custom General Ledger Report</h2>
-                        <p>Additional Information for the Header</p>
-                    </div>
-                </div>
-                <t t-set="doc_id" t-value="o.id"/>
-                &lt;!&ndash; باقي محتويات التقرير &ndash;&gt;
-            </t>
-        </template>
--->
         <odoo>
             <template id="pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main">
-                <!-- تعديل الهيدر -->
-                <xpath expr="//header" position="replace">
-                    <!--<t t-call="general_ledger_header_footer.custom_external_layout_standard"/>-->
-                    <div>
-                        usama    jjdlklkv bjjk;l    lklkbac
-                        <div>
-                            khaluliljjh,
-                        </div>
-                </div>
+                <xpath expr="//header/div[hasclass('o_title')]" position="replace">
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <div class="o_title">
+                        <t t-if="report.filter_show_draft and options['all_entries']">[Draft]</t>
+                        <t t-out="report_title"/>
+                    </div>
+                </xpath>
+                <xpath expr="//div[hasclass('col-8')]" position="replace">
+                    <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
+                </xpath>
+            </template>
+            <template id="pdf_export_main_inherit_footer" inherit_id="account_reports.internal_layout">
+                <xpath expr="//div[hasclass('header')]" position="replace">
+                    <footer>
+                        <t t-call="general_ledger_header_footer.custom_external_layout_standard_footer"/>
+                    </footer>
                 </xpath>
             </template>
         </odoo>
-
-
     </data>
 </odoo>

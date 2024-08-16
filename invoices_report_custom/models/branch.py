@@ -12,7 +12,9 @@ class Branch(models.Model):
     cr = fields.Char('CR.',translate=True)
     vat = fields.Char('Vat',translate=True)
     address = fields.Text('Address', translate=True)
-    telephone = fields.Char(string='Telephone No' , translate=True)
+    telephone = fields.Char(string='Telephone No' , translate=True)   
+    company_report_ar = fields.Char(string='Company Report AR' , translate=True)  
+    company_report_en = fields.Char(string='Company Report EN' , translate=True)
 
     def read(self, fields, load='_classic_read'):
         self = self.sudo()

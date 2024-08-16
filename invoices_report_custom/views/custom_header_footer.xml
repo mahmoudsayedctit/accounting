@@ -180,7 +180,7 @@
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
-                                <span t-esc="branch.company_report_en"/>
+                                <span t-esc="branch.company_report_ar"/>
                               
  
                             </span>

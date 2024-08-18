@@ -10,7 +10,10 @@
                 <xpath expr="//field[@name='address']" position="after">
                     <field name="mobile"/>
                     <field name="cr"/>
-                    <field name="vat"/>
+                    <field name="vat"/>               
+                    <field name="company_report_ar"/>  
+                     <field name="company_report_en"/>
+ 
                 </xpath>
             </field>
         </record>

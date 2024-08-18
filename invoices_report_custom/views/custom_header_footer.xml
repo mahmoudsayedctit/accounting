@@ -17,7 +17,11 @@
                                 Biladi
                             </span>
                             <span style="font-size:20px;font-weight:600;color: #0000;">
+<<<<<<< HEAD
                                 Almutamayyizah Commercial Co.
+=======
+                                 <span t-esc="branch.company_report_en"/>
+>>>>>>> ffb25654f245acc8aa5f86aa43a72d83c6f77962
                             </span>
                         </div>
                         <div class="row" style=";margin-left:30px">
@@ -46,6 +50,7 @@
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
+<<<<<<< HEAD
                                 شركة
                             </span>
                             <span style="font-size:25px;font-weight:900;color:red;">
@@ -53,6 +58,11 @@
                             </span>
                             <span style="font-size:20px;font-weight:600;color: #0000;">
                                 المتميزة التجارية
+=======
+                                 
+                                <span t-esc="branch.company_report_ar"/>                              
+                
+>>>>>>> ffb25654f245acc8aa5f86aa43a72d83c6f77962
                             </span>
                         </div>
                         <div class="row" style=";margin-right:30px">
@@ -158,10 +168,7 @@
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:900;color:red;">
-                                    Biladi
-                                </span>
-                                Almutamayyizah Commercial Co.
+                                <span t-esc="branch.company_report_en"/>
                             </span>
                         </div>
                         <div class="row" style=";margin-left:30px">
@@ -190,11 +197,9 @@
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
-                                شركة
-                                <span style="font-size:25px;font-weight:900;color:red;">
-                                    بلادي
-                                </span>
-                                المتميزة التجارية
+                                <span t-esc="branch.company_report_ar"/>
+                              
+ 
                             </span>
                         </div>
                         <div class="row" style=";margin-right:30px">

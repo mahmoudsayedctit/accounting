@@ -9,11 +9,15 @@
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='address']" position="after">
                     <field name="mobile"/>
+                    <field name="ar_mobile"/>
                     <field name="cr"/>
                     <field name="vat"/>               
                     <field name="company_report_ar"/>  
                      <field name="company_report_en"/>
- 
+                </xpath>
+
+                <xpath expr="//field[@name='address']" position="before">
+                    <field name="ar_address"/>
                 </xpath>
             </field>
         </record>

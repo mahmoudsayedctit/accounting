@@ -13,55 +13,77 @@
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:600;color:red;">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
+                                <span style="font-size:25px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
+<!--
                                 Almutamayyizah Commercial Co.
+-->
+
+                                <span t-esc="branch.company_report_en"/>
+
                             </span>
                         </div>
-                        <div class="row" style=";margin-left:25px">
+                        <div class="row" style=";margin-left:30px">
                             <span t-esc="branch and branch.address"/>
                         </div>
-                        <div class="row" style=";margin-left:55px">
-                            Tel:<span t-esc="branch and branch.telephone"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>Tel:</span>
+                            <span t-esc="branch and branch.telephone"/>
                         </div>
-                        <div class="row" style=";margin-left:55px">
-                            Mob:<span t-esc="branch and branch.mobile"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>Mob:</span>
+                            <span t-esc="branch and branch.mobile"/>
                         </div>
-                        <div class="row" style=";margin-left:75px">
-                            CR:<span t-esc="branch and branch.cr"/>
+                        <div class="row" style=";margin-left:30px">
+
+                            <span>CR:</span>
+                            <span t-esc="branch and branch.cr"/>
                         </div>
-                        <div class="row" style=";margin-left:35px">
-                            VAT :<span t-esc="branch and branch.vat"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>VAT :</span>
+                            <span t-esc="branch and branch.vat"/>
                         </div>
                     </div>
 
                     <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    بلادي
-                                </span>
+                            <span style="font-size:25px;font-weight:900;color:red;">
+                                بلادي
+                            </span>
+<!--
                                 المتميزة التجارية
+-->
+                                <span t-esc="branch.company_report_ar"/>
+
                             </span>
                         </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
+                        <div class="row" style=";margin-right:30px">
+                            <span t-esc="branch and branch.ar_address"/>
                         </div>
-                        <div class="row" style=";margin-right:55px">
-                             تلفون :<span t-esc="ar_branch and ar_branch.telephone"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>تلفون :</span>
+                            <span t-esc="ar_branch and ar_branch.telephone"/>
                         </div>
-                        <div class="row" style=";margin-right:25px">
-                            جوال :<span t-esc="ar_branch and ar_branch.mobile"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>جوال :</span>
+                            <span t-esc="branch and branch.ar_mobile"/>
                         </div>
-                        <div class="row" style=";margin-right:75px">
-                            س.ت :<span t-esc="ar_branch and ar_branch.cr"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>س.ت :</span>
+                            <span t-esc="ar_branch and ar_branch.cr"/>
                         </div>
-                        <div class="row" style=";margin-right:20px">
-                            الرقم الضريبي :<span t-esc="ar_branch and ar_branch.vat"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>الرقم الضريبي :</span>
+                            <span t-esc="ar_branch and ar_branch.vat"/>
                         </div>
                     </div>
                 </div>
@@ -136,60 +158,83 @@
                     <t t-set="branch" t-value="o and o.sudo().branch_id"/>
                     <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
                 </div>
+
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
                      class="row">
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:600;color:red;">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
+                                <span style="font-size:25px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
+<!--
                                 Almutamayyizah Commercial Co.
+-->
+
+                                <span t-esc="branch.company_report_en"/>
+
                             </span>
                         </div>
-                        <div class="row" style=";margin-left:25px">
+                        <div class="row" style=";margin-left:30px">
                             <span t-esc="branch and branch.address"/>
                         </div>
-                        <div class="row" style=";margin-left:55px">
-                            Tel:<span t-esc="branch and branch.telephone"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>Tel:</span>
+                            <span t-esc="branch and branch.telephone"/>
                         </div>
-                        <div class="row" style=";margin-left:55px">
-                            Mob:<span t-esc="branch and branch.mobile"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>Mob:</span>
+                            <span t-esc="branch and branch.mobile"/>
                         </div>
-                        <div class="row" style=";margin-left:75px">
-                            CR:<span t-esc="branch and branch.cr"/>
+                        <div class="row" style=";margin-left:30px">
+
+                            <span>CR:</span>
+                            <span t-esc="branch and branch.cr"/>
                         </div>
-                        <div class="row" style=";margin-left:35px">
-                            VAT :<span t-esc="branch and branch.vat"/>
+                        <div class="row" style=";margin-left:30px">
+                            <span>VAT :</span>
+                            <span t-esc="branch and branch.vat"/>
                         </div>
                     </div>
 
                     <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
                          class="text-right">
                         <div class="row" style=";margin-right:5px">
-                            <span style="font-size:18px;font-weight:600;color: #0000;">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                                <span style="font-size:25px;font-weight:600;color:red;">
-                                    بلادي
-                                </span>
+                            <span style="font-size:25px;font-weight:900;color:red;">
+                                بلادي
+                            </span>
+<!--
                                 المتميزة التجارية
+-->
+                                <span t-esc="branch.company_report_ar"/>
+
                             </span>
                         </div>
-                        <div class="row" style=";margin-right:25px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
+                        <div class="row" style=";margin-right:30px">
+                            <span t-esc="branch and branch.ar_address"/>
                         </div>
-                        <div class="row" style=";margin-right:55px">
-                             تلفون :<span t-esc="ar_branch and ar_branch.telephone"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>تلفون :</span>
+                            <span t-esc="ar_branch and ar_branch.telephone"/>
                         </div>
-                        <div class="row" style=";margin-right:25px">
-                            جوال :<span t-esc="ar_branch and ar_branch.mobile"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>جوال :</span>
+                            <span t-esc="branch and branch.ar_mobile"/>
                         </div>
-                        <div class="row" style=";margin-right:75px">
-                            س.ت :<span t-esc="ar_branch and ar_branch.cr"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>س.ت :</span>
+                            <span t-esc="ar_branch and ar_branch.cr"/>
                         </div>
-                        <div class="row" style=";margin-right:20px">
-                            الرقم الضريبي :<span t-esc="ar_branch and ar_branch.vat"/>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>الرقم الضريبي :</span>
+                            <span t-esc="ar_branch and ar_branch.vat"/>
                         </div>
                     </div>
                 </div>

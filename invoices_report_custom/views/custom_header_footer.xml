@@ -63,7 +63,7 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-right:30px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
+                            <span t-esc="branch and branch.ar_address"/>
                         </div>
                         <div class="row" style=";margin-right:30px">
 
@@ -73,7 +73,7 @@
                         <div class="row" style=";margin-right:30px">
 
                             <span>جوال :</span>
-                            <span t-esc="ar_branch and ar_branch.mobile"/>
+                            <span t-esc="branch and branch.ar_mobile"/>
                         </div>
                         <div class="row" style=";margin-right:30px">
 
@@ -214,7 +214,7 @@
                             </span>
                         </div>
                         <div class="row" style=";margin-right:30px">
-                            <span t-esc="ar_branch and ar_branch.address"/>
+                            <span t-esc="branch and branch.ar_address"/>
                         </div>
                         <div class="row" style=";margin-right:30px">
 
@@ -224,7 +224,7 @@
                         <div class="row" style=";margin-right:30px">
 
                             <span>جوال :</span>
-                            <span t-esc="ar_branch and ar_branch.mobile"/>
+                            <span t-esc="branch and branch.ar_mobile"/>
                         </div>
                         <div class="row" style=";margin-right:30px">
 

@@ -15,7 +15,7 @@
                     <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
                 </xpath>
                 <xpath expr="//div[hasclass('col-4')]" position="replace">
-                    
+
                 </xpath>
             </template>
             <template id="pdf_export_main_inherit_footer" inherit_id="account_reports.internal_layout">

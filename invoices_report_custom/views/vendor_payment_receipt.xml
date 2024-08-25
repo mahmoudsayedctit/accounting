@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <record id="account.action_report_payment_receipt" model="ir.actions.report">
+            <field name="paperformat_id" ref="invoices_report_custom.paperformat_tax_invoice"/>
+    </record>
+
     <template id="vendor_payment_receipt_inherit" inherit_id="account.report_payment_receipt_document">
 
         <xpath expr="//div[@class='mb-4 mt-3']" position="inside">
@@ -12,7 +17,7 @@
             <t t-if="o.payment_type == 'outbound' ">
                 <strong> سند الصرف : <span t-field="o.name"/></strong>
             </t>
-            <t t-if="o.payment_type == 'inbound' ">
+            <t t-elif="o.payment_type == 'inbound' ">
                 <strong> سند القبض : <span t-field="o.name"/></strong>
             </t>
             <t t-else="">
@@ -25,10 +30,12 @@
                 <tr>
 
                     <td style="text-align:center;vertical-align:middle;width: 40%">
-                        <span><span t-esc="o.partner_id.credit - o.amount "/></span>
+                        <span><span t-esc="round((o.partner_id.debit - o.partner_id.credit ) * -1 , 2) "/></span>
                     </td>
+
                     <td style="text-align:center;vertical-align:middle;width: 60%">
-                        <span> رصيد العميل حتي هذا السند </span>
+                        <span t-if="o.env.context.get('default_partner_type') == 'customer' "> رصيد العميل حتي هذا السند </span>
+                        <span t-if="o.env.context.get('default_partner_type') == 'supplier' "> رصيد المورد حتي هذا السند </span>
                     </td>
 
                 </tr>

@@ -10,5 +10,6 @@ from . import inherited_account_cashflow_statement
 # from . import inherited_account_trail_balance_report
 from . import inherited_account_bank_statement
 from . import inherited_account_bank_statement_line
+# from . import inherited_account_tax_report
 
 # vim:expandtab:smartindent:tabstop=4:softtabstop=4:shiftwidth=4:

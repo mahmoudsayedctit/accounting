@@ -13,7 +13,7 @@
         <field name="dpi">90</field>
     </record>
 
-    <record id="custom_invoice_report_id0" model="ir.actions.report">
+    <record id="tax_invoice_report_2" model="ir.actions.report">
         <field name="name">Tax Invoice 2</field>
         <field name="model">account.move</field>
         <field name="report_type">qweb-pdf</field>

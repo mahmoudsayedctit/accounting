@@ -727,8 +727,8 @@
         </template>
 
 
-        <record id="action_report_invoice_ctit" model="ir.actions.report">
-            <field name="name">Invoice &amp; Bill</field>
+        <record id="tax_invoice_report_3" model="ir.actions.report">
+            <field name="name">Tax Invoice 3</field>
             <field name="model">account.move</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">invoice_design_templates.report_invoice_template_id</field>

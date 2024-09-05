@@ -6,7 +6,7 @@ from num2words import num2words
 import binascii
 import base64
 from odoo.tools import float_repr
-import ast
+
 
 
 class ProjectName(models.Model):
@@ -25,9 +25,7 @@ class AccountMove(models.Model):
     delivery_number = fields.Char('Delivery Number', compute='get_so_number', store=True)
     project_name_id = fields.Many2one('project.name', string='Project Name')
     vendor_bill_number = fields.Char(string='Vendor Bill Number')
-    customer_po_no = fields.Char(
-        string='Customer PO No',
-        readonly=False)
+    customer_po_no = fields.Char(string='Customer PO No',readonly=False)
 
     star_dat = fields.Date('Start Date')
     en_dat = fields.Date('End Date')

@@ -1,615 +1,466 @@
 <odoo>
     <data>
-        <template id="ctit_custom_header_footer_proforma_invoice">
-            <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name"
-                 t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
-                <t t-raw="0"/>
-            </div>
-        </template>
 
 
-        <template id="pro_forma_invoice_temp_ctit">
-            <t t-call="invoice_design_templates.ctit_custom_header_footer_proforma_invoice">
-                <t t-set="info" t-value="o.env.company.partner_id"/>
-                <div class="header" style="font-size:16px">
-                    <div class="header-en"
-                         style="float: left;  direction:ltr !important;margin-top:20px;   width: 33%;                         text-align: left;color: #0a2c51">
-                        <table style="border:0px solid white;width:100%;color: #0a2c51;padding: 0px;font-size:14px;">
-                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)"
-                                 style="height:135px;width:216px;"
-                                 alt="Logo"/>
+        <template id="dynamic_modern_style_doc">
+            <t t-call="web.external_layout">
 
-                        </table>
-                        <br style="height:4px"/>
-                        <table style="border:0px solid white;font-size:15px">
-                            <tr>
-                                <td>
-                                    <p>
-                                        <strong>
-                                            <span t-esc="info.city"/>
-                                        </strong>
-                                    </p>
-                                    <p>
-                                        <strong>
-                                            <span t-esc="info.country_id.name"/>
-                                        </strong>
-                                    </p>
-                                    <p>
-                                        <strong>VAT ID:
-                                            <span t-esc="info.vat"/>
-                                        </strong>
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="header-ar"
-                         style="margin-top:20px;float: right;   font-family:Almarai-Bold ;                width: 34%;                         text-align: right; direction=rtl; color: #0a2c51;">
-                        <table dir="rtl"
-                               style="text-align:right;width:100%; font-size:14px;color: #0a2c51;padding: 0px;">
-                            <img t-if="o.company_id.arabic_logo" t-att-src="image_data_uri(o.company_id.arabic_logo)"
-                                 style="height:135px;width:216px;"
-                                 alt="Logo"/>
-
-
-                        </table>
-                        <br style="height:4px"/>
-                        <table dir="rtl"
-                               style="border:0px solid white;text-align:right;width:100%; font-size:15px;color: #0a2c51;padding: 0px;">
-                            <tr style=";font-family:Almarai-Bold">
-                                <td>
-                                    <p>
-                                        <strong>
-                                            <span t-if="info.city_ar" t-esc="info.city_ar"/>
-                                        </strong>
-                                    </p>
-                                    <p>
-                                        <strong>
-                                            <span t-if="info.country_ar" t-esc="info.country_ar"/>
-                                        </strong>
-                                    </p>
-                                    <p>
-                                        <strong>الرقم الضريبي:
-                                            <span t-esc="info.vat"/>
-                                        </strong>
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-
-                    </div>
-
-                    <div class="col-xs-12">
-                    </div>
-                </div>
                 <t t-set="o" t-value="o.with_context(lang=lang)"/>
-                <t t-set="address">
-                    <div t-if="o.partner_id.vat" class="mt16">
-                        <t t-if="o.company_id.country_id.vat_label" t-esc="o.company_id.country_id.vat_label"
-                           id="inv_tax_id_label"/>
-                        <t t-else="">Tax ID</t>:
-                        <span t-field="o.partner_id.vat"/>
-                    </div>
-                </t>
-                <br/>
-                <div style="margin-top:60px;" class="page">
-                    <h4 style=";font-family:Almarai-Bold">
-                        <center>
-                            Pro-Forma Invoice - فاتورة مبدئية
-                        </center>
-                    </h4>
-                    <strong style="font-family:Almarai-Bold;font-size:18px;border-right-style:1px solid;margin-left:20px;">
-                        <span style="width:5px;height:100px;background:#1c9dd9;color:#1c9dd9;padding-top:10px;padding-bottom:10px;">
-                            |
-                        </span>
-                        <span style="margin-top:50px">Customer Name:</span>
-                        <span t-field="o.partner_id.name"/>
-                        <br/>
-                    </strong>
-                    <br/>
-                    <div t-if="address" style="font-family:Almarai-Bold;margin-left:30px">
-                        <strong>
-                            <span t-esc="address"/>
-                        </strong>
-                    </div>
-                    <br/>
-                    <table class="invoice_table" style="width:100%;margin:auto;">
-                        <thead style="width:100%;background:#70B1EC;">
-                            <tr style="width:100%;border:2px solid;border-radius:12px">
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    Quotation No
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    Customer PO
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    Start date
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    End date
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff;width:25%">
-                                    Ship To
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    Pro-Forma Invoice Date
-                                </th>
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC;border-top-color:#fff;border-top-right-radius:20px;border-right-color:#fff;border-bottom-color:#fff;width:15%">
-                                    Pro-Forma Invoice No
-                                </th>
-                            </tr>
-                        </thead>
 
-                        <tbody class="invoice_tbody">
+                <div style="margin-top:10px;" class="page" dir="rtl">
 
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.invoice_origin"/>
-                            </td>
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.ref"/>
-                            </td>
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.star_dat"/>
-                            </td>
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.en_dat"/>
-                            </td>
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.partner_id.street"/>/
-                                <span t-field="o.partner_id.city"/>
-                            </td>
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.create_date" t-options='{"widget": "date"}'/>
-                            </td>
 
-                            <td class="text-center"
-                                style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                <span t-field="o.proforma_no"/>
-                            </td>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <t t-set="display_discount" t-value="any([l.discount for l in o.invoice_line_ids])"/>
-                    <style>
-                        table.invoice_table {
-                        width: 100%;
-                        background-color: #ffffff;
-                        border-collapse: collapse;
-                        border-width: 2px;
-                        border-color: #000000;
-                        border-style: solid;
-                        color: #000000;
-                        padding:5px;
-                        }
+                    <t t-set="template" t-value="o.company_id.get_template(model_name=context.get('active_model'))"/>
+                    <t t-set="data" t-value="o.company_id.get_template_data(model_name=context.get('active_model'))"/>
 
-                        table.invoice_table td, table.invoice_table th {
-                        border-width: 2px;
-                        border-color: #000000;
-                        border-style: solid;
-                        padding: 0px;
-                        padding:5px;
-                        }
+                    <center>
+                        <h2>
+                            <t t-esc="data['title']"/>
+                        </h2>
+                        <h3>
+                            <t t-esc="data['second_title']"/>
+                        </h3>
 
-                        table.invoice_table thead {
-                        background-color: #eeeeec;
-                        padding:5px;
-                        }
-                    </style>
-                    <t t-set="display_discount" t-value="any([l.discount for l in o.invoice_line_ids])"/>
+                    </center>
 
-                    <table class="invoice_table" name="invoice_line_table" style="width:100%;margin:auto;">
-                        <thead style="width:100%,border:2px solid black;border-collapse: collapse;background:#70B1EC">
-                            <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                <th name="th_no" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-bottom-color:#fff;border-top-color:#fff">
-                                    NO
-                                </th>
-                                <th name="th_description" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Description
-                                </th>
-                                <th name="th_model" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Model No
-                                </th>
-                                <th name="th_quantity" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Quantity
-                                </th>
-                                <th name="th_priceunit" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Unit Price
-                                </th>
-                                <th name="th_discount" t-if="display_discount" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;"
-                                    groups="product.group_discount_per_so_line">
-                                    <span>Disc.%</span>
-                                </th>
-                                <th name="th_taxes" class="text-center"
-                                    style="margin-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Taxes
-                                </th>
-                                <th name="th_subtotal" class="text-center"
-                                    style="margin-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-right-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    Subtotal
-                                </th>
-                            </tr>
-                        </thead>
-                        <t t-set="counter" t-value="0"/>
-                        <t t-set="total_before_disc" t-value="0"/>
+                    <!-- Initial Data -->
+                    <t t-if="data['initial_data_type'] == 'one_section'">
+                        <!-- Single Section Layout -->
 
-                        <tbody class="invoice_tbody">
-                            <t t-set="current_subtotal" t-value="0"/>
-                            <t t-set="lines"
-                               t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
 
-                            <t t-foreach="lines" t-as="line">
-                                <t t-set="counter" t-value="counter+1"/>
-                                <t t-set="total_before_disc"
-                                   t-value="total_before_disc + (line.quantity * line.price_unit)"/>
-                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"
-                                   groups="account.group_show_line_subtotals_tax_excluded"/>
-                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_total"
-                                   groups="account.group_show_line_subtotals_tax_included"/>
+                        <t t-if="data['full_initial_data_design'] == 'vertical'">
+                            <table style="width:100%; background:#70B1EC; ">
 
-                                <tr t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''"
-                                    style="text-align: center">
-                                    <t name="account_invoice_line_accountable">
-                                        <td class="text-center"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-esc="counter"/>
-                                        </td>
-                                        <td name="account_invoice_line_name"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <!--                                            <span t-field="line.product_id.name" t-options="{'widget': 'text'}"/>-->
-                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        </td>
-                                        <td class="text-center"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-field="line.product_id.default_code"/>
-                                        </td>
-                                        <td class="text-center"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-field="line.quantity"/>
-                                            <span t-field="line.product_uom_id" groups="uom.group_uom"/>
-                                        </td>
-                                        <td t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span class="text-nowrap" t-field="line.price_unit"/>
-                                        </td>
-                                        <td t-if="display_discount" class="text-center"
-                                            groups="product.group_discount_per_so_line"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <center>
-                                                <span t-esc="round(line.discount)"/>
-                                            </center>
-                                        </td>
-                                        <td t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))"
-                                                  id="line_tax_ids"/>
-                                        </td>
-                                        <td class="text-center o_price_total"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span class="text-nowrap" t-field="line.price_subtotal"/>
-                                        </td>
-                                    </t>
-                                    <t t-if="line.display_type == 'line_section'">
-                                        <td colspan="99"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        </td>
-                                        <t t-set="current_section" t-value="line"/>
-                                        <t t-set="current_subtotal" t-value="0"/>
-                                    </t>
-                                    <t t-if="line.display_type == 'line_note'">
-                                        <td colspan="99"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        </td>
-                                    </t>
-                                </tr>
 
-                                <t t-if="current_section and (line_last or lines[line_index+1].display_type == 'line_section')">
-                                    <tr class="is-subtotal text-right">
-                                        <td colspan="99"
-                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                            <strong class="mr16">Subtotal</strong>
-                                            <span
-                                                    t-esc="current_subtotal"
-                                                    t-options='{"widget": "monetary", "display_currency": o.currency_id}'
-                                            />
+                                <t t-foreach="data['full_initial_data']" t-as="line">
+                                    <tr>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.right_label"/>
+                                        </td>
+
+                                        <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.left_label"/>
                                         </td>
                                     </tr>
                                 </t>
-                            </t>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <div style="width:100%;">
-                        <div id="total" class="row" style="width:100%;">
-                            <div style="width:100%;">
-                                <table class="invoice_table" name="invoice_line_table"
-                                       style="width:40%;margin-left:60%;">
-                                    <t t-set="tax_totals" t-value="o.tax_totals"/>
-                                    <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
-                                        <thead style="width:100%,border:2px solid black;border-collapse: collapse;background:#70B1EC">
-                                            <t t-if="o.amount_discount">
-                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                    <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-bottom-color:#fff;border-top-color:#fff">
-                                                        <strong>Total Before Discount</strong>
-                                                    </th>
-                                                    <th class="text-center"
-                                                        style="margin-left:20px;background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-right-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                        <span t-esc="'{}'.format('{:,.2f}'.format(total_before_disc))"/>
-                                                    </th>
-                                                </tr>
-                                            </t>
-                                            <t t-if="o.amount_discount">
-                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                    <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                        <strong>Discount Total</strong>
-                                                    </th>
-                                                    <th class="text-center"
-                                                        style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                        <span t-field="o.amount_discount"/>
-                                                    </th>
-                                                </tr>
-                                            </t>
-                                            <t t-if="o.amount_discount">
-                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;"
-                                                    t-if=" not o.amount_discount">
-                                                    <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                        <strong>Discount Total</strong>
-                                                    </th>
-
-                                                    <th class="text-center"
-                                                        style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                        <span t-field="o.amount_discount"/>
-                                                    </th>
-                                                </tr>
-                                            </t>
-                                            <tr style="width:100%;border:2px solid black;border-collapse: collapse;"
-                                                t-if="not o.amount_discount">
-                                                <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-bottom-color:#fff;border-top-color:#fff">
-                                                    <t t-esc="subtotal['name']"/>
-                                                </th>
-                                                <th class="text-center"
-                                                    style="margin-left:20px;background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-right-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    <span
-                                                            t-att-class="oe_subtotal_footer_separator"
-                                                            t-esc="subtotal['formatted_amount']"
-                                                    />
-                                                </th>
-                                            </tr>
-                                            <tr style="width:100%;border:2px solid black;border-collapse: collapse;"
-                                                t-if="o.amount_discount">
-                                                <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    <t t-esc="subtotal['name']"/>
-                                                </th>
-                                                <th class="text-center"
-                                                    style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    <span
-                                                            t-att-class="oe_subtotal_footer_separator"
-                                                            t-esc="subtotal['formatted_amount']"
-                                                    />
-                                                </th>
-                                            </tr>
-                                            <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
-                                            <!--                                        <t t-call="account.tax_groups_totals"/>-->
-                                            <t t-foreach="tax_totals['groups_by_subtotal'][subtotal_to_show]"
-                                               t-as="amount_by_group">
-                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                    <t t-if="len(tax_totals['groups_by_subtotal'][subtotal_to_show]) > 1">
-                                                        <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                            <span t-esc="amount_by_group['tax_group_name']"/>
-                                                            <span class="text-nowrap">on
-                                                                <t t-esc="amount_by_group['formatted_tax_group_base_amount']"/>
-                                                            </span>
-                                                        </th>
-                                                        <th class="text-center"
-                                                            style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                            <span class="text-nowrap"
-                                                                  t-esc="amount_by_group['formatted_tax_group_amount']"/>
-                                                        </th>
-                                                    </t>
-                                                    <t t-else="">
-                                                        <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                            <span class="text-nowrap"
-                                                                  t-esc="amount_by_group['tax_group_name']"/>
-                                                        </th>
-                                                        <th class="text-center"
-                                                            style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                            <span class="text-nowrap"
-                                                                  t-esc="amount_by_group['formatted_tax_group_amount']"/>
-                                                        </th>
-                                                    </t>
-                                                </tr>
-                                            </t>
-                                            <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    Total
-                                                </th>
-                                                <th class="text-center"
-                                                    style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    <span t-esc="tax_totals['formatted_amount_total']"/>
-                                                </th>
-                                            </tr>
-
-                                            <!--Total amount with all taxes-->
-                                            <!--Payments-->
-                                            <t>
-                                                <t t-if="o.payment_state != 'invoicing_legacy'">
-                                                    <t t-set="payments_vals"
-                                                       t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
-                                                    <t t-foreach="payments_vals" t-as="payment_vals">
-                                                        <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                            <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                                <i class="oe_form_field text-right oe_payment_label">
-                                                                    Paid on
-                                                                    <t t-esc="payment_vals['date']"
-                                                                       t-options='{"widget": "date"}'/>
-                                                                </i>
-                                                            </th>
-                                                            <th class="text-center"
-                                                                style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                                <span t-esc="payment_vals['amount']"
-                                                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                                            </th>
-                                                        </tr>
-                                                    </t>
-                                                </t>
-                                            </t>
 
 
-                                            <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
-                                                <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    Amount Due
-                                                </th>
-                                                <th class="text-center"
-                                                    style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                                    <span t-field="o.amount_residual"/>
-                                                </th>
-                                            </tr>
+                            </table>
+                        </t>
 
-                                        </thead>
+                        <t t-if="data['full_initial_data_design'] == 'horizontal'">
 
+                            <table class="full_initial_data_horizontal" style="width:100%;margin:auto;">
+                                <thead style="width:100%;background:#70B1EC;">
+                                    <t t-foreach="data['full_initial_data']" t-as="line">
+                                        <th name="line.left_label" class="text-center"
+                                            style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                            <t t-esc="line.left_label"/>
+                                            <br/>
+                                            <t t-esc="line.right_label"/>
+                                        </th>
 
                                     </t>
 
 
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <br/>
-                    <table t-if="o.narration" class="invoice_table" style="width:90%;margin:auto;">
-                        <thead style="width:100%;background:#70B1EC;">
-                            <tr style="font-family:Almarai;width:100%;border:2px solid;border-radius:12px">
-                                <th name="customer_po" class="text-center"
-                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
-                                    Notes
-                                </th>
-                                <th name="customer_po" class="text-left"
-                                    style="margin-left:20px;background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-right-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                    <span t-esc="o.narration"/>
-                                </th>
-                            </tr>
-                        </thead>
-                    </table>
-                    <br/>
-                    <t t-set="show_banks" t-value="o.sudo().company_id.filter_companies()"/>
-                    <t t-foreach="show_banks" t-as="bank">
-                        <table class="invoice_table" style="margin-left:10px;width:90%;margin:auto">
-                            <thead style="width:100%,border:2px solid black;border-collapse: collapse;">
-                                <tr>
-                                    <th class="text-left"
-                                        style="padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-                                        Beneficiary Name
-                                    </th>
-                                    <th class="text-left"
-                                        style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-                                        <span t-field="o.company_id.partner_id.ar_name"/>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th class="text-left"
-                                        style="padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        Account Number
-                                    </th>
-                                    <th class="text-left"
-                                        style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <span t-field="bank.acc_no"/>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th class="text-left"
-                                        style="padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-                                        IBAN
-                                    </th>
-                                    <th class="text-left"
-                                        style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-                                        <span t-field="bank.iban"/>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th class="text-left"
-                                        style="padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        Bank Name
-                                    </th>
-                                    <th class="text-left"
-                                        style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <span t-field="bank.bank_id.bank_id.name"/>
-                                    </th>
-                                </tr>
-                            </thead>
-                        </table>
-                        <br/>
+                                </thead>
+
+                                <tbody>
+                                    <t t-foreach="data['full_initial_data']" t-as="line">
+
+
+                                        <td class="text-center"
+                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                        </td>
+                                    </t>
+
+
+                                </tbody>
+                            </table>
+
+
+                        </t>
+
                     </t>
 
+                    <t t-if="data['initial_data_type'] == 'two_section'">
+                        <!-- Two Section Layout -->
+                        <table style="width: 100%">
+                            <td>
+                                <t t-if="data['initial_data_left_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC; ">
+
+
+                                        <t t-foreach="data['initial_data_left']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['initial_data_left']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+
+                                            </t>
+
+
+                                        </thead>
+
+                                        <tbody>
+                                            <t t-foreach="data['initial_data_left']" t-as="line">
+
+
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                                </td>
+                                            </t>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                </t>
+                            </td>
+                            <td>
+                                <t t-if="data['initial_data_right_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC; ">
+
+
+                                        <t t-foreach="data['initial_data_right']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+
+                                    </table>
+                                </t>
+
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['initial_data_right']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+
+                                            </t>
+
+
+                                        </thead>
+
+                                        <tbody>
+                                            <t t-foreach="data['initial_data_right']" t-as="line">
+
+
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                                </td>
+                                            </t>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                </t>
+
+
+                            </td>
+                        </table>
+
+
+                    </t>
+
+                    <t t-if="data['add_hr_after_initial_data']">
+                        <hr/>
+                    </t>
+
+
+                    <t t-if="data['transaction_list']">
+                        <table style="width: 100%; margin: auto; border-collapse: collapse;">
+                            <thead style="background: #70B1EC;">
+                                <tr>
+                                    <!-- Define headers dynamically based on keys and include labels -->
+                                    <t t-foreach="data['transaction_list']" t-as="line">
+                                        <th style="border: 2px solid #fff; padding: 8px; text-align: center; background: #70B1EC;">
+                                            <!-- Display left and right labels from TransactionLine -->
+                                            <div>
+                                                <t t-esc="line.left_label"/>
+                                            </div>
+                                            <div>
+                                                <t t-esc="line.right_label"/>
+                                            </div>
+                                        </th>
+                                    </t>
+                                </tr>
+                            </thead>
+
+                            <tbody style="background: #DDDDDD;">
+                                <!-- Loop through the consolidated data -->
+                                <t t-foreach="template.get_one2many_field_values(active_id=o.id)" t-as="row">
+                                    <tr>
+                                        <t t-foreach="data['transaction_list']" t-as="line">
+                                            <td style="border: 2px solid #fff; padding: 8px; text-align: center; vertical-align: middle;">
+                                                <!-- Display the value for each key -->
+                                                <t t-if="line.field_id.ttype in ('many2one','many2many')">
+                                                    <t t-esc="row.get(line.field_id.name, ' ')"/>
+
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="row.get(line.key, ' ')"/>
+
+                                                </t>
+
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                        <div style="width:100%;">
+                            <div id="total" class="row" style="width:100%;">
+                                <div style="width:100%;">
+                                    <table
+                                            style="width:40%;margin-left:60%;">
+
+
+                                        <t t-foreach="data['transaction_total_ids']" t-as="line">
+                                            <thead style="width:100%,border:2px solid black;border-collapse: collapse;background:#70B1EC">
+
+                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
+                                                    <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
+                                                        <span t-esc="line.left_label"/>
+                                                        <br/>
+                                                        <span t-esc="line.right_label"/>
+                                                    </th>
+                                                    <th class="text-center"
+                                                        style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
+
+                                                        <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                    </th>
+                                            </tr>
+
+
+                                            </thead>
+
+
+                                        </t>
+
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <t t-if="data['add_hr_after_transaction_list']">
+                            <hr/>
+                        </t>
+                    </t>
+
+                    <!-- Summary Data -->
+
+                    <t t-if="data['summary_type'] == 'one_section'">
+                        <!-- Single Section Layout -->
+
+                        <t t-if="data['summary_data_design'] == 'vertical'">
+                            <table style="width:100%; background:#70B1EC;">
+                                <t t-foreach="data['summary_data']" t-as="line">
+                                    <tr>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.right_label"/>
+                                        </td>
+
+                                        <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.left_label"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </t>
+
+                        <t t-if="data['summary_data_design'] == 'horizontal'">
+                            <table class="summary_data_horizontal" style="width:100%;margin:auto;">
+                                <thead style="width:100%;background:#70B1EC;">
+                                    <t t-foreach="data['summary_data']" t-as="line">
+                                        <th name="line.left_label" class="text-center"
+                                            style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                            <t t-esc="line.left_label"/>
+                                            <br/>
+                                            <t t-esc="line.right_label"/>
+                                        </th>
+                                    </t>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="data['summary_data']" t-as="line">
+                                        <td class="text-center"
+                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </t>
+
+                    <t t-if="data['summary_type'] == 'two_section'">
+                        <!-- Two Section Layout -->
+                        <table style="width: 100%">
+                            <td>
+                                <t t-if="data['left_summary_data_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC;">
+                                        <t t-foreach="data['left_summary_data']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['left_summary_data']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+                                            </t>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="data['left_summary_data']" t-as="line">
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                            </td>
+
+                            <td>
+                                <t t-if="data['right_summary_data_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC;">
+                                        <t t-foreach="data['right_summary_data']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['right_summary_data']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+                                            </t>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="data['right_summary_data']" t-as="line">
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                            </td>
+                        </table>
+                    </t>
+
+                    <t t-if="data['add_hr_after_summary_data']">
+                        <hr/>
+                    </t>
+
+
                 </div>
-                <div class="footer" style="font-size:16px">
-                    <hr style="color:#1c9dd9;width:97%;height:2px;background:#1c9dd9"/>
-                    <table style="width:100%;border:0px solid white;">
-                        <tr>
-                            <td style="text-align:center">
-                                <p>
-                                    <i class="fa fa-phone" style="font-size:30px;color:#1c9dd9"></i>
-                                    <strong>
-                                        <span t-esc="info.mobile or info.phone"/>
-                                    </strong>
-                                </p>
 
-                            </td>
-                            <td style="text-align:center">
-                                <p>
-                                    <i class="fa fa-globe" style="font-size:30px;color:#1c9dd9"></i>
-                                    <strong>
-                                        <span t-esc="info.website"/>
-                                    </strong>
-                                </p>
 
-                            </td>
-                            <td style="text-align:center">
-                                <p>
-                                    <i class="fa fa-envelope" style="font-size:30px;color:#1c9dd9"></i>
-                                    <strong>
-                                        <span t-esc="info.email"/>
-                                    </strong>
-                                </p>
-
-                            </td>
-                        </tr>
-                    </table>
-                </div>
             </t>
         </template>
 
-        <template id="report_pro_forma_invoice_template_id">
+        <template id="dynamic_modern_template_id">
             <t t-call="web.html_container">
                 <t t-foreach="docs" t-as="o">
-                    <t t-set="lang"
-                       t-value="o.invoice_user_id.sudo().lang if o.move_type in ('in_invoice', 'in_refund') else o.partner_id.lang"/>
-                    <t t-call="invoice_design_templates.pro_forma_invoice_temp_ctit" t-lang="lang"/>
+
+                    <t t-call="invoice_design_templates.dynamic_modern_style_doc"  />
                 </t>
             </t>
         </template>
 
-        <record id="paperformat_invoice_report" model="report.paperformat">
-            <field name="name">Invoice Report</field>
+        <record id="dynamic_modern_style_format_id" model="report.paperformat">
+            <field name="name">Dynamic Modern Style Template Format</field>
             <field name="default" eval="True"/>
             <field name="format">A4</field>
             <field name="orientation">Portrait</field>
@@ -623,7 +474,7 @@
         </record>
 
         <record id="action_report_pro_forma_invoice_ctit" model="ir.actions.report">
-            <field name="name">Pro-Forma Invoice</field>
+            <field name="name">Pro-Forma Invoice 1</field>
             <field name="model">account.move</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">invoice_design_templates.report_pro_forma_invoice_template_id</field>

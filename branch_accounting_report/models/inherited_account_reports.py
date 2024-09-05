@@ -19,7 +19,7 @@ class AccountReport(models.AbstractModel):
         options['branch'] = True
 
         options['branch_ids'] = previous_options and previous_options.get('branch_ids') or []
-        selected_branch_ids = [int(branch) for branch in options['branch_ids']]
+        selected_branch_ids = [int(branch) for branch in options['branch_ids']] or []
         selected_branchs = selected_branch_ids and self.env['res.branch'].browse(selected_branch_ids) or self.env[
             'res.branch']
         options['selected_branch_ids'] = selected_branchs.mapped('name')
@@ -29,7 +29,7 @@ class AccountReport(models.AbstractModel):
     def _get_options_branch_domain(self, options):
         domain = []
         if options.get('branch_ids'):
-            branch_ids = [int(branch) for branch in options['branch_ids']]
+            branch_ids = [int(branch) for branch in options['branch_ids']] or []
             domain.append(('branch_id', 'in', branch_ids))
 
         return domain

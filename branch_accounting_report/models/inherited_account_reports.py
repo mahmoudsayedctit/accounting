@@ -6,7 +6,7 @@ from odoo import models, fields, api, _
 class AccountReport(models.AbstractModel):
     _inherit = 'account.report'
 
-    filter_branch = None
+
 
     filter_branch = fields.Boolean(
         string="Branch",
@@ -14,8 +14,11 @@ class AccountReport(models.AbstractModel):
     )
 
     def _init_options_branch(self, options, previous_options=None):
-        if not self.filter_branch:
-            return
+
+
+
+        # if not self.filter_branch:
+        #     return
         options['branch'] = True
 
         options['branch_ids'] = previous_options and previous_options.get('branch_ids') or []
@@ -24,6 +27,8 @@ class AccountReport(models.AbstractModel):
             'res.branch']
         options['selected_branch_ids'] = selected_branchs.mapped('name')
 
+        print("OOO",options)
+
 
     @api.model
     def _get_options_branch_domain(self, options):
@@ -31,6 +36,8 @@ class AccountReport(models.AbstractModel):
         if options.get('branch_ids'):
             branch_ids = [int(branch) for branch in options['branch_ids']] or []
             domain.append(('branch_id', 'in', branch_ids))
+
+
 
         return domain
 

@@ -194,17 +194,5 @@
 
 
         </template>
-
-        <record id="report_layout_custom_standard" model="report.layout">
-            <field name="name">Custom Standard</field>
-            <field name="sequence">4</field>
-            <field name="view_id" ref="invoices_report_custom.custom_external_layout_standard"/>
-        </record>
-        <record id="report_layout_custom_boxed" model="report.layout">
-            <field name="name">Custom Boxed</field>
-            <field name="sequence">4</field>
-            <field name="view_id" ref="invoices_report_custom.custom_external_layout_boxed"/>
-        </record>
-
     </data>
 </odoo>

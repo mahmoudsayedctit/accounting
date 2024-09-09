@@ -333,10 +333,11 @@
                                 <span style="width:10%;margin-left:50px">
                                     Sales Man :
                                 </span>
+                                <span dir="ltr" style="width:30%;margin-left:50px" t-esc="o.user_id.name"/>
+
                                 <span style="margin-left:50px" class="text-right" dir="rtl">
                                     البائع :
                                 </span>
-                                <span style="width:30%;margin-left:50px" t-esc="o.user_id.name"/>
                             </div>
                         </div>
 

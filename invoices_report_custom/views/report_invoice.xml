@@ -47,9 +47,6 @@
                 </span>
             </xpath>
 
-            <xpath expr="//div[@id='informations']//div[5] " position="replace">
-            </xpath>
-
             <xpath expr="//t[@t-set='address']//div[hasclass('mt16')]" position="before">
                 <div class="d-flex justify-content-end align-items-center gap-2"
                      style="text-align: right" t-if="o.partner_id.ref" name="customer_ref">

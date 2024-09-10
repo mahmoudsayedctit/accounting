@@ -209,7 +209,7 @@ class StockMove(models.Model):
 
 
     def _action_done(self, cancel_backorder=False):
-        res = super(StockMove,self)._action_done(cancel_backorder=False)
+        res = super(StockMove,self)._action_done(cancel_backorder=cancel_backorder)
         if res:
             picking = res.mapped('picking_id')
             if picking and picking.branch_id:

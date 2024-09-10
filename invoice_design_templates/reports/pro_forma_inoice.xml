@@ -1,0 +1,490 @@
+<odoo>
+    <data>
+
+
+        <template id="dynamic_modern_style_doc">
+            <t t-call="web.external_layout">
+
+                <t t-set="o" t-value="o.with_context(lang=lang)"/>
+
+                <div style="margin-top:10px;" class="page" dir="rtl">
+
+
+                    <t t-set="template" t-value="o.company_id.get_template(model_name=context.get('active_model'))"/>
+                    <t t-set="data" t-value="o.company_id.get_template_data(model_name=context.get('active_model'))"/>
+
+                    <center>
+                        <h2>
+                            <t t-esc="data['title']"/>
+                        </h2>
+                        <h3>
+                            <t t-esc="data['second_title']"/>
+                        </h3>
+
+                    </center>
+
+                    <!-- Initial Data -->
+                    <t t-if="data['initial_data_type'] == 'one_section'">
+                        <!-- Single Section Layout -->
+
+
+                        <t t-if="data['full_initial_data_design'] == 'vertical'">
+                            <table style="width:100%; background:#70B1EC; ">
+
+
+                                <t t-foreach="data['full_initial_data']" t-as="line">
+                                    <tr>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.right_label"/>
+                                        </td>
+
+                                        <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.left_label"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+
+                            </table>
+                        </t>
+
+                        <t t-if="data['full_initial_data_design'] == 'horizontal'">
+
+                            <table class="full_initial_data_horizontal" style="width:100%;margin:auto;">
+                                <thead style="width:100%;background:#70B1EC;">
+                                    <t t-foreach="data['full_initial_data']" t-as="line">
+                                        <th name="line.left_label" class="text-center"
+                                            style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                            <t t-esc="line.left_label"/>
+                                            <br/>
+                                            <t t-esc="line.right_label"/>
+                                        </th>
+
+                                    </t>
+
+
+                                </thead>
+
+                                <tbody>
+                                    <t t-foreach="data['full_initial_data']" t-as="line">
+
+
+                                        <td class="text-center"
+                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                        </td>
+                                    </t>
+
+
+                                </tbody>
+                            </table>
+
+
+                        </t>
+
+                    </t>
+
+                    <t t-if="data['initial_data_type'] == 'two_section'">
+                        <!-- Two Section Layout -->
+                        <table style="width: 100%">
+                            <td>
+                                <t t-if="data['initial_data_left_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC; ">
+
+
+                                        <t t-foreach="data['initial_data_left']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['initial_data_left']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+
+                                            </t>
+
+
+                                        </thead>
+
+                                        <tbody>
+                                            <t t-foreach="data['initial_data_left']" t-as="line">
+
+
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                                </td>
+                                            </t>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                </t>
+                            </td>
+                            <td>
+                                <t t-if="data['initial_data_right_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC; ">
+
+
+                                        <t t-foreach="data['initial_data_right']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+
+                                    </table>
+                                </t>
+
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['initial_data_right']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+
+                                            </t>
+
+
+                                        </thead>
+
+                                        <tbody>
+                                            <t t-foreach="data['initial_data_right']" t-as="line">
+
+
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+
+                                                </td>
+                                            </t>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                </t>
+
+
+                            </td>
+                        </table>
+
+
+                    </t>
+
+                    <t t-if="data['add_hr_after_initial_data']">
+                        <hr/>
+                    </t>
+
+
+                    <t t-if="data['transaction_list']">
+                        <table style="width: 100%; margin: auto; border-collapse: collapse;">
+                            <thead style="background: #70B1EC;">
+                                <tr>
+                                    <!-- Define headers dynamically based on keys and include labels -->
+                                    <t t-foreach="data['transaction_list']" t-as="line">
+                                        <th style="border: 2px solid #fff; padding: 8px; text-align: center; background: #70B1EC;">
+                                            <!-- Display left and right labels from TransactionLine -->
+                                            <div>
+                                                <t t-esc="line.left_label"/>
+                                            </div>
+                                            <div>
+                                                <t t-esc="line.right_label"/>
+                                            </div>
+                                        </th>
+                                    </t>
+                                </tr>
+                            </thead>
+
+                            <tbody style="background: #DDDDDD;">
+                                <!-- Loop through the consolidated data -->
+                                <t t-foreach="template.get_one2many_field_values(active_id=o.id)" t-as="row">
+                                    <tr>
+                                        <t t-foreach="data['transaction_list']" t-as="line">
+                                            <td style="border: 2px solid #fff; padding: 8px; text-align: center; vertical-align: middle;">
+                                                <!-- Display the value for each key -->
+                                                <t t-if="line.field_id.ttype in ('many2one','many2many')">
+                                                    <t t-esc="row.get(line.field_id.name, ' ')"/>
+
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="row.get(line.key, ' ')"/>
+
+                                                </t>
+
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                        <div style="width:100%;">
+                            <div id="total" class="row" style="width:100%;">
+                                <div style="width:100%;">
+                                    <table
+                                            style="width:40%;margin-left:60%;">
+
+
+                                        <t t-foreach="data['transaction_total_ids']" t-as="line">
+                                            <thead style="width:100%,border:2px solid black;border-collapse: collapse;background:#70B1EC">
+
+                                                <tr style="width:100%;border:2px solid black;border-collapse: collapse;">
+                                                    <th style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
+                                                        <span t-esc="line.left_label"/>
+                                                        <br/>
+                                                        <span t-esc="line.right_label"/>
+                                                    </th>
+                                                    <th class="text-center"
+                                                        style="background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
+
+                                                        <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                    </th>
+                                            </tr>
+
+
+                                            </thead>
+
+
+                                        </t>
+
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <t t-if="data['add_hr_after_transaction_list']">
+                            <hr/>
+                        </t>
+                    </t>
+
+                    <!-- Summary Data -->
+
+                    <t t-if="data['summary_type'] == 'one_section'">
+                        <!-- Single Section Layout -->
+
+                        <t t-if="data['summary_data_design'] == 'vertical'">
+                            <table style="width:100%; background:#70B1EC;">
+                                <t t-foreach="data['summary_data']" t-as="line">
+                                    <tr>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.right_label"/>
+                                        </td>
+
+                                        <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                        <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                            <span t-esc="line.left_label"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </t>
+
+                        <t t-if="data['summary_data_design'] == 'horizontal'">
+                            <table class="summary_data_horizontal" style="width:100%;margin:auto;">
+                                <thead style="width:100%;background:#70B1EC;">
+                                    <t t-foreach="data['summary_data']" t-as="line">
+                                        <th name="line.left_label" class="text-center"
+                                            style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                            <t t-esc="line.left_label"/>
+                                            <br/>
+                                            <t t-esc="line.right_label"/>
+                                        </th>
+                                    </t>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="data['summary_data']" t-as="line">
+                                        <td class="text-center"
+                                            style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                            <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                        </td>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </t>
+
+                    <t t-if="data['summary_type'] == 'two_section'">
+                        <!-- Two Section Layout -->
+                        <table style="width: 100%">
+                            <td>
+                                <t t-if="data['left_summary_data_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC;">
+                                        <t t-foreach="data['left_summary_data']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['left_summary_data']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+                                            </t>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="data['left_summary_data']" t-as="line">
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                            </td>
+
+                            <td>
+                                <t t-if="data['right_summary_data_design'] == 'vertical'">
+                                    <table style="width:100%; background:#70B1EC;">
+                                        <t t-foreach="data['right_summary_data']" t-as="line">
+                                            <tr>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.right_label"/>
+                                                </td>
+
+                                                <td style="border:2px solid #fff; background:#DDDDDD; text-align:center; padding:3px;">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                                <td style="border:2px solid #fff; background:#70B1EC; text-align:center; padding:3px;font-size:18px;">
+                                                    <span t-esc="line.left_label"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <table style="width:100%;margin:auto;">
+                                        <thead style="width:100%;background:#70B1EC;">
+                                            <t t-foreach="data['right_summary_data']" t-as="line">
+                                                <th name="line.left_label" class="text-center"
+                                                    style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
+                                                    <t t-esc="line.left_label"/>
+                                                    <br/>
+                                                    <t t-esc="line.right_label"/>
+                                                </th>
+                                            </t>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="data['right_summary_data']" t-as="line">
+                                                <td class="text-center"
+                                                    style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
+                                                    <span t-esc="template.get_field_value(field_name=line.field_id.name, key=line.key, active_id=o.id)"/>
+                                                </td>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                            </td>
+                        </table>
+                    </t>
+
+                    <t t-if="data['add_hr_after_summary_data']">
+                        <hr/>
+                    </t>
+
+
+                </div>
+
+
+            </t>
+        </template>
+
+        <template id="dynamic_modern_template_id">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+
+                    <t t-call="invoice_design_templates.dynamic_modern_style_doc"  />
+                </t>
+            </t>
+        </template>
+
+        <record id="dynamic_modern_style_format_id" model="report.paperformat">
+            <field name="name">Dynamic Modern Style Template Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">60</field>
+            <field name="margin_bottom">15</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">60</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="action_report_pro_forma_invoice_ctit" model="ir.actions.report">
+            <field name="name">Pro-Forma Invoice 1</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">invoice_design_templates.report_pro_forma_invoice_template_id</field>
+            <field name="report_file">invoice_design_templates.report_pro_forma_invoice_template_id</field>
+            <field name="paperformat_id" ref="invoice_design_templates.paperformat_invoice_report"/>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="attachment"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

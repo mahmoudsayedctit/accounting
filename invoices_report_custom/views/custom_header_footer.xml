@@ -5,8 +5,17 @@
         <template id="custom_external_layout_standard">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
+                    <t t-if="o._context.get('branch_field',False)">
+                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
+                    </t>
+                    <t t-elif="'branch_id' in o">
+
+                    </t>
+                    <t t-else="">
+                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                    </t>
+
+                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
                 </div>
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
@@ -155,8 +164,17 @@
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
+                    <t t-if="o._context.get('branch_field',False)">
+                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
+                    </t>
+                    <t t-elif="'branch_id' in o">
+
+                    </t>
+                    <t t-else="">
+                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                    </t>
+
+                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
                 </div>
 
                 <div dir="ltr"

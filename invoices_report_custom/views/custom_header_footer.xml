@@ -30,7 +30,7 @@
                                 Almutamayyizah Commercial Co.
 -->
 
-                                <span t-esc="branch.company_report_en"/>
+                                <span t-esc="branch and branch.company_report_en"/>
 
                             </span>
                         </div>
@@ -67,7 +67,7 @@
 <!--
                                 المتميزة التجارية
 -->
-                                <span t-esc="branch.company_report_ar"/>
+                                <span t-esc=" branch and branch.company_report_ar"/>
 
                             </span>
                         </div>
@@ -190,7 +190,7 @@
                                 Almutamayyizah Commercial Co.
 -->
 
-                                <span t-esc="branch.company_report_en"/>
+                                <span  t-esc="branch and branch.company_report_en"/>
 
                             </span>
                         </div>
@@ -227,7 +227,7 @@
 <!--
                                 المتميزة التجارية
 -->
-                                <span t-esc="branch.company_report_ar"/>
+                                <span t-esc="branch and branch.company_report_ar"/>
 
                             </span>
                         </div>

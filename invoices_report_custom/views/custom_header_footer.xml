@@ -5,8 +5,17 @@
         <template id="custom_external_layout_standard">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
+                    <t t-if="o and o._context.get('branch_field',False)">
+                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
+                    </t>
+                    <t t-elif=" o and 'branch_id' in o">
+                        <t t-set="branch" t-value="o.branch_id"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                    </t>
+
+                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
                 </div>
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
@@ -17,9 +26,9 @@
                                 <span style="font-size:25px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
-<!--
-                                Almutamayyizah Commercial Co.
--->
+                                <!--
+                                                                Almutamayyizah Commercial Co.
+                                -->
 
                                 <span t-esc="branch and branch.company_report_en"/>
 
@@ -52,12 +61,12 @@
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                            <span style="font-size:25px;font-weight:900;color:red;">
-                                بلادي
-                            </span>
-<!--
-                                المتميزة التجارية
--->
+                                <span style="font-size:25px;font-weight:900;color:red;">
+                                    بلادي
+                                </span>
+                                <!--
+                                                                المتميزة التجارية
+                                -->
                                 <span t-esc=" branch and branch.company_report_ar"/>
 
                             </span>
@@ -155,10 +164,18 @@
         <template id="custom_external_layout_boxed">
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
-                    <t t-set="branch" t-value="o and o.sudo().branch_id"/>
-                    <t t-set="ar_branch" t-value="o and o.sudo().branch_id.with_context(lang='ar_001')"/>
-                </div>
+                    <t t-if="o and o._context.get('branch_field',False)">
+                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
+                    </t>
+                    <t t-elif=" o and 'branch_id' in o">
+                        <t t-set="branch" t-value="o.branch_id"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                    </t>
 
+                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
+                </div>
                 <div dir="ltr"
                      style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
                      class="row">
@@ -168,11 +185,11 @@
                                 <span style="font-size:25px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
-<!--
-                                Almutamayyizah Commercial Co.
--->
+                                <!--
+                                                                Almutamayyizah Commercial Co.
+                                -->
 
-                                <span  t-esc="branch and branch.company_report_en"/>
+                                <span t-esc="branch and branch.company_report_en"/>
 
                             </span>
                         </div>
@@ -203,12 +220,12 @@
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                            <span style="font-size:25px;font-weight:900;color:red;">
-                                بلادي
-                            </span>
-<!--
-                                المتميزة التجارية
--->
+                                <span style="font-size:25px;font-weight:900;color:red;">
+                                    بلادي
+                                </span>
+                                <!--
+                                                                المتميزة التجارية
+                                -->
                                 <span t-esc="branch and branch.company_report_ar"/>
 
                             </span>

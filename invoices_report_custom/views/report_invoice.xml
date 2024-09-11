@@ -122,12 +122,12 @@
                         </table>
                     </div>
                     <div style="width:25%;float:left;">
-                        <div class="text-center" style="font-weight:bold;font-size:16px;">
+                        <div class="text-center" style="font-weight:bold;font-size:20px;">
                             <t t-if="o.quotation_type == 'cash'">
-                                <span style="border:1px solid black;padding:2px;">مبيع نقدي</span>
+                                <span style="border:1px solid black;padding:2px;color:#00000">مبيع نقدي</span>
                             </t>
                             <t t-else="">
-                                <span style="border:1px solid black;padding:2px;">مبيع آجل</span>
+                                <span style="border:1px solid black;padding:2px;color:#00000">مبيع آجل</span>
                             </t>
                         </div>
                         <div class="text-center" style="margin-top:10px;">
@@ -213,13 +213,13 @@
                                 <td style="width:100%;border-bottom:1px solid black;border-right:0px solid white;"
                                     colspan="2">
                                     <div style="margin-top:10px;" class="text-center">
-                                        <span style="border-bottom:1px solid black;font-size:13px;"
+                                        <span style="border-bottom:1px solid black;font-size:18px;font-weight:bold;color:#00000"
                                               t-esc="o.partner_id.name"/>
                                     </div>
                                     <br/>
                                     <div t-esc="o.partner_id"
                                          t-options='{"widget": "contact", "fields": ["address"]}'
-                                         style="padding-left:5px;margin-top:10px;width:100%;"/>
+                                         style="padding-left:5px;margin-top:10px;width:100%;font-weight:bold;font-size:14px;"/>
                                     <div style="padding-left:5px;margin-top:10px;" t-if="o.partner_id.ref"
                                          name="customer_code">
                                         <span style="white-space:nowrap;float: left;">
@@ -413,7 +413,7 @@
                                     </div>
                                     <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                         <span style="margin-left:5px">
-                                            <span t-esc="o.amount_total - o.amount_discount"/>
+                                            <span t-esc="current_subtotal - o.amount_discount"/>
                                         </span>
                                     </div>
                                 </div>

@@ -265,7 +265,7 @@
                 <t t-set="count" t-value="0"/>
                 <t t-foreach="lines" t-as="line">
                     <t t-set="count" t-value="count + 1"/>
-                    <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                    <t t-set="current_subtotal" t-value="current_subtotal + (line.quantity * line.price_unit)"/>
                     <t t-set="current_total" t-value="current_subtotal + line.price_total"
                        t-if="o.tax_calculation_rounding_method == 'round_per_line'"/>
 
@@ -406,7 +406,7 @@
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
                                             <span style="margin-left:5px">
-                                                <span t-esc="current_subtotal"/>
+                                                <span t-esc="round(current_subtotal,2)"/>
                                             </span>
                                         </div>
                                     </div>
@@ -418,7 +418,7 @@
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px">
-                                                <span t-esc="o.amount_discount"/>
+                                                <span t-esc="round(o.amount_discount,2)"/>
                                             </span>
                                         </div>
                                     </div>
@@ -430,7 +430,7 @@
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px">
-                                                <span t-esc="current_subtotal - o.amount_discount"/>
+                                                <span t-esc="round(current_subtotal - o.amount_discount ,2)"/>
                                             </span>
                                         </div>
                                     </div>
@@ -472,7 +472,7 @@
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px">
-                                                <span t-esc="o.amount_total"/>
+                                                <span t-esc="round(o.amount_total ,2)"/>
                                             </span>
                                         </div>
                                     </div>

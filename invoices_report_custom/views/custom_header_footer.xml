@@ -23,7 +23,7 @@
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:900;color:red;">
+                                <span style="font-size:30px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
                                 <!--
@@ -37,7 +37,7 @@
                         <div class="row" style=";margin-left:30px">
                             <span t-esc="branch and branch.address"/>
                         </div>
-                        <div class="row" style=";margin-left:30px">
+                        <div t-if="branch and branch.telephone" class="row" style=";margin-left:30px">
                             <span>Tel:</span>
                             <span t-esc="branch and branch.telephone"/>
                         </div>
@@ -61,7 +61,7 @@
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                                <span style="font-size:25px;font-weight:900;color:red;">
+                                <span style="font-size:30px;font-weight:900;color:red;">
                                     بلادي
                                 </span>
                                 <!--
@@ -74,7 +74,7 @@
                         <div class="row" style=";margin-right:30px">
                             <span t-esc="branch and branch.ar_address"/>
                         </div>
-                        <div class="row" style=";margin-right:30px">
+                        <div t-if="ar_branch and ar_branch.telephone" class="row" style=";margin-right:30px">
 
                             <span>تلفون :</span>
                             <span t-esc="ar_branch and ar_branch.telephone"/>
@@ -182,7 +182,7 @@
                     <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
                         <div class="row" style=";margin-left:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
-                                <span style="font-size:25px;font-weight:900;color:red;">
+                                <span style="font-size:30px;font-weight:900;color:red;">
                                     Biladi
                                 </span>
                                 <!--
@@ -196,7 +196,7 @@
                         <div class="row" style=";margin-left:30px">
                             <span t-esc="branch and branch.address"/>
                         </div>
-                        <div class="row" style=";margin-left:30px">
+                        <div t-if="branch and branch.telephone" class="row" style=";margin-left:30px">
                             <span>Tel:</span>
                             <span t-esc="branch and branch.telephone"/>
                         </div>
@@ -220,7 +220,7 @@
                         <div class="row" style=";margin-right:5px">
                             <span style="font-size:20px;font-weight:600;color: #0000;">
                                 شركة
-                                <span style="font-size:25px;font-weight:900;color:red;">
+                                <span style="font-size:30px;font-weight:900;color:red;">
                                     بلادي
                                 </span>
                                 <!--
@@ -233,7 +233,7 @@
                         <div class="row" style=";margin-right:30px">
                             <span t-esc="branch and branch.ar_address"/>
                         </div>
-                        <div class="row" style=";margin-right:30px">
+                        <div t-if="ar_branch and ar_branch.telephone" class="row" style=";margin-right:30px">
 
                             <span>تلفون :</span>
                             <span t-esc="ar_branch and ar_branch.telephone"/>

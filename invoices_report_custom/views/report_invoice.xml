@@ -50,7 +50,7 @@
             <xpath expr="//strong[contains(text(), ':رقم إشارة الدفعة')]" position="replace">
             </xpath>
             <xpath expr="//div[@id='informations']" position="replace">
-                <div t-if="o.branch_id.name == o.branch_id.company_id.name" style="margin-top:15px;">
+                <div t-if="len(o.branch_id.address) >= 50" style="margin-top:15px;">
                     <br/>
                 </div>
                 <div style="width:100%;display:inline-block;">

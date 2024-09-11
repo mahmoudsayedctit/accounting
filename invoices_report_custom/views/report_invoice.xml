@@ -50,6 +50,9 @@
             <xpath expr="//strong[contains(text(), ':رقم إشارة الدفعة')]" position="replace">
             </xpath>
             <xpath expr="//div[@id='informations']" position="replace">
+                <div t-if="o.branch_id.name == o.branch_id.company_id.name" style="margin-top:15px;">
+                    <br/>
+                </div>
                 <div style="width:100%;display:inline-block;">
                     <div class="table_capsule_border" style="width:37.5%;float:left;font-size:12px;font-weight:bold;">
                         <table style="border-collapse: collapse;width:100%;border-left:0px solid white;border-right:0px solid white;border-top:0px solid white;border-bottom:0px solid white;">

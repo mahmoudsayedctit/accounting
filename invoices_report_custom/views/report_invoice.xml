@@ -129,10 +129,20 @@
                     <div style="width:20%;float:left;">
                         <div class="text-center" style="font-weight:bold;font-size:20px;">
                             <t t-if="o.quotation_type == 'cash'">
-                                <span style="border:2px solid black;padding:5px;color:#00000">مبيع نقدي</span>
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع نقدي
+                                </span>
                             </t>
                             <t t-else="">
-                                <span style="border:2px solid black;padding:5px;color:#00000">مبيع آجل</span>
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع آجل
+                                </span>
                             </t>
                         </div>
                         <div class="text-center" style="margin-top:15px;">
@@ -282,12 +292,12 @@
                                 <span class="text-nowrap" t-field="line.price_subtotal"/>
                             </td>
 
-<!--
-                            <td t-if="display_discount"
-                                class="text-end">
-                                <span class="text-nowrap" t-esc="round(line.discount,2)"/>
-                            </td>
--->
+                            <!--
+                                                        <td t-if="display_discount"
+                                                            class="text-end">
+                                                            <span class="text-nowrap" t-esc="round(line.discount,2)"/>
+                                                        </td>
+                            -->
                             <td class="text-end">
                                 <span class="text-nowrap" t-field="line.price_unit"/>
                             </td>
@@ -454,10 +464,10 @@
                                                                 <span class="text-nowrap"
                                                                       t-esc="amount_by_group['formatted_tax_group_amount']"/>
                                                             </div>
-<!--                                                            <div class="text-left" style=";margin-left:5px">-->
-<!--                                                                <span class="text-nowrap"-->
-<!--                                                                      t-esc="amount_by_group['tax_group_name']"/>-->
-<!--                                                            </div>-->
+                                                            <!--                                                            <div class="text-left" style=";margin-left:5px">-->
+                                                            <!--                                                                <span class="text-nowrap"-->
+                                                            <!--                                                                      t-esc="amount_by_group['tax_group_name']"/>-->
+                                                            <!--                                                            </div>-->
                                                         </t>
                                                     </div>
                                                 </t>

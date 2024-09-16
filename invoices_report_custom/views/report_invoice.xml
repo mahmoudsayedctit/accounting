@@ -402,7 +402,7 @@
                                         </div>
                                         <div style="width:100%;border: 1px solid black;margin-top:5px"
                                              class="text-center">
-                                            <span t-field="o.partner_id.credit"/>
+                                            <span t-esc="round((o.partner_id.debit - o.partner_id.credit ) * -1 , 4) "/>
                                         </div>
                                     </div>
                                 </div>

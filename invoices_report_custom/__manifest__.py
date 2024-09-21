@@ -18,7 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','account','l10n_gcc_invoice','branch'],
+    'depends': ['base','account','l10n_gcc_invoice','branch','dynamic_qrcode_dimensions',],
 
     # always loaded
     'data': [
@@ -27,6 +27,9 @@ Long description of module's purpose
         'views/report_invoice.xml',
         'views/report_sale_order.xml',
         'views/vendor_payment_receipt.xml',
+        'views/payment.xml',
+        'views/sale_order.xml',
+        'views/account_move.xml',
     ],
 
 }

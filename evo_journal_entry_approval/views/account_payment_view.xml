@@ -20,8 +20,8 @@
                         invisible="waiting_state != 'waiting_for_approval' or  state == 'cancel'"/>
             </xpath>
             <xpath expr="//button[@name='action_draft']" position="attributes">
-                <attribute name="invisible">state not in ['posted','cancel'] or waiting_state != 'waiting_for_approval'
-                </attribute>
+<!--                <attribute name="invisible">state not in ['posted','cancel'] or waiting_state != 'waiting_for_approval'</attribute>-->
+                <attribute name="invisible">state not in ['posted','cancel']</attribute>
             </xpath>
             <xpath expr="//button[@name='action_post']" position="attributes">
                 <attribute name="invisible">state != 'draft' or approval_hide == True

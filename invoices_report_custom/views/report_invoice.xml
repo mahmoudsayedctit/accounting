@@ -419,7 +419,7 @@
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;"
                                              class="text-right"
                                              dir="rtl">
-                                            <span style="margin-right:5px">المبلغ قبل الضريبة</span>
+                                            <span style="margin-right:5px;font-weight:bold;">المبلغ قبل الضريبة</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
                                             <span style="margin-left:5px;font-weight:bold;">
@@ -431,7 +431,7 @@
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-right:5px"
                                              class="text-right"
                                              dir="rtl">
-                                            <span style="margin-right:5px">الخصم</span>
+                                            <span style="margin-right:5px;font-weight:bold;">الخصم</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px;font-weight:bold;">
@@ -443,7 +443,7 @@
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;"
                                              class="text-right"
                                              dir="rtl">
-                                            <span style="margin-right:5px">الاجمالي بعد الخصم</span>
+                                            <span style="margin-right:5px;font-weight:bold;">الاجمالي بعد الخصم</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px;font-weight:bold;">
@@ -455,7 +455,7 @@
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;"
                                              class="text-right"
                                              dir="rtl">
-                                            <span style="margin-right:5px">ضريبة القيمة المضافة</span>
+                                            <span style="margin-right:5px;font-weight:bold;">ضريبة القيمة المضافة</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-right:5px">
 
@@ -485,7 +485,7 @@
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;"
                                              class="text-right"
                                              dir="rtl">
-                                            <span style="margin-right:5px">الصافي</span>
+                                            <span style="margin-right:5px;font-weight:bold;">الصافي</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px;font-weight:bold;">

@@ -6,12 +6,12 @@
             <field name="default" eval="True"/>
             <field name="format">A4</field>
             <field name="orientation">Portrait</field>
-            <field name="margin_top">40</field>
+            <field name="margin_top">47</field>
             <field name="margin_bottom">32</field>
             <field name="margin_left">7</field>
             <field name="margin_right">7</field>
             <field name="header_line" eval="False"/>
-            <field name="header_spacing">40</field>
+            <field name="header_spacing">47</field>
             <field name="dpi">90</field>
         </record>
         <record id="account.account_invoices" model="ir.actions.report">
@@ -40,6 +40,9 @@
                 </style>
             </xpath>
             <xpath expr="//h3" position="replace">
+            </xpath>
+            <xpath expr="//table[@name='invoice_line_table']" position="attributes">
+                <attribute name="dir">rtl</attribute>
             </xpath>
             <xpath expr="//th[@name='th_taxes']" position="replace">
             </xpath>
@@ -281,11 +284,11 @@
                     <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
                         <t t-if="line.display_type not in ('line_note', 'line_section')"
                            name="account_invoice_line_accountable">
-<!--
-                            <t t-if="count % 10 == 0">
-                                <p style="page-break-after:always;"/>
-                            </t>
--->
+                            <!--
+                                                        <t t-if="count % 10 == 0">
+                                                            <p style="page-break-after:always;"/>
+                                                        </t>
+                            -->
                             <td class="text-end o_price_total">
                                 <span class="text-nowrap" t-field="line.price_total"/>
                             </td>

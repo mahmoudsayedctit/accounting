@@ -80,7 +80,7 @@
                                 </td>
                                 <td class="text-center"
                                     style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
-                                    <span t-esc="o.name"/>
+                                    <span style="font-weight:bold;" t-esc="o.name"/>
                                 </td>
                             </tr>
                             <tr>
@@ -113,7 +113,7 @@
                                 </td>
                                 <td class="text-center"
                                     style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
-                                    <span t-esc="o.warehouse_id.name"/>
+                                    <span style="font-weight:bold;" t-esc="o.warehouse_id.name"/>
                                 </td>
                             </tr>
                             <tr>
@@ -313,7 +313,7 @@
                                 <span t-field="line.product_uom_id" groups="uom.group_uom"/>
                                 <t t-set="remarks" t-value="remarks + line.quantity"/>
                             </td>
-                            <td name="account_invoice_line_name" class="text-end">
+                            <td style="font-weight:bold;" name="account_invoice_line_name" class="text-end">
                                 <t t-if="line.product_id">
                                     <t t-set="arabic_name"
                                        t-value="line.with_context(lang='ar_001').product_id.display_name"/>
@@ -349,7 +349,7 @@
                         </t>
                         <t t-if="line.display_type == 'line_note'">
                             <td colspan="99">
-                                <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                <span  t-field="line.name" t-options="{'widget': 'text'}"/>
                             </td>
                         </t>
                     </tr>
@@ -422,7 +422,7 @@
                                             <span style="margin-right:5px">المبلغ قبل الضريبة</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
-                                            <span style="margin-left:5px">
+                                            <span style="margin-left:5px;font-weight:bold;">
                                                 <span t-esc="round(current_subtotal,2)"/>
                                             </span>
                                         </div>
@@ -434,7 +434,7 @@
                                             <span style="margin-right:5px">الخصم</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                            <span style="margin-left:5px">
+                                            <span style="margin-left:5px;font-weight:bold;">
                                                 <span t-esc="round(o.amount_discount,2)"/>
                                             </span>
                                         </div>
@@ -446,7 +446,7 @@
                                             <span style="margin-right:5px">الاجمالي بعد الخصم</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                            <span style="margin-left:5px">
+                                            <span style="margin-left:5px;font-weight:bold;">
                                                 <span t-esc="round(current_subtotal - o.amount_discount ,2)"/>
                                             </span>
                                         </div>
@@ -467,7 +467,7 @@
                                                    t-as="amount_by_group">
                                                     <div class="text-left">
                                                         <t>
-                                                            <div class="text-left" style=";margin-left:5px">
+                                                            <div class="text-left" style=";margin-left:5px;font-weight:bold;">
                                                                 <span class="text-nowrap"
                                                                       t-esc="amount_by_group['formatted_tax_group_amount']"/>
                                                             </div>
@@ -488,7 +488,7 @@
                                             <span style="margin-right:5px">الصافي</span>
                                         </div>
                                         <div style="width:50%; border: 1px solid black; border-radius: 8px;">
-                                            <span style="margin-left:5px">
+                                            <span style="margin-left:5px;font-weight:bold;">
                                                 <span t-esc="round(o.amount_total ,2)"/>
                                             </span>
                                         </div>

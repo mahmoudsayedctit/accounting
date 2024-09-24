@@ -24,6 +24,7 @@ function formatBranchIds(bids, separator = ",") {
 
 function computeActiveBranchIds(bids) {
     const { user_branches } = session;
+    console.log('user_branches',user_branches)
     let activeBranchIds = bids || [];
     const availableBranchesFromSession = user_branches.allowed_branches;
     const notAllowedBranches = activeBranchIds.filter(

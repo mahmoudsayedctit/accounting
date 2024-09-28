@@ -1,0 +1,120 @@
+from odoo import fields, models, api
+import json
+
+
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    # def action_post(self):
+    #     res = super(AccountMove, self).action_post()
+    #     for move in self:
+    #         move = move.sudo()
+    #         if move.quotation_type == 'cash':
+    #             if move.move_type in ['out_refund', 'out_invoice']:
+    #                 if move.amount_residual > 0:
+    #                     account_register_obj = self.env['account.payment.register'].sudo()
+    #                     payment_register = account_register_obj.with_context(
+    #                         active_model='account.move',
+    #                         active_id=move.id,
+    #                         active_ids=move.ids
+    #                     ).create({
+    #                         # 'amount' : move.amount_residual,
+    #                         # 'journal_id':move.journal_id.id ,
+    #                         # 'branch_id':move.branch_id.id
+    #                     })
+    #                     payment_register.action_create_payments()
+    #
+    #         elif move.quotation_type == 'credit':
+    #             sale_id = self.env['sale.order'].sudo().search([('invoice_ids', 'in', move.ids)], limit=1)
+    #             order_credit_notes = sale_id.invoice_ids.filtered(lambda i: i.move_type == 'out_refund').sorted(
+    #                 lambda l: l.id, reverse=True)
+    #             credit_note = order_credit_notes[0] if order_credit_notes.ids else False
+    #             original_move = sale_id.invoice_ids.filtered(lambda l: l.move_type == 'out_invoice').sorted(
+    #                 lambda i: i.id)
+    #             original_move = original_move[0] if original_move.ids else False
+    #             if credit_note and original_move:
+    #                 lines_list = []
+    #                 pay_dic = original_move.invoice_outstanding_credits_debits_widget
+    #                 if pay_dic:
+    #                     js_dic = pay_dic
+    #                     pay_content = js_dic.get('content', False)
+    #                     next_pay_content = pay_content[-1]
+    #                     next_line_id = next_pay_content.get('id', False)
+    #                     next_line_id = int(next_line_id)
+    #                     next_line_move_id = next_pay_content.get('move_id', False)
+    #                     print('>>>>>>>>>>>>next_line_id', next_line_id)
+    #                     if original_move.payment_state == 'paid':
+    #                         print('ddddddddddddddddddddddddd')
+    #                         credit_note.js_assign_outstanding_line(next_line_id)
+    #                     else:
+    #                         for content in pay_content:
+    #                             if content:
+    #                                 print('cccccccccccccccccccccccc', content)
+    #                                 line_move_id = content.get('move_id', False)
+    #                                 if line_move_id == credit_note.id:
+    #                                     line_id = content.get('id', False)
+    #                                     if line_id:
+    #                                         line_id = int(line_id)
+    #                                         lines_list.append(line_id)
+    #                         for line_id in lines_list:
+    #                             original_move.js_assign_outstanding_line(line_id)
+    #
+    #     return res
+
+    def action_post(self):
+        res = super(AccountMove, self).action_post()
+        for move in self:
+            move = move.sudo()
+            if move.quotation_type == 'cash':
+                if move.move_type in ['out_refund', 'out_invoice']:
+                    if move.amount_residual > 0:
+                        account_register_obj = self.env['account.payment.register'].sudo()
+                        payment_register = account_register_obj.with_context(
+                            active_model='account.move',
+                            active_id=move.id,
+                            active_ids=move.ids
+                        ).create({
+                            # 'amount' : move.amount_residual,
+                            # 'journal_id':move.journal_id.id ,
+                            # 'branch_id':move.branch_id.id
+                        })
+                        payment_register.action_create_payments()
+
+            elif move.quotation_type == 'credit':
+                sale_id = self.env['sale.order'].sudo().search([('invoice_ids', 'in', move.ids)], limit=1)
+                order_credit_notes = sale_id.invoice_ids.filtered(lambda i: i.move_type == 'out_refund').sorted(
+                    lambda l: l.id, reverse=True)
+                credit_note = order_credit_notes[0] if order_credit_notes.ids else False
+                original_move = sale_id.invoice_ids.filtered(lambda l: l.move_type == 'out_invoice').sorted(
+                    lambda i: i.id)
+                original_move = original_move[0] if original_move.ids else False
+                if credit_note and original_move:
+                    lines_list = []
+                    pay_dic = original_move.invoice_outstanding_credits_debits_widget
+                    if pay_dic:
+                        js_dic = pay_dic
+                        pay_content = js_dic.get('content', False)
+                        next_pay_content = pay_content[-1]
+                        next_line_id = next_pay_content.get('id', False)
+                        next_line_id = int(next_line_id)
+                        next_line_move_id = next_pay_content.get('move_id', False)
+                        print('>>>>>>>>>>>>next_line_id', next_line_id)
+
+                        for content in pay_content:
+                            if content:
+                                line_move_id = content.get('move_id', False)
+                                if line_move_id == credit_note.id:
+                                    line_id = content.get('id', False)
+                                    if line_id:
+                                        line_id = int(line_id)
+                                        lines_list.append(line_id)
+
+                        reconcil_move = original_move
+                        if original_move.payment_state == 'paid':
+                            print('ddddddddddddddddddddddddd')
+                            if next_line_move_id:
+                                reconcil_move = self.env['account.move'].browse(next_line_move_id)
+                        for line_id in lines_list:
+                            reconcil_move.js_assign_outstanding_line(line_id)
+
+        return res

@@ -41,6 +41,9 @@
             </xpath>
             <xpath expr="//h3" position="replace">
             </xpath>
+            <xpath expr="//p[@name='payment_term']" position="attributes">
+                <attribute name="t-if">o.quotation_type != 'cash'</attribute>
+            </xpath>
             <xpath expr="//table[@name='invoice_line_table']" position="attributes">
                 <attribute name="dir">rtl</attribute>
             </xpath>
@@ -563,7 +566,6 @@
                                 <span t-if="not o.ref">Reversal Of:</span>
                                 <span t-esc="o.ref or o.original_inv_numbers"/>
                             </div>
-
                         </div>
                     </table>
                 </div>

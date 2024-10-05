@@ -7,7 +7,7 @@ import time
 class AccountBankStatement(models.Model):
     _inherit = 'account.bank.statement'
 
-    branch_id = fields.Many2one('res.branch')
+    branch_id = fields.Many2one('res.branch', readonly=True)
 
     def _get_opening_balance(self, journal_id):
         curr_user_id = self.env['res.users'].browse(self.env.context.get('uid', False))

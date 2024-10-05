@@ -6,7 +6,7 @@ from odoo.exceptions import UserError
 class StockWarehouse(models.Model):
     _inherit = 'stock.warehouse'
 
-    branch_id = fields.Many2one('res.branch')
+    branch_id = fields.Many2one('res.branch', readonly=True)
 
     @api.model
     def default_get(self, default_fields):

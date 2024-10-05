@@ -21,7 +21,7 @@ class stock_inventory(models.Model):
                 res['branch_id'] = user_branch.id
         return res
 
-    branch_id = fields.Many2one('res.branch')
+    branch_id = fields.Many2one('res.branch', readonly=True)
 
 
     def post_inventory(self):

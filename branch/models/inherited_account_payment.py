@@ -22,7 +22,7 @@ class AccountPayment(models.Model):
             rec['branch_id'] = invoice.branch_id.id
         return rec
 
-    branch_id = fields.Many2one('res.branch')
+    branch_id = fields.Many2one('res.branch', readonly=True)
 
     @api.onchange('branch_id')
     def _onchange_branch_id(self):

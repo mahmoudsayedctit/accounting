@@ -19,7 +19,11 @@ class Sales(models.Model):
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
-    quotation_type = fields.Char('Inv type')
+    quotation_type = fields.Selection(
+        string='Inv type',
+        selection=[('cash', 'Cash'),
+                   ('credit', 'Credit'), ],
+        required=False, )
     warehouse_id = fields.Many2one('stock.warehouse', string='Warehouse', domain="[('branch_id', '=',branch_id)]", )
     po_no = fields.Char('PO No')
     original_inv_numbers = fields.Char('Invoice Number', compute='get_original_inv_numbers', store=True)

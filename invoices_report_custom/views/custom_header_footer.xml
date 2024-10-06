@@ -163,7 +163,7 @@
                                 </td>
                                 <td class="text-center"
                                     style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
-                                    <span t-esc="o.invoice_date_due"/>
+                                    <span t-if="o.quotation_type != 'cash'" t-esc="o.invoice_date_due"/>
                                 </td>
                             </tr>
                             <tr>
@@ -545,7 +545,7 @@
                                 </td>
                                 <td class="text-center"
                                     style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
-                                    <span t-esc="o.invoice_date_due"/>
+                                    <span t-if="o.quotation_type != 'cash'" t-esc="o.invoice_date_due"/>
                                 </td>
                             </tr>
                             <tr>

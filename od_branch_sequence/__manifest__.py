@@ -8,6 +8,7 @@
     'description': """
         Manage Sequence For Branch In Move 
     """,
+    'license': 'LGPL-3',
 
     'author': "CTIT-ENG.Mohsen",
     'website': "http://www.yourcompany.com",

@@ -88,7 +88,7 @@ class AccountMove(models.Model):
                             default_journal_id=journal.id
                         ).create({})
                         # old_payment_method = payment_register.payment_method_line_id
-                        payment_register.journal_id=journal.id
+                        # payment_register.journal_id=journal.id
                         # payment_register.payment_method_line_id = old_payment_method.id
                         payment_register.action_create_payments()
                         print('222222222222222222222222',payment_register.journal_id.name)

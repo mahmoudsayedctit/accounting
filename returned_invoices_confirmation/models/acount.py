@@ -1,4 +1,4 @@
-from odoo import fields, models, api
+from odoo import fields, models, api,_
 from odoo.exceptions import UserError, ValidationError
 
 import json
@@ -68,30 +68,38 @@ class AccountMove(models.Model):
         res = super(AccountMove, self).action_post()
         for move in self:
             move = move.sudo()
-            user_branch = self.branch_id
-            # journal = self.env['account.journal'].sudo().search([
-            #     ('branch_id', '=', user_branch.id),
-            #     ('type', 'in', ('bank','cash')),
-            # ], limit=1)
-            journal = move.journal_id
-            print('journal -->' , journal.name)
-            print('user_branch -->' , user_branch.name)
+            user_branch = move.branch_id
+            journal = self.env['account.journal'].sudo().search([
+                ('branch_id', '=', user_branch.id),
+                ('type', 'in', ('bank','cash')),
+            ], limit=1)
+            # journal = move.journal_id
+
             if move.quotation_type == 'cash':
+                print('journal -->', journal.name)
+                print('user_branch -->', user_branch.name)
                 if move.move_type in ['out_refund', 'out_invoice']:
                     if move.amount_residual > 0:
-
                         account_register_obj = self.env['account.payment.register'].sudo()
                         payment_register = account_register_obj.with_context(
                             active_model='account.move',
                             active_id=move.id,
                             active_ids=move.ids,
-                            default_journal_id=journal.id
+                            default_journal_id=journal.id,
+                            # default_payment_method_line_id= payment_method_line_id
                         ).create({})
+                        # if not payment_register.payment_method_line_id:
+                        #     payment_method = self.env['account.payment.method'].search(
+                        #         [('payment_type', '=', 'outbound')], limit=1)
+                        #     if payment_method:
+                        #         payment_register.payment_method_line_id = payment_method.id
+                        #     else:
+                        #         raise ValidationError(_("Please define a payment method line on your payment."))
                         # old_payment_method = payment_register.payment_method_line_id
                         # payment_register.journal_id=journal.id
                         # payment_register.payment_method_line_id = old_payment_method.id
                         payment_register.action_create_payments()
-                        print('222222222222222222222222',payment_register.journal_id.name)
+                        print(payment_register.journal_id.name,'222222222222222222222222')
 
             elif move.quotation_type == 'credit':
                 print('journal credit -->', journal.name)
@@ -122,6 +130,8 @@ class AccountMove(models.Model):
                                 credit_note.js_assign_outstanding_line(refund_line)
 
                             if credit_note.amount_residual > 0:
+                                print('////////////// credit ///////////////',)
+
                                 account_register_obj = self.env['account.payment.register'].sudo()
                                 payment_register = account_register_obj.with_context(
                                     active_model='account.move',
@@ -130,8 +140,9 @@ class AccountMove(models.Model):
                                     default_journal_id=journal.id
 
                                 ).create({})
+                                print('22111111111',payment_register.journal_id.name)
                                 payment_register.action_create_payments()
-                                print('////////////// credit ///////////////')
+                                print('////////////// credit ///////////////',)
 
                     else:
                         lines_list = []
@@ -151,6 +162,17 @@ class AccountMove(models.Model):
                                 original_move.js_assign_outstanding_line(line_id)
 
         return res
+
+# class AccountPayment(models.Model):
+#      _inherit = 'account.payment'
+
+     # @api.model
+     # def create(self, values):
+     #     print('self.context from payment >>>', self._context)
+     #     res= super(AccountPayment, self).create(values)
+     #     print('reeeeee >.', res)
+     #     return res
+
 
 # class AccountPaymentRegister(models.TransientModel):
 #         _inherit = 'account.payment.register'

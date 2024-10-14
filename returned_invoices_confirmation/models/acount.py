@@ -80,7 +80,7 @@ class AccountMove(models.Model):
                 if move.move_type in ['out_refund', 'out_invoice']:
                     if move.amount_residual > 0:
 
-                        account_register_obj = move.env['account.payment.register'].sudo()
+                        account_register_obj = self.env['account.payment.register'].sudo()
                         payment_register = account_register_obj.with_context(
                             active_model='account.move',
                             active_id=move.id,

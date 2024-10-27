@@ -1,6 +1,7 @@
 from odoo import fields, models, api
 from translate import Translator
 
+
 class Sales(models.Model):
     _inherit = 'sale.order'
 
@@ -28,6 +29,16 @@ class AccountMove(models.Model):
     po_no = fields.Char('PO No')
     original_inv_numbers = fields.Char('Invoice Number', compute='get_original_inv_numbers', store=True)
 
+    @api.depends('restrict_mode_hash_table', 'state')
+    def _compute_show_reset_to_draft_button(self):
+        for move in self:
+            user = self.env.user
+            show_set_draft = False
+            if (move.move_type in ('out_invoice', 'out_refund') and user.has_group(
+                    'invoices_report_custom.group_show_button_set_to_draft')) or move.move_type not in ('out_invoice', 'out_refund'):
+                show_set_draft = True
+            move.show_reset_to_draft_button = (not move.restrict_mode_hash_table and (move.state == 'cancel' or (
+                        move.state == 'posted' and not move.need_cancel_request)) and show_set_draft)
 
     @api.depends('invoice_origin')
     def get_original_inv_numbers(self):
@@ -49,8 +60,7 @@ class AccountMove(models.Model):
                                     original_inv_numbers.append(invoice.name)
                 rec.original_inv_numbers = ', '.join(original_inv_numbers)
 
-
-    def translate_to_arabic(self,string):
+    def translate_to_arabic(self, string):
         translator = Translator(to_lang='ar')
         try:
             translation = translator.translate(string)

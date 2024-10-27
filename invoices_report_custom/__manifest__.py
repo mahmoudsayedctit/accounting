@@ -23,6 +23,7 @@ Long description of module's purpose
 
     # always loaded
     'data': [
+        'views/security.xml',
         'views/branch.xml',
         'views/custom_header_footer.xml',
         'views/report_invoice.xml',

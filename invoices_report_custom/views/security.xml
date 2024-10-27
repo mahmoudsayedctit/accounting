@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="group_show_button_set_to_draft" model="res.groups">
+            <field name="name">Show Button Set To Draft</field>
+        </record>
+    </data>
+</odoo>

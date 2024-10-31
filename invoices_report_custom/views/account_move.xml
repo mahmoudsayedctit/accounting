@@ -11,7 +11,7 @@
                     <field name="po_no" invisible="move_type not in ('out_invoice', 'out_refund')"/>
                 </xpath>
                 <xpath expr="//group[@id='header_left_group']" position="inside">
-                    <field name="quotation_type" readonly="1"
+                    <field name="quotation_type" readonly="move_type != 'out_refund'"
                            invisible="move_type not in ('out_invoice', 'out_refund')"/>
                     <field name="warehouse_id" readonly="state != 'draft'"
                            invisible="move_type not in ('out_invoice', 'out_refund')"/>

@@ -16,7 +16,7 @@ class StockPicking(models.Model):
             })
         return res
 
-    branch_id = fields.Many2one('res.branch', string="Branch")
+    branch_id = fields.Many2one('res.branch', readonly=True, string="Branch")
 
     @api.onchange('branch_id')
     def _onchange_branch_id(self):

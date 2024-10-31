@@ -2,166 +2,21 @@
 <odoo>
     <data>
 
-        <template id="custom_external_layout_standard">
-            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
-                <div style="height:10px;width:100%;">
-                    <t t-if="o and o._context.get('branch_field',False)">
-                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
-                    </t>
-                    <t t-elif=" o and 'branch_id' in o">
-                        <t t-set="branch" t-value="o.branch_id"/>
-                    </t>
-                    <t t-else="">
-                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
-                    </t>
-
-                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
-                </div>
-                <div dir="ltr"
-                     style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
-                     class="row">
-                    <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
-                        <div class="row" style=";margin-left:5px">
-                            <span style="font-size:20px;font-weight:600;color: #0000;">
-                                <span style="font-size:30px;font-weight:900;color:red;">
-                                    Biladi
-                                </span>
-                                <!--
-                                                                Almutamayyizah Commercial Co.
-                                -->
-
-                                <span t-esc="branch and branch.company_report_en"/>
-
-                            </span>
-                        </div>
-                        <div class="row" style=";margin-left:30px">
-                            <span t-esc="branch and branch.address"/>
-                        </div>
-                        <div t-if="branch and branch.telephone" class="row" style=";margin-left:30px">
-                            <span>Tel:</span>
-                            <span t-esc="branch and branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-left:30px">
-                            <span>Mob:</span>
-                            <span t-esc="branch and branch.mobile"/>
-                        </div>
-                        <div class="row" style=";margin-left:30px">
-
-                            <span>CR:</span>
-                            <span t-esc="branch and branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-left:30px">
-                            <span>VAT :</span>
-                            <span t-esc="branch and branch.vat"/>
-                        </div>
-                    </div>
-
-                    <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
-                         class="text-right">
-                        <div class="row" style=";margin-right:5px">
-                            <span style="font-size:20px;font-weight:600;color: #0000;">
-                                شركة
-                                <span style="font-size:30px;font-weight:900;color:red;">
-                                    بلادي
-                                </span>
-                                <!--
-                                                                المتميزة التجارية
-                                -->
-                                <span t-esc=" branch and branch.company_report_ar"/>
-
-                            </span>
-                        </div>
-                        <div class="row" style=";margin-right:30px">
-                            <span t-esc="branch and branch.ar_address"/>
-                        </div>
-                        <div t-if="ar_branch and ar_branch.telephone" class="row" style=";margin-right:30px">
-
-                            <span>تلفون :</span>
-                            <span t-esc="ar_branch and ar_branch.telephone"/>
-                        </div>
-                        <div class="row" style=";margin-right:30px">
-
-                            <span>جوال :</span>
-                            <span t-esc="branch and branch.ar_mobile"/>
-                        </div>
-                        <div class="row" style=";margin-right:30px">
-
-                            <span>س.ت :</span>
-                            <span t-esc="ar_branch and ar_branch.cr"/>
-                        </div>
-                        <div class="row" style=";margin-right:30px">
-
-                            <span>الرقم الضريبي :</span>
-                            <span t-esc="ar_branch and ar_branch.vat"/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
-                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
-                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
-                 t-att-data-oe-lang="'en_US'">
-                <div class="pt-5">
-                    <!-- This div ensures that the address is not cropped by the header. -->
-                    <t t-call="web.address_layout"/>
-                </div>
-                <t t-out="0"/>
-            </div>
-
-            <div dir="ltr" t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
-                <hr/>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
-                     class="row">
-
-                    <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
-                        <span style="color: white;">NCB بنك الاهلي</span>
-                    </div>
-
-                    <div style="width:40%;margin:5px 0px 0px 30px " class="text-right">
-                        <span style="color: white;">مصرف الراجحي AL Rajhi Bank</span>
-                    </div>
-
-                </div>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
-                     class="row">
-
-                    <div style="width:70%;margin:5px 0px 5px 15px" class="text-left">
-                        <span>12555039000109</span>
-                    </div>
-
-                    <div style="width:30%;margin:5px 0px 0px 30px " class="text-right">
-                        <span>391608010085501</span>
-                    </div>
-
-                </div>
-                <div style="font-size:10px;width:100%; color:red;text-align:center" class="text-center">
-                    <span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام
-                        من
-                        تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
-                    </span>
-                </div>
-                <table style="width:100%;">
-                    <tr>
-                        <td>
-                            <table style="width:100%;" class="text-center">
-                                <tr>
-                                    <td colspan="4" class="text-center">
-                                        <div t-if="report_type == 'pdf'" class="text-center"
-                                             style="margin-bottom:1px;font-size:14px;">
-                                            Page:
-                                            <span class="page"/>
-                                            /
-                                            <span class="topage"/>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </template>
         <template id="custom_external_layout_boxed">
+            <style>
+                .o_report_layout_boxed .page > table:not(.o_main_table) tr td:last-child {
+                background-color: white;
+                }
+                .table_capsule_border {
+                border: 1px solid #000000;
+                border-radius: 15px;
+                padding: 1px;
+                font-weight: 600;
+                width: 100%;
+                border-collapse: collapse;
+                display: inline-block;
+                }
+            </style>
             <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
                 <div style="height:10px;width:100%;">
                     <t t-if="o and o._context.get('branch_field',False)">
@@ -255,6 +110,229 @@
                         </div>
                     </div>
                 </div>
+                <div t-if="branch and len(branch.address) &lt; 50" style="margin-top:20px;">
+                    <br/>
+                </div>
+                <br/>
+                <div dir="ltr" t-if="o and o._name == 'account.move'" style="width:100%;display:inline-block;">
+                    <div class="table_capsule_border"
+                         style="width:37.5%;float:left;font-size:12px;font-weight:bold;border: 1px solid #000000;border-radius: 15px;padding: 1px;font-weight: 600;border-collapse: collapse;">
+                        <table style="border-collapse: collapse;width:100%;border-left:0px solid white;border-right:0px solid white;border-top:0px solid white;border-bottom:0px solid white;">
+                            <tr style="border-collapse: collapse;">
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>نوع الفاتورة</span>
+                                    <br/>
+                                    <span>Inv Type</span>
+                                </td>
+                                <td class="text-center"
+                                    style="margin-left:5px;width:50%;vertical-align:middle;border-bottom:1px solid black;border-left:1px solid black;border-right:0px solid white;">
+                                    <span t-esc="o.quotation_type"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color:white !important;">
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>رقم الفاتورة</span>
+                                    <br/>
+                                    <span>Inv No</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span style="font-weight:bold;" t-esc="o.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>تاريخ الاصدار</span>
+                                    <br/>
+                                    <span>Inv Date</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span t-esc="o.invoice_date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>تاريخ الاستحقاق</span>
+                                    <br/>
+                                    <span>Due Date</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span t-if="o.quotation_type != 'cash'" t-esc="o.invoice_date_due"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>المستودع</span>
+                                    <br/>
+                                    <span>Warehouse</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span style="font-weight:bold;" t-esc="o.warehouse_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-right:1px solid black;">
+                                    <span>رقم طلب الشراء</span>
+                                    <br/>
+                                    <span>PO No</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;vertical-align:middle;border-left:1px solid black;">
+                                    <span t-esc="o.po_no"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="width:20%;float:left;">
+                        <div class="text-center" style="font-weight:bold;font-size:20px;">
+                            <t t-if="o.quotation_type == 'cash'">
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع نقدي
+                                </span>
+                            </t>
+                            <t t-else="">
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع آجل
+                                </span>
+                            </t>
+                        </div>
+                        <div class="text-center" style="margin-top:15px;">
+                            <img t-if="o.l10n_sa_qr_code_str"
+                                 style="display:block;"
+                                 t-att-style="'height:' + str(o.company_id.qr_height) + 'px;width:' + str(o.company_id.qr_width) + 'px;'"
+                                 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str))"/>
+                        </div>
+                        <div class="text-center" style="margin-top:10px;font-weight:bold;">
+                            <div style="text-align:center">
+                                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                    <t t-if="o.partner_id.vat">
+                                        Tax Invoice
+                                    </t>
+                                    <t t-else="">
+                                        Simplified Tax Invoice
+                                    </t>
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">
+                                    Draft Invoice
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                    Cancelled Invoice
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                                    Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                                    Draft Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                                    Cancelled Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'in_refund'">
+                                    Vendor Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'in_invoice'">
+                                    Vendor Bill
+                                </span>
+                            </div>
+                            <div style="text-align:center">
+                                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                    <t t-if="o.partner_id.vat">
+                                        فاتورة ضريبية
+                                    </t>
+                                    <t t-else="">
+                                        فاتورة ضريبية مبسطة
+                                    </t>
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">
+                                    مسودة فاتورة
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                    فاتورة ملغاة
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                                    إشعار خصم
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                                    إشعار خصم المسودة
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                                    إشعار خصم ملغاة
+                                </span>
+                                <span t-elif="o.move_type == 'in_refund'">
+                                    إشعار خصم المورد
+                                </span>
+                                <span t-elif="o.move_type == 'in_invoice'">
+                                    فاتورة المورد
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table_capsule_border"
+                         style="width:42.5%;float:left;font-size:12px;font-weight:bold;border: 1px solid #000000;border-radius: 15px;padding: 1px;font-weight: 600;border-collapse: collapse;">
+                        <table style="width:100%;border-left:0px solid white;border-right:0px solid white;border-top:0px solid white;border-bottom:0px solid white;">
+                            <tr>
+                                <td class="text-center" colspan="2"
+                                    style="border-right:0px solid white;border-bottom:1px solid black;">
+                                    <span>CUSTOMER NAME AND ADDRESS</span>
+                                </td>
+                            </tr>
+                            <tr style="height:165px;">
+                                <td style="width:100%;border-bottom:1px solid black;border-right:0px solid white;"
+                                    colspan="2">
+                                    <div dir="rtl" style="margin-top:10px;" class="text-center">
+                                        <span style="border-bottom:1px solid black;font-size:18px;font-weight:bold;color:#00000"
+                                              t-esc="o.partner_id.name"/>
+                                    </div>
+                                    <br/>
+                                    <div t-esc="o.partner_id"
+                                         t-options='{"widget": "contact", "fields": ["address"]}'
+                                         style="padding-left:5px;margin-top:10px;width:100%;font-weight:bold;font-size:14px;"/>
+                                    <div style="padding-left:5px;margin-top:10px;" t-if="o.partner_id.ref"
+                                         name="customer_code">
+                                        <span style="white-space:nowrap;float: left;">
+                                            Customer Code:
+                                        </span>
+                                        <span style="padding-left:50px;" t-field="o.partner_id.ref"/>
+                                        <span style="float:right;padding-right:5px;">:
+                                            كود العميل
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="font-weight:bold;width:50%;vertical-align:middle;border-right:1px solid black;">
+                                    <span>
+                                        الرقم الضريبي للعميل
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        Customer Vat No.
+                                    </span>
+                                </td>
+                                <td class="text-center"
+                                    style="width:50%;vertical-align:middle;border-right:0px solid white;">
+                                    <span t-field="o.partner_id.vat"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
             </div>
             <div t-attf-class="article o_report_layout_boxed o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
                  t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
@@ -320,6 +398,389 @@
                 </table>
             </div>
         </template>
+        <template id="custom_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div style="height:10px;width:100%;">
+                    <t t-if="o and o._context.get('branch_field',False)">
+                        <t t-set="branch" t-value="o.sudo()[o._context.get('branch_field')]"/>
+                    </t>
+                    <t t-elif=" o and 'branch_id' in o">
+                        <t t-set="branch" t-value="o.branch_id"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                    </t>
+
+                    <t t-set="ar_branch" t-value="branch.with_context(lang='ar_001')"/>
+                </div>
+                <div dir="ltr"
+                     style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
+                     class="row">
+                    <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
+                        <div class="row" style=";margin-left:5px">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
+                                <span style="font-size:30px;font-weight:900;color:red;">
+                                    Biladi
+                                </span>
+                                <!--
+                                                                Almutamayyizah Commercial Co.
+                                -->
+
+                                <span t-esc="branch and branch.company_report_en"/>
+
+                            </span>
+                        </div>
+                        <div class="row" style=";margin-left:30px">
+                            <span t-esc="branch and branch.address"/>
+                        </div>
+                        <div t-if="branch and branch.telephone" class="row" style=";margin-left:30px">
+                            <span>Tel:</span>
+                            <span t-esc="branch and branch.telephone"/>
+                        </div>
+                        <div class="row" style=";margin-left:30px">
+                            <span>Mob:</span>
+                            <span t-esc="branch and branch.mobile"/>
+                        </div>
+                        <div class="row" style=";margin-left:30px">
+
+                            <span>CR:</span>
+                            <span t-esc="branch and branch.cr"/>
+                        </div>
+                        <div class="row" style=";margin-left:30px">
+                            <span>VAT :</span>
+                            <span t-esc="branch and branch.vat"/>
+                        </div>
+                    </div>
+
+                    <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
+                         class="text-right">
+                        <div class="row" style=";margin-right:5px">
+                            <span style="font-size:20px;font-weight:600;color: #0000;">
+                                شركة
+                                <span style="font-size:30px;font-weight:900;color:red;">
+                                    بلادي
+                                </span>
+                                <!--
+                                                                المتميزة التجارية
+                                -->
+                                <span t-esc="branch and branch.company_report_ar"/>
+
+                            </span>
+                        </div>
+                        <div class="row" style=";margin-right:30px">
+                            <span t-esc="branch and branch.ar_address"/>
+                        </div>
+                        <div t-if="ar_branch and ar_branch.telephone" class="row" style=";margin-right:30px">
+
+                            <span>تلفون :</span>
+                            <span t-esc="ar_branch and ar_branch.telephone"/>
+                        </div>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>جوال :</span>
+                            <span t-esc="branch and branch.ar_mobile"/>
+                        </div>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>س.ت :</span>
+                            <span t-esc="ar_branch and ar_branch.cr"/>
+                        </div>
+                        <div class="row" style=";margin-right:30px">
+
+                            <span>الرقم الضريبي :</span>
+                            <span t-esc="ar_branch and ar_branch.vat"/>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="branch and len(branch.address) &lt; 50" style="margin-top:20px;">
+                    <br/>
+                </div>
+                <br/>
+                <div dir="ltr" t-if="o and o._name == 'account.move'" style="width:100%;display:inline-block;">
+                    <div class="table_capsule_border"
+                         style="width:37.5%;float:left;font-size:12px;font-weight:bold;border: 1px solid #000000;border-radius: 15px;padding: 1px;font-weight: 600;border-collapse: collapse;">
+                        <table style="border-collapse: collapse;width:100%;border-left:0px solid white;border-right:0px solid white;border-top:0px solid white;border-bottom:0px solid white;">
+                            <tr style="border-collapse: collapse;">
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>نوع الفاتورة</span>
+                                    <br/>
+                                    <span>Inv Type</span>
+                                </td>
+                                <td class="text-center"
+                                    style="margin-left:5px;width:50%;vertical-align:middle;border-bottom:1px solid black;border-left:1px solid black;border-right:0px solid white;">
+                                    <span t-esc="o.quotation_type"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color:white !important;">
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>رقم الفاتورة</span>
+                                    <br/>
+                                    <span>Inv No</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span style="font-weight:bold;" t-esc="o.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>تاريخ الاصدار</span>
+                                    <br/>
+                                    <span>Inv Date</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span t-esc="o.invoice_date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>تاريخ الاستحقاق</span>
+                                    <br/>
+                                    <span>Due Date</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span t-if="o.quotation_type != 'cash'" t-esc="o.invoice_date_due"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-bottom:1px solid black;border-right:1px solid black;">
+                                    <span>المستودع</span>
+                                    <br/>
+                                    <span>Warehouse</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;border-bottom:1px solid black;border-left:1px solid black;vertical-align:middle">
+                                    <span style="font-weight:bold;" t-esc="o.warehouse_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="margin-left:5px;padding-left:5px;width:50%;border-right:1px solid black;">
+                                    <span>رقم طلب الشراء</span>
+                                    <br/>
+                                    <span>PO No</span>
+                                </td>
+                                <td class="text-center"
+                                    style="border-right:0px solid white;margin-left:5px;width:50%;vertical-align:middle;border-left:1px solid black;">
+                                    <span t-esc="o.po_no"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="width:20%;float:left;">
+                        <div class="text-center" style="font-weight:bold;font-size:20px;">
+                            <t t-if="o.quotation_type == 'cash'">
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع نقدي
+                                </span>
+                            </t>
+                            <t t-else="">
+                                <span style="border:2px solid black;padding:5px;color:#00000">
+                                    <span t-if="o.move_type == 'out_refund'">
+                                        مرتجع
+                                    </span>
+                                    مبيع آجل
+                                </span>
+                            </t>
+                        </div>
+                        <div class="text-center" style="margin-top:15px;">
+                            <img t-if="o.l10n_sa_qr_code_str"
+                                 style="display:block;"
+                                 t-att-style="'height:' + str(o.company_id.qr_height) + 'px;width:' + str(o.company_id.qr_width) + 'px;'"
+                                 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str))"/>
+                        </div>
+                        <div class="text-center" style="margin-top:10px;font-weight:bold;">
+                            <div style="text-align:center">
+                                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                    <t t-if="o.partner_id.vat">
+                                        Tax Invoice
+                                    </t>
+                                    <t t-else="">
+                                        Simplified Tax Invoice
+                                    </t>
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">
+                                    Draft Invoice
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                    Cancelled Invoice
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                                    Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                                    Draft Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                                    Cancelled Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'in_refund'">
+                                    Vendor Credit Note
+                                </span>
+                                <span t-elif="o.move_type == 'in_invoice'">
+                                    Vendor Bill
+                                </span>
+                            </div>
+                            <div style="text-align:center">
+                                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                    <t t-if="o.partner_id.vat">
+                                        فاتورة ضريبية
+                                    </t>
+                                    <t t-else="">
+                                        فاتورة ضريبية مبسطة
+                                    </t>
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">
+                                    مسودة فاتورة
+                                </span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                    فاتورة ملغاة
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                                    إشعار خصم
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                                    إشعار خصم المسودة
+                                </span>
+                                <span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                                    إشعار خصم ملغاة
+                                </span>
+                                <span t-elif="o.move_type == 'in_refund'">
+                                    إشعار خصم المورد
+                                </span>
+                                <span t-elif="o.move_type == 'in_invoice'">
+                                    فاتورة المورد
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table_capsule_border"
+                         style="width:42.5%;float:left;font-size:12px;font-weight:bold;border: 1px solid #000000;border-radius: 15px;padding: 1px;font-weight: 600;border-collapse: collapse;">
+                        <table style="width:100%;border-left:0px solid white;border-right:0px solid white;border-top:0px solid white;border-bottom:0px solid white;">
+                            <tr>
+                                <td class="text-center" colspan="2"
+                                    style="border-right:0px solid white;border-bottom:1px solid black;">
+                                    <span>CUSTOMER NAME AND ADDRESS</span>
+                                </td>
+                            </tr>
+                            <tr style="height:165px;">
+                                <td style="width:100%;border-bottom:1px solid black;border-right:0px solid white;"
+                                    colspan="2">
+                                    <div dir="rtl" style="margin-top:10px;" class="text-center">
+                                        <span style="border-bottom:1px solid black;font-size:18px;font-weight:bold;color:#00000"
+                                              t-esc="o.partner_id.name"/>
+                                    </div>
+                                    <br/>
+                                    <div t-esc="o.partner_id"
+                                         t-options='{"widget": "contact", "fields": ["address"]}'
+                                         style="padding-left:5px;margin-top:10px;width:100%;font-weight:bold;font-size:14px;"/>
+                                    <div style="padding-left:5px;margin-top:10px;" t-if="o.partner_id.ref"
+                                         name="customer_code">
+                                        <span style="white-space:nowrap;float: left;">
+                                            Customer Code:
+                                        </span>
+                                        <span style="padding-left:50px;" t-field="o.partner_id.ref"/>
+                                        <span style="float:right;padding-right:5px;">:
+                                            كود العميل
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="font-weight:bold;width:50%;vertical-align:middle;border-right:1px solid black;">
+                                    <span>
+                                        الرقم الضريبي للعميل
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        Customer Vat No.
+                                    </span>
+                                </td>
+                                <td class="text-center"
+                                    style="width:50%;vertical-align:middle;border-right:0px solid white;">
+                                    <span t-field="o.partner_id.vat"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="'en_US'">
+                <div class="pt-5">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+                <t t-out="0"/>
+            </div>
+
+            <div dir="ltr" t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <hr/>
+                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
+                     class="row">
+
+                    <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
+                        <span style="color: white;">NCB بنك الاهلي</span>
+                    </div>
+
+                    <div style="width:40%;margin:5px 0px 0px 30px " class="text-right">
+                        <span style="color: white;">مصرف الراجحي AL Rajhi Bank</span>
+                    </div>
+
+                </div>
+                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
+                     class="row">
+
+                    <div style="width:70%;margin:5px 0px 5px 15px" class="text-left">
+                        <span>12555039000109</span>
+                    </div>
+
+                    <div style="width:30%;margin:5px 0px 0px 30px " class="text-right">
+                        <span>391608010085501</span>
+                    </div>
+
+                </div>
+                <div style="font-size:10px;width:100%; color:red;text-align:center" class="text-center">
+                    <span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام
+                        من
+                        تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
+                    </span>
+                </div>
+                <table style="width:100%;">
+                    <tr>
+                        <td>
+                            <table style="width:100%;" class="text-center">
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        <div t-if="report_type == 'pdf'" class="text-center"
+                                             style="margin-bottom:1px;font-size:14px;">
+                                            Page:
+                                            <span class="page"/>
+                                            /
+                                            <span class="topage"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </template>
+
 
         <record id="report_layout_custom_standard" model="report.layout">
             <field name="name">Custom Standard</field>

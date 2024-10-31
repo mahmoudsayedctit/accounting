@@ -120,7 +120,7 @@ class StockMoveLine(models.Model):
 class StockMove(models.Model):
     _inherit = 'stock.move'
 
-    branch_id = fields.Many2one('res.branch')
+    branch_id = fields.Many2one('res.branch', readonly=True)
 
     @api.model
     def default_get(self, default_fields):

@@ -78,3 +78,15 @@ class AccountPayment(models.Model):
                     lambda j: j.company_id == pay.company_id and j.outbound_payment_method_line_ids.ids != []
                 )
 
+
+    @api.model
+    def default_get(self, fields):
+        rec = super(AccountPayment, self).default_get(fields)
+        invoice_defaults = self.reconciled_invoice_ids
+        branch_id = self._context.get('default_branch_id')
+        if branch_id:
+            rec['branch_id'] = branch_id
+        elif invoice_defaults and len(invoice_defaults) == 1:
+            invoice = invoice_defaults[0]
+            rec['branch_id'] = invoice.branch_id.id
+        return rec

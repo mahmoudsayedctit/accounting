@@ -25,6 +25,7 @@
         'security/ir.model.access.csv',
         'data/template_layout.xml',
         'data/partner_ledger_send_email.xml',
+        'data/partner_view.xml',
 
     ],
 

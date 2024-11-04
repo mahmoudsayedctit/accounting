@@ -7,9 +7,8 @@
             <field name="subject">Partner Ledger Email
             </field>
             <field name="email_from">sales@ctit.com.sa</field>
-            <field name="email_to">sales@ctit.com.sa</field>
+            <field name="email_to">usamaaldaifii74@gmail.com</field>
             <field name="partner_to">{{ object.id }}</field>
-<!--            <field name="force_email_layout_id" eval="ref('template_layout_ctit')"></field>-->
             <field name="body_html" type="html">
 
                 <meta charset="UTF-8"/>
@@ -120,8 +119,7 @@
                     max-height:inherit!important } .h-auto { height:auto!important } }
                 </style>
 
-                <!--<div style="margin: 0px; padding: 0px;">-->
-                <div style="padding: 0px; margin: 0px; height: auto" width="500" height="300">
+                <div style="margin: 0px; padding: 0px;">
                     <p style="margin: 0px; padding: 0px; font-size: 13px;">
 
                         Dear

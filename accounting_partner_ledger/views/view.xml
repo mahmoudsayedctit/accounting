@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+                <record id="add_partner_ledger_print_out" model="ir.ui.view">
+                    <field name="name">add_partner_ledger_print_out</field>
+                    <field name="model">account.move.line</field>
+                    <field name="inherit_id" ref="account.view_move_line_tree"/>
+                    <field name="arch" type="xml">
+                        <xpath expr="//tree" position="inside">
+                            <field name="id"/>
+                        </xpath>
+                        <xpath expr="//header" position="inside">
+                            <button name="action_open_partner_ledger" type="object" string="Print Partner Ledger"
+                                    class="oe_highlight"/>
+                        </xpath>
+
+                        &lt;!&ndash;
+                                        <xpath expr="//field[@name='arch']" position="after">
+                                            <footer>
+                                                <button name="action_open_partner_ledger" type="object" class="oe_stat_button"
+                                                        icon="fa-id-card-o">
+                                                    <div class="o_field_widget o_stat_info">
+                                                        <span class="o_stat_text">partner ledger</span>
+                                                    </div>
+                                                </button>
+                                            </footer>
+
+                                        </xpath>
+                        &ndash;&gt;
+
+                    </field>
+                </record>
+        -->
+
+        <record id="view_partner_form_inherited" model="ir.ui.view">
+            <field name="name">partner.form.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <!--
+                                <xpath expr="//sheet" position="inside">
+                                    <button name="%(account_reports.action_account_report_partner_ledger)d" type="action"
+                                            string="Print Partner Ledger" class="oe_highlight"/>
+                                </xpath>
+                -->
+                <!--
+                                <xpath expr="//sheet" position="inside">
+                                                        <button name="action_partner_ledger" type="object"
+                                                                string="Print Partner Ledger" class="oe_highlight"/>
+                                    </xpath>
+                -->
+                <div name="button_box" position="inside">
+                    <button type="object"
+                            class="oe_stat_button"
+                            id="partner_ledger_button"
+                            icon="fa-pencil-square-o"
+                            name="action_standard_partner_ledger"
+                            title="Standard Partner Ledger"
+                            >
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Standard Partner Ledger</span>
+                        </div>
+                        <!--groups="account.group_account_invoice"
+                        context="{'default_partner_id': id}"-->
+                    </button>
+                </div>
+
+
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

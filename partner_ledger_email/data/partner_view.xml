@@ -21,5 +21,8 @@
                 </div>
             </field>
         </record>
+        <record id="account_reports.partner_ledger_report" model="account.report">
+            <field name="is_partner_ledger" eval="True"/>
+        </record>
     </data>
 </odoo>

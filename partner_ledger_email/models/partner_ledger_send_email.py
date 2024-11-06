@@ -18,7 +18,8 @@ class ResPartner(models.Model):
 
 
     def action_partner_ledger_send_email(self,):
-        partner_ledger = self.sudo().env['account.report'].search([('name','=','Partner Ledger')])
+        partner_ledger = self.sudo().env['account.report'].search([('is_partner_ledger','=',True)])
+        # partner_ledger = self.sudo().env.ref("account.report.partner_ledger_report")
         options = partner_ledger.get_options()
         options['selected_partner_ids'] = [self.id]
         options['partner_ids'] = [self.id]
@@ -51,6 +52,8 @@ class PartnerLedgerEmail(models.TransientModel):
 
 class AccountReport(models.Model):
     _inherit = 'account.report'
+
+    is_partner_ledger = fields.Boolean(readonly=True)
 
 
     def _init_options_buttons(self, options, previous_options=None):
@@ -107,7 +110,7 @@ class AccountReport(models.Model):
             'default_template_id': template_id,
             'default_composition_mode': 'comment',
             'mark_so_as_sent': True,
-            'custom_layout': "partner_ledger_email.force_email_layout_id",
+            # 'custom_layout': "partner_ledger_email.force_email_layout_id",
             'force_email': True,
 
         }

@@ -71,6 +71,7 @@ class AccountPayment(models.Model):
     branch_id = fields.Many2one('res.branch', string="Branch",domain="[('id','=',user_branch_id)]")
 
 
+
     @api.depends('branch_id')
     def compute_user_branch_id(self):
         user = self.env.user
@@ -86,7 +87,7 @@ class AccountPayment(models.Model):
         """
         user_branch_id = self.user_branch_id or self.env.user.branch_id
         allw_journal_ids = self.env['account.journal'].search([
-            '|', ('branch_id', '=', user_branch_id.id), ('branch_id', '=', False)
+            ('branch_id', 'in', [user_branch_id.id,False]),('show_in_payment', '=', True)
         ])
 
         journals = self.env['account.journal'].search([
@@ -115,3 +116,9 @@ class AccountPayment(models.Model):
             invoice = invoice_defaults[0]
             rec['branch_id'] = invoice.branch_id.id
         return rec
+
+
+class AccountJournal(models.Model):
+    _inherit = 'account.journal'
+
+    show_in_payment = fields.Boolean('Show In Payment')

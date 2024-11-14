@@ -1,5 +1,7 @@
 from odoo import fields, models, api
 from translate import Translator
+from lxml import etree
+import ast
 
 
 class Sales(models.Model):
@@ -15,6 +17,7 @@ class Sales(models.Model):
             'po_no': self.po_no,
         })
         return res
+
 
 
 class AccountMove(models.Model):
@@ -48,9 +51,7 @@ class AccountMove(models.Model):
             invoice_origin = rec.invoice_origin
             if invoice_origin:
                 invoice_origin = invoice_origin.replace(', ', ',').split(',')
-                print('invoice_origin', invoice_origin)
                 sale_order = self.env['sale.order'].search([('name', 'in', invoice_origin)])
-                print('sale_order', sale_order.name)
                 if sale_order:
                     for so in sale_order:
                         invoice_ids = so.invoice_ids
@@ -67,3 +68,19 @@ class AccountMove(models.Model):
         except Exception as e:
             translation = string
         return translation
+
+    @api.model
+    def get_view(self, view_id=None, view_type='form', **options):
+        res = super().get_view(view_id=view_id, view_type=view_type, **options)
+        arch = etree.XML(res['arch'])
+        if self._name == 'account.move':
+            action_id = self.env['ir.actions.act_window'].browse(options.get('action_id'))
+            context = action_id.context
+            context = context and ast.literal_eval(context)
+            default_move_type = context and context.get('default_move_type',False)
+            if default_move_type in ('out_invoice','in_invoice'):
+                elements = arch.xpath(f"//{view_type}")
+                for element in elements:
+                    element.set('create', '0')
+        res['arch'] = etree.tostring(arch)
+        return res

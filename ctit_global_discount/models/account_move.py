@@ -110,7 +110,7 @@ class AccountMove(models.Model):
                     'quantity':1,
                     'name':discount_product.name,
                     'currency_id':self.currency_id.id,
-                    'account_id':discount_product.property_account_income_id.id or account_id.id,
+                    'account_id':discount_product.property_account_income_id.id,
                     'move_id': self._origin.id,
                     'price_unit': -global_discount_amount,
                 }

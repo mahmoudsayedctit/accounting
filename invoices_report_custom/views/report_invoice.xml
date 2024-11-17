@@ -230,7 +230,8 @@
                                         <div class="text-center"
                                              style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
                                             <span style="margin-left:5px;font-weight:bold;">
-                                                <span t-esc="round(current_subtotal,2)"/>
+                                                <span t-if="'amount_discount' in o" t-esc="round(current_subtotal,2)"/>
+                                                <span t-if="'discount_total' in o" t-esc="round(o.total_before_disc,2)"/>
                                             </span>
                                         </div>
                                     </div>
@@ -243,7 +244,8 @@
                                         <div class="text-center"
                                              style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px;font-weight:bold;">
-                                                <span t-esc="round(o.amount_discount,2)"/>
+                                                <span t-if="'amount_discount' in o" t-esc="round(o.amount_discount,2)"/>
+                                                <span t-if="'discount_total' in o" t-esc="round(o.discount_total,2)"/>
                                             </span>
                                         </div>
                                     </div>
@@ -256,7 +258,8 @@
                                         <div class="text-center"
                                              style="width:50%; border: 1px solid black; border-radius: 8px;">
                                             <span style="margin-left:5px;font-weight:bold;">
-                                                <span t-esc="round(current_subtotal - o.amount_discount ,2)"/>
+                                                <span t-if="'amount_discount' in o" t-esc="round(current_subtotal - o.amount_discount ,2)"/>
+                                                <span t-if="'discount_total' in o" t-esc="round(current_subtotal,2)"/>
                                             </span>
                                         </div>
                                     </div>

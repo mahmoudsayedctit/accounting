@@ -61,14 +61,14 @@ class AccountMove(models.Model):
     @api.onchange('global_discount_percent','amount_untaxed')
     def onchange_global_discount_percent(self):
         if self.global_discount_percent > 100:
-            raise ValidationError(_('Global Discount Percend Can Not Be > 100'))
+            raise ValidationError(_('Global Discount Percent Can Not Be > 100'))
         self.update_global_discount_line()
 
 
     @api.onchange('global_discount_amount')
     def onchange_global_discount_amount(self):
         if self.global_discount_amount > abs(self.amount_untaxed):
-            raise ValidationError(_('Global Discount Percend Can Not Be > Total Untaxed Amount'))
+            raise ValidationError(_('Global Discount Percent Can Not Be > Total Untaxed Amount'))
         self.update_global_discount_line()
 
     @api.onchange('invoice_line_ids')
@@ -110,7 +110,7 @@ class AccountMove(models.Model):
                     'quantity':1,
                     'name':discount_product.name,
                     'currency_id':self.currency_id.id,
-                    'account_id':discount_product.property_account_income_id.id,
+                    'account_id':discount_product.property_account_income_id.id or account_id.id,
                     'move_id': self._origin.id,
                     'price_unit': -global_discount_amount,
                 }

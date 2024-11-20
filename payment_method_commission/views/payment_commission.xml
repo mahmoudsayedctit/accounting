@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="payment_commission_tree_view" model="ir.ui.view">
+            <field name="name">payment.commission.tree</field>
+            <field name="model">payment.commission</field>
+            <field name="arch" type="xml">
+                <tree string="Payment Commission" create="0" edit="0" duplicate="0">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="payment_ref"/>
+                    <field name="payment_method_id" optional="show"/>
+                    <field name="payment_type" optional="show"/>
+                    <field name="payment_amount" optional="hide"/>
+                    <field name="commission_percent" optional="show"/>
+                    <field name="amount"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="payment_commission_search_view" model="ir.ui.view">
+            <field name="name">payment.commission.search</field>
+            <field name="model">payment.commission</field>
+            <field name="arch" type="xml">
+                <search string="Payment Commission">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="payment_ref"/>
+                    <field name="payment_method_id"/>
+                    <field name="payment_type"/>
+                    <filter name="outbound" string="Send" domain="[('payment_type', '=', 'outbound')]"/>
+                    <filter name="inbound" string="Receive" domain="[('payment_type', '=', 'inbound')]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Payment Type" name="payment_type" domain="[]"
+                                context="{'group_by':'payment_type'}"/>
+                        <filter string="Payment Method" name="payment_method_id" domain="[]"
+                                context="{'group_by':'payment_method_id'}"/>
+                        <filter string="Partner" name="partner_id" domain="[]"
+                                context="{'group_by':'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="payment_commission_act_window" model="ir.actions.act_window">
+            <field name="name">Payment Commission</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">payment.commission</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <menuitem name="Payment Commission" id="payment_commission_menu" parent="account.menu_finance_reports"
+                  action="payment_commission_act_window" sequence="0"/>
+
+    </data>
+</odoo>

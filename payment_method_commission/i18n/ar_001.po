@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_method_commission
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e-20231130\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-20 10:42+0000\n"
+"PO-Revision-Date: 2024-11-20 10:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_account_payment_method__commission_percent
+#: model:ir.model.fields,field_description:payment_method_commission.field_account_payment_method_line__commission_percent
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__commission_percent
+msgid "Commission Percent"
+msgstr "نسبة العمولة"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_account_payment_method_line__create_record
+msgid "Create Commission Record"
+msgstr "إنشاء سجل للعمولة"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: payment_method_commission
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_search_view
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__name
+msgid "Invoice No."
+msgstr "رقم الفاتورة"
+
+#. module: payment_method_commission
+#: model:ir.model,name:payment_method_commission.model_account_journal
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_account_payment_method__line_ids
+msgid "Line_ids"
+msgstr ""
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__partner_id
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Partner"
+msgstr "العميل"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__payment_amount
+msgid "Payment Amount"
+msgstr "مبلغ الدفع"
+
+#. module: payment_method_commission
+#: model:ir.actions.act_window,name:payment_method_commission.payment_commission_act_window
+#: model:ir.model,name:payment_method_commission.model_payment_commission
+#: model:ir.ui.menu,name:payment_method_commission.payment_commission_menu
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_tree_view
+msgid "Payment Commission"
+msgstr "عمولة الدفع"
+
+#. module: payment_method_commission
+#: model:ir.actions.act_window,name:payment_method_commission.account_payment_method_act_window
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__payment_method_id
+#: model:ir.ui.menu,name:payment_method_commission.account_payment_method_menu
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_form_view
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_search_view
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_tree_view
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: payment_method_commission
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_form_view
+msgid "Payment Method Lines"
+msgstr "بنود طريقة الدفع"
+
+#. module: payment_method_commission
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_form_view
+msgid "Payment Method Name"
+msgstr "اسم طريقة الدفع"
+
+#. module: payment_method_commission
+#: model:ir.model,name:payment_method_commission.model_account_payment_method
+#: model:ir.model,name:payment_method_commission.model_account_payment_method_line
+msgid "Payment Methods"
+msgstr "طرق الدفع "
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__payment_ref
+msgid "Payment No."
+msgstr "رقم السند"
+
+#. module: payment_method_commission
+#: model:ir.model.fields,field_description:payment_method_commission.field_payment_commission__payment_type
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Payment Type"
+msgstr "نوع السند"
+
+#. module: payment_method_commission
+#: model:ir.model,name:payment_method_commission.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: payment_method_commission
+#: model:ir.model.fields.selection,name:payment_method_commission.selection__payment_commission__payment_type__inbound
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Receive"
+msgstr "قبض"
+
+#. module: payment_method_commission
+#: model:ir.model.fields.selection,name:payment_method_commission.selection__payment_commission__payment_type__outbound
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.payment_commission_search_view
+msgid "Send"
+msgstr "صرف"
+
+#. module: payment_method_commission
+#: model_terms:ir.actions.act_window,help:payment_method_commission.account_payment_method_act_window
+msgid "There is no examples click here to add new Payment Method."
+msgstr ""
+
+#. module: payment_method_commission
+#: model_terms:ir.ui.view,arch_db:payment_method_commission.account_payment_method_search_view
+msgid "payment type"
+msgstr "نوع السند"

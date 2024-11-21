@@ -25,8 +25,10 @@
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'wizard/bank_commission.xml',
         'views/account_payment_method.xml',
         'views/payment_commission.xml',
+        'views/account_move.xml',
         'views/views.xml',
         'views/templates.xml',
     ],

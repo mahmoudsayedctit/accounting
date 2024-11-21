@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_account_payment_method,account.payment.method,model_account_payment_method,account.group_account_invoice,1,1,1,1
 access_payment_commission,payment_commission,model_payment_commission,,1,1,1,1
+access_bank_commission_bill,bank_commission_bill,model_bank_commission_bill,,1,1,1,1

@@ -6,15 +6,19 @@
             <field name="name">payment.commission.tree</field>
             <field name="model">payment.commission</field>
             <field name="arch" type="xml">
-                <tree string="Payment Commission" create="0" edit="0" duplicate="0">
-                    <field name="name"/>
+                <tree string="Payment Commission" create="0" duplicate="0" editable="bottom">
+                    <field name="invoice_id"/>
                     <field name="partner_id"/>
-                    <field name="payment_ref"/>
+                    <field name="payment_id"/>
+                    <field name="journal_id" optional="show"/>
                     <field name="payment_method_id" optional="show"/>
-                    <field name="payment_type" optional="show"/>
+                    <field name="payment_type" optional="hide"/>
+                    <field name="payment_date" optional="show"/>
+                    <field name="bill_id" optional="hide"/>
                     <field name="payment_amount" optional="hide"/>
                     <field name="commission_percent" optional="show"/>
-                    <field name="amount"/>
+                    <field name="state" widget="badge" decoration-info="state == 'not_invoiced'" decoration-success="state == 'invoiced'" optional="show"/>
+                    <field name="amount" sum="Total"/>
                 </tree>
             </field>
         </record>
@@ -24,9 +28,9 @@
             <field name="model">payment.commission</field>
             <field name="arch" type="xml">
                 <search string="Payment Commission">
-                    <field name="name"/>
+                    <field name="invoice_id"/>
                     <field name="partner_id"/>
-                    <field name="payment_ref"/>
+                    <field name="payment_id"/>
                     <field name="payment_method_id"/>
                     <field name="payment_type"/>
                     <filter name="outbound" string="Send" domain="[('payment_type', '=', 'outbound')]"/>
@@ -38,6 +42,8 @@
                                 context="{'group_by':'payment_method_id'}"/>
                         <filter string="Partner" name="partner_id" domain="[]"
                                 context="{'group_by':'partner_id'}"/>
+                        <filter string="Created Bill" name="bill_id" domain="[]"
+                                context="{'group_by':'bill_id'}"/>
                     </group>
                 </search>
             </field>

@@ -13,6 +13,9 @@ class AccountPayment(models.Model):
                 rec.invoice_id = rec.reconciled_invoice_ids[0].id
             elif rec.reconciled_bill_ids:
                 rec.invoice_id = rec.reconciled_bill_ids[0].id
+            elif rec.ref:
+                invoice_id = self.env['account.move'].search([('payment_reference','=',rec.ref)], limit=1)
+                rec.invoice_id = invoice_id and invoice_id.id
             else:
                 rec.invoice_id = False
 
@@ -46,3 +49,11 @@ class AccountPayment(models.Model):
                 self.env['payment.commission'].create(vals)
         return res
 
+
+    def action_draft(self):
+        res = super(AccountPayment, self).action_draft()
+        for rec in self:
+            commission_id = self.env['payment.commission'].search([('payment_id','=',rec.id)])
+            if commission_id:
+                commission_id.unlink()
+        return res

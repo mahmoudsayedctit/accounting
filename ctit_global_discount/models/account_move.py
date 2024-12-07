@@ -9,11 +9,11 @@ class AccountMove(models.Model):
 
     global_discount_percent = fields.Float(
         string='Global Discount (%)',
-        required=False)
+        required=False,digits=(16,4))
 
     global_discount_amount = fields.Float(
         string='Global Discount Amount',
-        required=False)
+        required=False,digits=(16,4))
     global_discount_type = fields.Selection(
         string='Global Discount Type',
         selection=[('percent', 'Percent'),

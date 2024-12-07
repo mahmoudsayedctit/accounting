@@ -1,3 +1,5 @@
+from unicodedata import digit
+
 from odoo import fields, models, api, _
 from odoo.exceptions import ValidationError
 
@@ -9,11 +11,12 @@ class PurchaseOrder(models.Model):
 
     global_discount_percent = fields.Float(
         string='Global Discount (%)',
-        required=False)
+        required=False,digits=(16,4))
 
     global_discount_amount = fields.Float(
         string='Global Discount Amount',
-        required=False)
+        required=False,digits=(16,4))
+
     global_discount_type = fields.Selection(
         string='Global Discount Type',
         selection=[('percent', 'Percent'),
@@ -114,6 +117,7 @@ class PurchaseOrder(models.Model):
                 }
                 self.order_line = [(0,0,discount_line_vals)]
                 discount_line = self.order_line.filtered(lambda l: l.product_id.id == discount_product.id)
+                discount_line._compute_tax_id()
                 for l in discount_line:
                     l.onchange_product_id()
                     # l.price_unit = -global_discount_amount

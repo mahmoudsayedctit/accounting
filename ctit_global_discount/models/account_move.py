@@ -97,8 +97,8 @@ class AccountMove(models.Model):
             discount_line = discount_line[0]
             discount_line._compute_tax_ids()
             discount_line.with_context(check_move_validity=False).write({'price_unit' : -global_discount_amount})
-            if global_discount_type == 'amount':
-                discount_line.with_context(check_move_validity=False).write({'tax_ids' : False})
+            # if global_discount_type == 'amount':
+            #     discount_line.with_context(check_move_validity=False).write({'tax_ids' : False})
                 # discount_line.tax_ids = False
 
             # discount_line._onchange_price_subtotal()

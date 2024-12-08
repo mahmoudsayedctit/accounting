@@ -105,8 +105,8 @@ class SaleOrder(models.Model):
                 discount_line = discount_line[0]
                 discount_line._compute_tax_id()
                 discount_line.price_unit = -global_discount_amount
-                if global_discount_type == 'amount':
-                    discount_line.tax_id = False
+                # if global_discount_type == 'amount':
+                #     discount_line.tax_id = False
         else:
             if global_discount_amount:
                 discount_line_vals = {
@@ -121,9 +121,9 @@ class SaleOrder(models.Model):
                 self.order_line = [(0,0,discount_line_vals)]
                 discount_line = self.order_line.filtered(lambda l: l.product_id.id == discount_product.id)
                 discount_line._compute_tax_id()
-                if global_discount_type == 'amount':
-                    for l in discount_line:
-                        l.tax_id = False
+                # if global_discount_type == 'amount':
+                #     for l in discount_line:
+                #         l.tax_id = False
 
 
 

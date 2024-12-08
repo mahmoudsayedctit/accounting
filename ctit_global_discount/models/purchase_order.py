@@ -104,8 +104,8 @@ class PurchaseOrder(models.Model):
             discount_line = discount_line[0]
             discount_line._compute_tax_id()
             discount_line.price_unit = -global_discount_amount
-            if global_discount_type == 'amount':
-                discount_line.taxes_id = False
+            # if global_discount_type == 'amount':
+            #     discount_line.taxes_id = False
         else:
             if global_discount_amount:
                 discount_line_vals = {
@@ -121,8 +121,8 @@ class PurchaseOrder(models.Model):
                 for l in discount_line:
                     l.onchange_product_id()
                     # l.price_unit = -global_discount_amount
-                    if global_discount_type == 'amount':
-                        l.taxes_id = False
+                    # if global_discount_type == 'amount':
+                    #     l.taxes_id = False
                     # l.price_unit = -global_discount_amount
                     # print('l.price_unit',l.price_unit)
 

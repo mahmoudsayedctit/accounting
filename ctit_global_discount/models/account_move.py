@@ -114,8 +114,8 @@ class AccountMove(models.Model):
                     'move_id': self._origin.id,
                     'price_unit': -global_discount_amount,
                 }
-                if global_discount_type == 'amount':
-                    discount_line_vals.update(tax_ids=False)
+                # if global_discount_type == 'amount':
+                #     discount_line_vals.update(tax_ids=False)
 
                 inv_lines = self.invoice_line_ids
                 if inv_lines.ids:

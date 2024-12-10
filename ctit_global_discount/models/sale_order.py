@@ -116,8 +116,8 @@ class SaleOrder(models.Model):
                     'name':discount_product.name,
                     'product_uom':discount_product.uom_id,
                 }
-                if global_discount_type == 'amount':
-                    discount_line_vals.update(tax_id=False)
+                # if global_discount_type == 'amount':
+                #     discount_line_vals.update(tax_id=False)
                 self.order_line = [(0,0,discount_line_vals)]
                 discount_line = self.order_line.filtered(lambda l: l.product_id.id == discount_product.id)
                 discount_line._compute_tax_id()

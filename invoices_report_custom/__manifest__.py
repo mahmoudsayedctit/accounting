@@ -7,6 +7,7 @@
     'description': """
 Long description of module's purpose
     """,
+    'license': 'LGPL-3',
 
     'author': "My Company",
     'website': "https://www.yourcompany.com",
@@ -22,6 +23,7 @@ Long description of module's purpose
 
     # always loaded
     'data': [
+        'views/security.xml',
         'views/branch.xml',
         'views/custom_header_footer.xml',
         'views/report_invoice.xml',

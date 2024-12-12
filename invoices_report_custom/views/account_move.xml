@@ -9,6 +9,10 @@
             <field name="arch" type="xml">
                 <xpath expr="//div[@name='journal_div']" position="after">
                     <field name="po_no" invisible="move_type not in ('out_invoice', 'out_refund')"/>
+                    <field name="show_reset_to_draft_button" invisible="1"/>
+                </xpath>
+                <xpath expr="//button[@name='button_draft']" position="attributes">
+                    <attribute name="invisible">not show_reset_to_draft_button</attribute>
                 </xpath>
                 <xpath expr="//group[@id='header_left_group']" position="inside">
                     <field name="quotation_type" readonly="move_type != 'out_refund'"

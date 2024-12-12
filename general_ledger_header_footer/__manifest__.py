@@ -12,7 +12,7 @@
     'author': "CTIT-al daifii",
     'website': "http://www.yourcompany.com",
 
-
+    'license': 'LGPL-3',
     'category': 'branch',
     'version': '17.0',
 

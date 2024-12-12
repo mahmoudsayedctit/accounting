@@ -38,12 +38,38 @@ class AccountMove(models.Model):
                 ('type', '=', journal_type),('id', 'in',allw_journal_ids.ids)
             ])
 
+    @api.model
+    def default_get(self, fields):
+        rec = super(AccountMove, self).default_get(fields)
+        suitable_journal_ids = self.suitable_journal_ids
+        if suitable_journal_ids:
+            rec['journal_id'] = suitable_journal_ids[0].id
+        return rec
+
+    @api.onchange('branch_id')
+    def _onchange_journal_branch_id(self):
+        for m in self:
+            journal_type = m.invoice_filter_type_domain or 'general'
+            user_branch_id = m.user_branch_id or self.env.user.branch_id
+            allw_journal_ids = self.env['account.journal'].search([
+                '|',('branch_id', '=', user_branch_id.id),('branch_id', '=',False)
+            ])
+            company = m.company_id or self.env.company
+            suitable_journal_ids = self.env['account.journal'].search([
+                *self.env['account.journal']._check_company_domain(company),
+                ('type', '=', journal_type),('id', 'in',allw_journal_ids.ids)
+            ])
+            if suitable_journal_ids:
+                print('suitable_journalllll_ids',suitable_journal_ids)
+                m.journal_id = suitable_journal_ids[0].id
+
 
 class AccountPayment(models.Model):
     _inherit = 'account.payment'
 
     user_branch_id = fields.Many2one('res.branch', compute='compute_user_branch_id')
     branch_id = fields.Many2one('res.branch', string="Branch",domain="[('id','=',user_branch_id)]")
+
 
 
     @api.depends('branch_id')
@@ -61,7 +87,7 @@ class AccountPayment(models.Model):
         """
         user_branch_id = self.user_branch_id or self.env.user.branch_id
         allw_journal_ids = self.env['account.journal'].search([
-            '|', ('branch_id', '=', user_branch_id.id), ('branch_id', '=', False)
+            ('branch_id', 'in', [user_branch_id.id,False]),('show_in_payment', '=', True)
         ])
 
         journals = self.env['account.journal'].search([
@@ -78,3 +104,21 @@ class AccountPayment(models.Model):
                     lambda j: j.company_id == pay.company_id and j.outbound_payment_method_line_ids.ids != []
                 )
 
+
+    @api.model
+    def default_get(self, fields):
+        rec = super(AccountPayment, self).default_get(fields)
+        invoice_defaults = self.reconciled_invoice_ids
+        branch_id = self._context.get('default_branch_id')
+        if branch_id:
+            rec['branch_id'] = branch_id
+        elif invoice_defaults and len(invoice_defaults) == 1:
+            invoice = invoice_defaults[0]
+            rec['branch_id'] = invoice.branch_id.id
+        return rec
+
+
+class AccountJournal(models.Model):
+    _inherit = 'account.journal'
+
+    show_in_payment = fields.Boolean('Show In Payment')

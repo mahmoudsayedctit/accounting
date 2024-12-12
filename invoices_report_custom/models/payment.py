@@ -9,6 +9,13 @@ class Payment(models.Model):
     _inherit = "account.payment"
 
     partner_balance = fields.Float('Partner Balance',compute='get_partner_balance')
+    can_edit_date = fields.Boolean(compute='get_can_edit_date')
+
+    def get_can_edit_date(self):
+        for rec in self:
+            rec.can_edit_date = False
+            if self.env.user.has_group('invoices_report_custom.group_can_edit_payment_date'):
+                rec.can_edit_date = True
 
     @api.depends('partner_id')
     def get_partner_balance(self):

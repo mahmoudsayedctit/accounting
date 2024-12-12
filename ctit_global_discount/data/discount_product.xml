@@ -4,11 +4,13 @@
         <record id="ctit_global_discount_product" model="product.product">
             <field name="name">GLOBAL DISCOUNT</field>
             <field name="type">service</field>
+            <field name="min_price_limit">1</field>
             <field name="taxes_id" eval="False"/>
             <field name="supplier_taxes_id" eval="False"/>
-            <field name="sale_ok" eval="False"/>
-            <field name="purchase_ok" eval="False"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
             <field name="default_code">CTITGLOBDISC</field>
+
 <!--            <field name="categ_id" ref="product.product_category_3"/>-->
         </record>
 

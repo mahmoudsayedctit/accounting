@@ -1,5 +1,7 @@
 from odoo import fields, models, api
 from translate import Translator
+from lxml import etree
+import ast
 
 
 class Sales(models.Model):
@@ -28,6 +30,13 @@ class AccountMove(models.Model):
     warehouse_id = fields.Many2one('stock.warehouse', string='Warehouse', domain="[('branch_id', '=',branch_id)]", )
     po_no = fields.Char('PO No')
     original_inv_numbers = fields.Char('Invoice Number', compute='get_original_inv_numbers', store=True)
+    total_inv_lines_qty = fields.Integer(string="Total Quantity", compute="compute_total_qty", readonly=True)
+
+    @api.depends('invoice_line_ids.quantity')
+    def compute_total_qty(self):
+        for rec in self:
+            rec.total_inv_lines_qty = sum(line.quantity for line in rec.invoice_line_ids if line.quantity)
+
 
     @api.depends('restrict_mode_hash_table', 'state')
     def _compute_show_reset_to_draft_button(self):
@@ -35,10 +44,11 @@ class AccountMove(models.Model):
             user = self.env.user
             show_set_draft = False
             if (move.move_type in ('out_invoice', 'out_refund') and user.has_group(
-                    'invoices_report_custom.group_show_button_set_to_draft')) or move.move_type not in ('out_invoice', 'out_refund'):
+                    'invoices_report_custom.group_show_button_set_to_draft')) or move.move_type not in (
+            'out_invoice', 'out_refund'):
                 show_set_draft = True
             move.show_reset_to_draft_button = (not move.restrict_mode_hash_table and (move.state == 'cancel' or (
-                        move.state == 'posted' and not move.need_cancel_request)) and show_set_draft)
+                    move.state == 'posted' and not move.need_cancel_request)) and show_set_draft)
 
     @api.depends('invoice_origin')
     def get_original_inv_numbers(self):
@@ -48,9 +58,7 @@ class AccountMove(models.Model):
             invoice_origin = rec.invoice_origin
             if invoice_origin:
                 invoice_origin = invoice_origin.replace(', ', ',').split(',')
-                print('invoice_origin', invoice_origin)
                 sale_order = self.env['sale.order'].search([('name', 'in', invoice_origin)])
-                print('sale_order', sale_order.name)
                 if sale_order:
                     for so in sale_order:
                         invoice_ids = so.invoice_ids
@@ -67,3 +75,19 @@ class AccountMove(models.Model):
         except Exception as e:
             translation = string
         return translation
+
+    @api.model
+    def get_view(self, view_id=None, view_type='form', **options):
+        res = super().get_view(view_id=view_id, view_type=view_type, **options)
+        arch = etree.XML(res['arch'])
+        if self._name == 'account.move':
+            action_id = self.env['ir.actions.act_window'].browse(options.get('action_id'))
+            context = action_id.context
+            context = context and ast.literal_eval(context)
+            default_move_type = context and context.get('default_move_type', False)
+            if default_move_type in ('out_invoice', 'in_invoice'):
+                elements = arch.xpath(f"//{view_type}")
+                for element in elements:
+                    element.set('create', '0')
+        res['arch'] = etree.tostring(arch)
+        return res

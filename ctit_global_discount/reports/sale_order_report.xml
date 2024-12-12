@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//t[@t-set='tax_totals']" position="before">
+                <tr t-if="doc.discount_total" class="border-black o_subtotal">
+                    <td>
+                        <strong>Total Before Discount</strong>
+                    </td>
+
+                    <td class="text-end">
+                        <span
+                                t-att-class="oe_subtotal_footer_separator"
+                                t-out="doc.total_before_disc"
+                        >27.00
+                        </span>
+                    </td>
+                </tr>
+                <tr t-if="doc.discount_total" class="border-black o_subtotal">
+                    <td>
+                        <strong>Total Discount</strong>
+                    </td>
+
+                    <td class="text-end">
+                        <span
+                                t-att-class="oe_subtotal_footer_separator"
+                                t-out="doc.discount_total"
+                        >27.00
+                        </span>
+                    </td>
+                </tr>
+            </xpath>
+        </template>
+    </data>
+</odoo>

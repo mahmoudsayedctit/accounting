@@ -30,6 +30,7 @@
     'data': [
         # 'security/ir.model.access.csv',
         'data/discount_product.xml',
+        'reports/sale_order_report.xml',
         'views/sale_order.xml',
         'views/purchase_order.xml',
         'views/account_move.xml',

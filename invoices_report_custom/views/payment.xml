@@ -9,6 +9,10 @@
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='ref']" position="after">
                     <field name="partner_balance"/>
+                    <field name="can_edit_date" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='date']" position="attributes">
+                    <attribute name="readonly">not can_edit_date</attribute>
                 </xpath>
             </field>
         </record>

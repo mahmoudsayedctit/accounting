@@ -9,11 +9,11 @@ class AccountMove(models.Model):
 
     global_discount_percent = fields.Float(
         string='Global Discount (%)',
-        required=False)
+        required=False,digits=(16,4))
 
     global_discount_amount = fields.Float(
         string='Global Discount Amount',
-        required=False)
+        required=False,digits=(16,4))
     global_discount_type = fields.Selection(
         string='Global Discount Type',
         selection=[('percent', 'Percent'),
@@ -61,14 +61,14 @@ class AccountMove(models.Model):
     @api.onchange('global_discount_percent','amount_untaxed')
     def onchange_global_discount_percent(self):
         if self.global_discount_percent > 100:
-            raise ValidationError(_('Global Discount Percend Can Not Be > 100'))
+            raise ValidationError(_('Global Discount Percent Can Not Be > 100'))
         self.update_global_discount_line()
 
 
     @api.onchange('global_discount_amount')
     def onchange_global_discount_amount(self):
         if self.global_discount_amount > abs(self.amount_untaxed):
-            raise ValidationError(_('Global Discount Percend Can Not Be > Total Untaxed Amount'))
+            raise ValidationError(_('Global Discount Percent Can Not Be > Total Untaxed Amount'))
         self.update_global_discount_line()
 
     @api.onchange('invoice_line_ids')
@@ -80,59 +80,60 @@ class AccountMove(models.Model):
 
     def update_global_discount_line(self):
         self = self.sudo()
-        discount_product = self.env.ref('ctit_global_discount.ctit_global_discount_product')[0]
-        amount_untaxed = self.amount_untaxed
-        discount_line = self.invoice_line_ids.filtered(lambda l:l.product_id.id == discount_product.id)
-        if discount_line:
-            amount_untaxed = sum(self.invoice_line_ids.filtered(lambda l:l.product_id.id != discount_product.id).mapped('price_subtotal'))
+        if self.move_type in ['in_invoice','out_invoice']:
+            discount_product = self.env.ref('ctit_global_discount.ctit_global_discount_product')[0]
+            amount_untaxed = self.amount_untaxed
+            discount_line = self.invoice_line_ids.filtered(lambda l:l.product_id.id == discount_product.id)
+            if discount_line:
+                amount_untaxed = sum(self.invoice_line_ids.filtered(lambda l:l.product_id.id != discount_product.id).mapped('price_subtotal'))
 
-        global_discount_amount = 0
-        global_discount_type = self.global_discount_type
-        if global_discount_type == 'amount':
-            global_discount_amount = self.global_discount_amount
-        elif global_discount_type == 'percent':
-            global_discount_amount = amount_untaxed * (self.global_discount_percent / 100)
-        discount_line = self.invoice_line_ids.filtered(lambda l:l.product_id.id == discount_product.id)
-        if discount_line:
-            discount_line = discount_line[0]
-            discount_line._compute_tax_ids()
-            discount_line.with_context(check_move_validity=False).write({'price_unit' : -global_discount_amount})
+            global_discount_amount = 0
+            global_discount_type = self.global_discount_type
             if global_discount_type == 'amount':
-                discount_line.with_context(check_move_validity=False).write({'tax_ids' : False})
-                # discount_line.tax_ids = False
+                global_discount_amount = self.global_discount_amount
+            elif global_discount_type == 'percent':
+                global_discount_amount = amount_untaxed * (self.global_discount_percent / 100)
+            discount_line = self.invoice_line_ids.filtered(lambda l:l.product_id.id == discount_product.id)
+            if discount_line:
+                discount_line = discount_line[0]
+                discount_line._compute_tax_ids()
+                discount_line.with_context(check_move_validity=False).write({'price_unit' : -global_discount_amount})
+                # if global_discount_type == 'amount':
+                #     discount_line.with_context(check_move_validity=False).write({'tax_ids' : False})
+                    # discount_line.tax_ids = False
 
-            # discount_line._onchange_price_subtotal()
+                # discount_line._onchange_price_subtotal()
 
-        else:
-            if global_discount_amount:
-                discount_line_vals = {
-                    'product_id':discount_product.id,
-                    'quantity':1,
-                    'name':discount_product.name,
-                    'currency_id':self.currency_id.id,
-                    'account_id':discount_product.property_account_income_id.id,
-                    'move_id': self._origin.id,
-                    'price_unit': -global_discount_amount,
-                }
-                if global_discount_type == 'amount':
-                    discount_line_vals.update(tax_ids=False)
+            else:
+                if global_discount_amount:
+                    discount_line_vals = {
+                        'product_id':discount_product.id,
+                        'quantity':1,
+                        'name':discount_product.name,
+                        'currency_id':self.currency_id.id,
+                        'account_id':discount_product.property_account_income_id.id if self.move_type == 'out_invoice' else discount_product.property_account_expense_id.id,
+                        'move_id': self._origin.id,
+                        'price_unit': -global_discount_amount,
+                    }
+                    # if global_discount_type == 'amount':
+                    #     discount_line_vals.update(tax_ids=False)
 
-                inv_lines = self.invoice_line_ids
-                if inv_lines.ids:
-                    inv_line = inv_lines[0]
-                    discount_line = inv_line.copy(discount_line_vals)
-                    print('discount_line',discount_line)
-                    print('discount_line.move_id',discount_line.move_id)
-                # self.with_context(check_move_validity=False).invoice_line_ids = [(0,0,discount_line_vals)]
-                # discount_line = self.invoice_line_ids.filtered(lambda l: l.product_id.id == discount_product.id)
-                # for l in discount_line:
-                #     # l._onchange_product_id()
-                #     # l.with_context(check_move_validity=False).price_unit = -global_discount_amount
-                #     # l._onchange_price_subtotal()
-                #     l.with_context(check_move_validity=False)._compute_tax_ids()
-                #     l.with_context(check_move_validity=False).account_id = discount_product.property_account_income_id
-        # self.with_context(check_move_validity=False)._sync_dynamic_lines(
-        #     self)
+                    inv_lines = self.invoice_line_ids
+                    if inv_lines.ids:
+                        inv_line = inv_lines[0]
+                        discount_line = inv_line.copy(discount_line_vals)
+                        print('discount_line',discount_line)
+                        print('discount_line.move_id',discount_line.move_id)
+                    # self.with_context(check_move_validity=False).invoice_line_ids = [(0,0,discount_line_vals)]
+                    # discount_line = self.invoice_line_ids.filtered(lambda l: l.product_id.id == discount_product.id)
+                    # for l in discount_line:
+                    #     # l._onchange_product_id()
+                    #     # l.with_context(check_move_validity=False).price_unit = -global_discount_amount
+                    #     # l._onchange_price_subtotal()
+                    #     l.with_context(check_move_validity=False)._compute_tax_ids()
+                    #     l.with_context(check_move_validity=False).account_id = discount_product.property_account_income_id
+            # self.with_context(check_move_validity=False)._sync_dynamic_lines(
+            #     self)
 
 
 

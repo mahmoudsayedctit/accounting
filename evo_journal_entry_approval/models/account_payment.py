@@ -30,6 +30,7 @@ class AccountPayment(models.Model):
                 rec.approval_hide = False
 
     def action_submit_for_approval(self):
+        self = self.sudo()
         if self.journal_id.verification_required == True:
             self.write({'waiting_state': 'waiting_for_approval'})
 

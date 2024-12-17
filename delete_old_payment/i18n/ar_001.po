@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* branch_domain
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e-20231130\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-14 08:58+0000\n"
+"PO-Revision-Date: 2024-11-14 08:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: branch_domain
+#: model:ir.model.fields,field_description:branch_domain.field_account_move__branch_id
+#: model:ir.model.fields,field_description:branch_domain.field_account_payment__branch_id
+msgid "Branch"
+msgstr "فرع شجرة"
+
+#. module: branch_domain
+#: model:ir.model,name:branch_domain.model_account_journal
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: branch_domain
+#: model:ir.model,name:branch_domain.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: branch_domain
+#: model:ir.model,name:branch_domain.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: branch_domain
+#: model:ir.model.fields,field_description:branch_domain.field_account_journal__show_in_payment
+msgid "Show In Payment"
+msgstr "أظهره في الدفعات"
+
+#. module: branch_domain
+#: model:ir.model.fields,field_description:branch_domain.field_account_bank_statement_line__user_branch_id
+#: model:ir.model.fields,field_description:branch_domain.field_account_move__user_branch_id
+#: model:ir.model.fields,field_description:branch_domain.field_account_payment__user_branch_id
+msgid "User Branch"
+msgstr "فرع المستخدم"

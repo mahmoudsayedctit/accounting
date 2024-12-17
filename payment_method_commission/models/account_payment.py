@@ -4,7 +4,7 @@ from odoo import fields, models, api
 class AccountPayment(models.Model):
     _inherit = 'account.payment'
 
-    invoice_id = fields.Many2one('account.move',string='Invoice No.', compute='_get_invoice_id')
+    invoice_id = fields.Many2one('account.move',string='Invoice No.',store=True, compute='_get_invoice_id')
 
     @api.depends('reconciled_invoice_ids','reconciled_bill_ids')
     def _get_invoice_id(self):

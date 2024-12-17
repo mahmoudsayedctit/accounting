@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2017-20 ForgeFlow S.L.
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-set='current_subtotal']" position="after">
+            <t t-set="discount_product" t-value="env.ref('ctit_global_discount.ctit_global_discount_product')"/>
+            <t t-set="discount_product_id" t-value="discount_product.id"/>
+        </xpath>
+        <xpath expr="//t[@t-foreach='lines_to_report']" position="attributes">
+            <attribute name="t-if">line.product_id.id != discount_product_id</attribute>
+        </xpath>
+
+    </template>
+
+</odoo>

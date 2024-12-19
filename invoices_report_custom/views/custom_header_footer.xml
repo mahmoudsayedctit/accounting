@@ -312,7 +312,7 @@
                                             كود العميل
                                         </span>
                                     </div>
-                                    <div style="padding-left:5px;margin-top:10px;" t-if="o.partner_id.phone or o.partner_id.mobile"
+                                    <div style="padding-left:5px;" t-if="o.partner_id.phone or o.partner_id.mobile"
                                          name="customer_code">
                                         <span style="white-space:nowrap;float: left;">
                                             Phone No.:

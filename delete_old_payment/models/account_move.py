@@ -5,20 +5,20 @@ class AccountMove(models.Model):
     _inherit = 'account.move'
 
 
-    def button_draft(self):
-        self = self.with_context(delete_payment=True)
-        res = super(AccountMove, self).button_draft()
-        self = self.sudo()
-        for rec in self:
-            payments = self.env['account.payment'].search([('invoice_id','=',rec.id)])
-            if payments:
-                for payment in payments:
-                    print('payment',payment.name)
-                    print('state',payment.move_id.state)
-                    payment.sudo().with_context(delete_payment=False).action_draft()
-                    payment.sudo().unlink()
-                    break
-        return res
+    # def button_draft(self):
+    #     self = self.with_context(delete_payment=True)
+    #     res = super(AccountMove, self).button_draft()
+    #     self = self.sudo()
+    #     for rec in self:
+    #         payments = self.env['account.payment'].search([('invoice_id','=',rec.id)])
+    #         if payments:
+    #             for payment in payments:
+    #                 print('payment',payment.name)
+    #                 print('state',payment.move_id.state)
+    #                 payment.sudo().with_context(delete_payment=False).action_draft()
+    #                 payment.sudo().unlink()
+    #                 break
+    #     return res
 
 
 class AccountPayment(models.Model):

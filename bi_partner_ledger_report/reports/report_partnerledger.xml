@@ -2,76 +2,60 @@
 <odoo>
     <template id="bi_report_partnerledger">
         <t t-call="web.external_layout">
-        <t t-call="web.html_container">
-            <t t-set="data_report_margin_top" t-value="12"/>
-            <t t-set="data_report_header_spacing" t-value="9"/>
-            <t t-set="data_report_dpi" t-value="110"/>
-            <center> <h2>Partner Ledger</h2> </center>
-                <div class="row mt32 mb32" id="partner_header">
-                    <div style="width:33.33%;">
-                        <strong>Company:</strong>
-                        <p t-esc="res_company.name"/>
-                    </div>
-                    <div style="width:33.33%;">
-                        <t t-if="extra['date_from']">
-                            <strong>Date from :</strong>
-                            <span t-esc="extra['date_from']"/>
-                            <br/>
-                        </t>
-                        <t t-if="extra['date_to']">
-                            <strong>Date to :</strong>
-                            <span t-esc="extra['date_to']"/>
-                        </t>
-                    </div>
-                    <div style="width:33.33%;">
-                        <strong>Target Moves:</strong>
-                        <p t-if="extra['target_move'] == 'all'">All Entries</p>
-                        <p t-if="extra['target_move'] == 'posted'">All Posted Entries</p>
-                    </div>
-                </div>
+            <t t-call="web.html_container">
+                <center>
+                    <h2>كشف حساب Partner Ledger</h2>
+                </center>
                 <t t-foreach="docs" t-as="o">
-                    <div class="page">
-                        <table class="table table-condensed">
+                    <div dir="rtl" class="row mt32 mb32" id="partner_header">
+                        <div style="width:33.33%;">
+                            <strong dir="ltr">من تاريخ/Date from</strong>
+                            <br/>
+                            <span t-esc="extra['date_from'] or ''"/>
+                        </div>
+                        <div style="width:33.33%;">
+                            <strong dir="ltr">إلي تاريخ/Date to</strong>
+                            <br/>
+                            <span t-esc="extra['date_to'] or ''"/>
+                        </div>
+                        <div style="width:33.33%;">
+                            <strong dir="ltr">كشف حساب /Partner Ledger</strong>
+                            <br/>
+                            <span t-esc="o.name"/>
+                        </div>
+                    </div>
+                    <br/>
+                    <div dir="rtl" class="page">
+                        <table class="table table-condensed" style="width:100%;">
                             <thead>
                                 <tr>
-                                    <th>Date</th>
-                                    <th>JRNL</th>
-                                    <th>Account</th>
-                                    <th>Ref</th>
-                                    <th>Debit</th>
-                                    <th>Credit</th>
-                                    <th>Balance</th>
-                                    <th t-if="extra['amount_currency']">Currency</th>
+                                    <th style="width:15%;">DATe<br/>التاريخ
+                                    </th>
+                                    <th style="width:5%;">JRNL<br/>اليومية
+                                    </th>
+                                    <th style="width:15%;">MOVE<br/>الحركة
+                                    </th>
+                                    <th style="width:30%;">REFERENCE<br/>المرجع
+                                    </th>
+                                    <th style="width:10%;">DEBIT<br/>مدين
+                                    </th>
+                                    <th style="width:10%;">CREDIT<br/>دائن
+                                    </th>
+                                    <th style="width:10%;">BALANCE<br/>الرصيد
+                                    </th>
                                 </tr>
                             </thead>
 
                             <tbody>
-                                <tr>
-                                    <td colspan="4">
-                                        <strong t-esc="o.ref"/>
-                                        -
-                                        <strong t-esc="o.name"/>
-                                    </td>
-                                    <td class="text-right">
-                                        <strong t-esc="sum_partner(data, o, 'debit')"
-                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
-                                    </td>
-                                    <td class="text-right">
-                                        <strong t-esc="sum_partner(data, o, 'credit')"
-                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
-                                    </td>
-                                    <td class="text-right">
-                                        <strong t-esc="sum_partner(data, o, 'debit - credit')"
-                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
-                                    </td>
-                                </tr>
-
+                                <t t-set="amount_in_words"
+                                   t-value="amount_in_words(sum_partner(data, o, 'debit - credit'))"/>
                                 <tr>
                                     <t t-if="calculate_initial_balancne(data,o,'final_row')">
-                                        <t t-foreach="calculate_initial_balancne(data,o,'final_row')"  t-as="value">
+                                        <t t-foreach="calculate_initial_balancne(data,o,'final_row')" t-as="value">
                                             <td colspan="4">
-                                                <strong> Intial Balance
-                                                </strong>
+                                                <strong>Intial Balance</strong>
+                                                <br/>
+                                                <strong>الرصيد الافتتاحي</strong>
                                             </td>
                                             <td class="text-right">
                                                 <strong t-esc="value['debit']"
@@ -87,7 +71,7 @@
                                             </td>
                                         </t>
                                     </t>
-                                </tr> 
+                                </tr>
 
                                 <tr t-foreach="lines(data, o)" t-as="line">
                                     <td>
@@ -97,7 +81,7 @@
                                         <span t-esc="line['code']"/>
                                     </td>
                                     <td>
-                                        <span t-esc="line['a_code']"/>
+                                        <span t-esc="line['move_name']"/>
                                     </td>
                                     <td>
                                         <span t-esc="line['displayed_name']"/>
@@ -114,19 +98,64 @@
                                         <span t-esc="line['progress']"
                                               t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
                                     </td>
-                                    <td class="text-right" t-if="extra['amount_currency']">
-                                        <t t-if="line['currency_id']">
-                                            <span t-esc="line['amount_currency']"
-                                                  t-options="{'widget': 'monetary', 'display_currency': line['currency_id']}"/>
-                                        </t>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <strong>Ending Balance</strong>
+                                        <br/>
+                                        <strong>الرصيد النهائي</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="sum_partner(data, o, 'debit')"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="sum_partner(data, o, 'credit')"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="sum_partner(data, o, 'debit - credit')"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <strong>Ending Balance In Words</strong>
+                                    </td>
+                                    <td dir="ltr" colspan="3" class="text-left">
+                                        <span t-esc="amount_in_words[0]"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <strong>الرصيد النهائي بالتفقيط</strong>
+                                    </td>
+                                    <td colspan="3" class="text-right">
+                                        <span t-esc="amount_in_words[1]"/>
+                                        فقط لا غير
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                         <br/>
+                        <br/>
+                        <div dir="rtl" class="row" id="partner_header">
+                            <div style="width:33.33%;">
+                                <strong dir="ltr">المدير العام / General Manager</strong>
+                                <br/>
+                            </div>
+                            <div style="width:33.33%;">
+                                <strong dir="ltr">المراجع / Auditor</strong>
+                                <br/>
+                            </div>
+                            <div style="width:33.33%;">
+                                <strong dir="ltr">المحاسب / Accountant</strong>
+                                <br/>
+                            </div>
+                        </div>
                     </div>
                 </t>
             </t>
-    </t>
+        </t>
     </template>
 </odoo>

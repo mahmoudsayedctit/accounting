@@ -26,7 +26,7 @@
                         <t t-set="branch" t-value="o.branch_id"/>
                     </t>
                     <t t-else="">
-                        <t t-set="branch" t-value="o and o.sudo().env.user.branch_id"/>
+                        <t t-set="branch" t-value="'branch_id' in env.user and env.user.branch_id"/>
                     </t>
 
                     <t t-set="ar_branch" t-value="branch and branch.with_context(lang='ar_001')"/>
@@ -43,9 +43,7 @@
                                 <!--
                                                                 Almutamayyizah Commercial Co.
                                 -->
-
                                 <span t-esc="branch and branch.company_report_en"/>
-
                             </span>
                         </div>
                         <div class="row" style=";margin-left:30px">

@@ -4,6 +4,7 @@
 import time
 from datetime import datetime
 from odoo import api, models
+from translate import Translator
 
 
 class BiReportPartnerLedger(models.AbstractModel):
@@ -66,6 +67,19 @@ class BiReportPartnerLedger(models.AbstractModel):
             r['currency_id'] = currency.browse(r.get('currency_id'))
             full_account.append(r)
         return full_account
+
+    def amount_in_words(self, amount):
+        currency = self.env.company.currency_id
+        translator = Translator(to_lang='ar')
+        try:
+            amount_total_en_words = currency.amount_to_text(amount).replace(',', '')
+            amount_total_ar_words = translator.translate(amount_total_en_words)
+
+        except Exception as e:
+            amount_total_en_words = amount
+            amount_total_ar_words = amount
+        return amount_total_en_words,amount_total_ar_words
+
 
     def _sum_partner(self, data, partner, field):
         if field not in ['debit', 'credit', 'debit - credit']:
@@ -178,6 +192,7 @@ class BiReportPartnerLedger(models.AbstractModel):
             'lines': self._lines,
             'extra': data,
             'sum_partner': self._sum_partner,
+            'amount_in_words': self.amount_in_words,
             'calculate_initial_balancne' :self._calculate_initial_balancne,
             }
         return abc

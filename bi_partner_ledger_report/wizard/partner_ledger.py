@@ -16,6 +16,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                                  default=lambda self: self.env.user.company_id)
     journal_ids = fields.Many2many('account.journal', string='Journals', required=True,
                                    default=lambda self: self.env['account.journal'].search([]))
+    partner_ids = fields.Many2many('res.partner', string='Partners',)
     date_from = fields.Date(string='Start Date')
     date_to = fields.Date(string='End Date')
     target_move = fields.Selection([('posted', 'All Posted Entries'),
@@ -30,7 +31,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                                          ], string="Partner's", required=True, default='customer')
     initial_balance = fields.Boolean(string='Include Initial Balance',
                                      help='If you selected date, this field allow you to add a row to display the amount of debit/credit/balance that precedes the filter you\'ve set.')
-    
+
     def excel_header(self,worksheet):
         date_format = xlwt.XFStyle()
         date_format.num_format_str = 'dd/mm/yyyy'
@@ -52,7 +53,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         worksheet.write(3, 2, self.date_to or '-', date_format)
         worksheet.write(5, 0, 'Date')
         worksheet.write(5, 1, 'JRNL')
-        worksheet.write(5, 2, 'Account')
+        worksheet.write(5, 2, 'Move')
         worksheet.write(5, 3, 'Ref')
         worksheet.write(5, 4, 'Debit')
         worksheet.write(5, 5, 'Credit')
@@ -70,7 +71,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         if to_date:
             domain.append(('date','<=',to_date))
         obj_partner = self.env['res.partner']
-        used_context = {'lang': 'en_US', 'strict_range': True, 'date_from': self.date_from,
+        used_context = {'lang': 'en_US', 'strict_range': True, 'date_from': self.date_from,'branch_id': self.env.user.branch_id.id,
                         'journal_ids': [a.id for a in self.journal_ids], 'date_to': self.date_to,
                         'state': self.target_move, 'reconciled': self.reconciled,'initial_balance':self.initial_balance}
         query_get_data = self.env['account.move.line'].with_context(used_context)._where_calc(domain).get_sql()
@@ -92,7 +93,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                     AND NOT a.deprecated""", (tuple(data['computed']['ACCOUNT_TYPE']),))
         data['computed']['account_ids'] = [a for (a,) in self.env.cr.fetchall()]
         params = [tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])] + query_get_data[2]
-        
+
         query = """
                     SELECT DISTINCT "account_move_line".partner_id
                     FROM """ + query_get_data[0] + """, account_account AS account, account_move AS am
@@ -107,7 +108,9 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         partner_ids = [res['partner_id'] for res in self.env.cr.dictfetchall()]
         partners = obj_partner.browse(partner_ids)
         partners = sorted(partners, key=lambda x: (x.ref or '', x.name or ''))
-
+        if self.partner_ids:
+            partner_ids = self.partner_ids.ids
+            partners = self.partner_ids
         for partner_id in partner_ids:
             domain = [('partner_id', '=', partner_id), ('company_id', '=', self.env.company.id)]
 
@@ -123,6 +126,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             initial_balance = initial_debit - initial_credit
 
             partner_name = account_move_lines and account_move_lines[0].partner_id.name or ''
+            print('partner_name',partner_name)
             partner_ledger_data = {
                 'partner_name': partner_name,
                 'initial_debit': initial_debit,
@@ -141,7 +145,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             'target_move': self.target_move,
             'amount_currency': self.amount_currency,
             'initial_balance' : self.initial_balance
-            
+
         }
         if self._context.get('report_type') != 'excel':
             return self.env.ref('bi_partner_ledger_report.bi_report_partnerledger_action').with_context(
@@ -167,7 +171,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                     worksheet.write(row, col, str(partner.ref) + " " + str(partner.name), style=style_table_header)
                 else:
                     worksheet.write(row, col, str(partner.name), style=style_table_header)
-                
+
                 debit = self.env['report.bi_partner_ledger_report.bi_report_partnerledger'].with_context(
                     reconciled=self.reconciled, used_context=used_context)._sum_partner(final_dict['data'], partner,
                                                                                         'debit')
@@ -184,7 +188,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                 if self.initial_balance :
                     final_data=self.env['report.bi_partner_ledger_report.bi_report_partnerledger'].with_context(
                        used_context=used_context)._calculate_initial_balancne(data, partner,'final_row')
-                    if final_data: 
+                    if final_data:
                         for line in final_data:
                             worksheet.write(row, col + 0, line['lname'], style=style_table_header)
                             worksheet.write(row, col + 4, line['debit'], style=style_table_header)
@@ -202,7 +206,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
 
                     worksheet.write(row, col, line['date'], date_format)
                     worksheet.write(row, col + 1, line['code'])
-                    worksheet.write(row, col + 2, line['a_code'])
+                    worksheet.write(row, col + 2, line['move_name'])
                     worksheet.write(row, col + 3, line['displayed_name'])
                     worksheet.write(row, col + 4, line['debit'])
                     worksheet.write(row, col + 5, line['credit'])

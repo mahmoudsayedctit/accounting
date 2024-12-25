@@ -132,7 +132,7 @@
                                     </td>
                                     <td colspan="3" class="text-right">
                                         <span t-esc="amount_in_words[1]"/>
-                                        فقط لا غير
+                                        <span>فقط لا غير</span>
                                     </td>
                                 </tr>
                             </tbody>

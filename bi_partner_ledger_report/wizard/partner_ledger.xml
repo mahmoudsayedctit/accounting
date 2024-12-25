@@ -21,7 +21,7 @@
                             <field name="date_from"/>
                         </group>
                         <group>
-                            <field name="amount_currency" groups="base.group_multi_currency"/>
+                            <field name="amount_currency" groups="base.group_multi_currency" invisible="1"/>
                             <field name="initial_balance"/>
                             <field name="date_to"/>
                         </group>

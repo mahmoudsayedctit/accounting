@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View to Modify it -->
+       <record id="zatca_global_disc" model="ir.ui.view">
+            <field name="name">account.move.global.discount</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+
+                <xpath expr="//header" position="inside">
+                    <button name="test_is_global_discount" type="object" string="Test ZATCA Global Dis" class="oe_highlight"/>
+                    <!-- Add your fields or attributes here -->
+                </xpath>
+
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

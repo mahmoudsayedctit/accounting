@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="arabic_english_invoice" inherit_id="l10n_gcc_invoice.arabic_english_invoice">
+            <xpath expr="//t[@t-set='current_subtotal']" position="after">
+                <t t-set="discount_product" t-value="env.ref('ctit_global_discount.ctit_global_discount_product')"/>
+                <t t-set="discount_product_id" t-value="discount_product.id"/>
+            </xpath>
+            <xpath expr="//t[@t-foreach='lines']" position="attributes">
+                <attribute name="t-if">line.product_id.id != discount_product_id</attribute>
+            </xpath>
+
+        </template>
+
+    </data>
+</odoo>

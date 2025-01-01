@@ -168,4 +168,3 @@ class AccountMoveLine(models.Model):
             if vals.get('quantity') and vals.get('quantity') < 0:
                 vals['quantity'] = abs(vals.get('quantity'))
         res = super(AccountMoveLine,self).write(vals)
-        

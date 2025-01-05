@@ -98,15 +98,12 @@ class SaleOrder(models.Model):
             global_discount_amount = self.global_discount_amount
         elif global_discount_type == 'percent':
             global_discount_amount = amount_untaxed * (self.global_discount_percent / 100)
-        discount_line = self.order_line.filtered(lambda l:l.product_id.id == discount_product.id)
         if discount_line:
             discount_line = discount_line[0]
-            if discount_line:
-                discount_line = discount_line[0]
-                discount_line._compute_tax_id()
-                discount_line.price_unit = -global_discount_amount
-                # if global_discount_type == 'amount':
-                #     discount_line.tax_id = False
+            discount_line._compute_tax_id()
+            discount_line.price_unit = -global_discount_amount
+            # if global_discount_type == 'amount':
+            #     discount_line.tax_id = False
         else:
             if global_discount_amount:
                 discount_line_vals = {

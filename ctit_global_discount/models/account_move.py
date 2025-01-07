@@ -85,7 +85,6 @@ class AccountMove(models.Model):
                 global_discount_amount = self.global_discount_amount
             elif global_discount_type == 'percent':
                 global_discount_amount = amount_untaxed * (self.global_discount_percent / 100)
-            discount_line = self.invoice_line_ids.filtered(lambda l: l.product_id.id == discount_product.id)
             if discount_line:
                 discount_line = discount_line[0]
                 discount_line._compute_tax_ids()

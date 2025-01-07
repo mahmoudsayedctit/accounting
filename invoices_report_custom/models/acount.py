@@ -54,9 +54,10 @@ class AccountMove(models.Model):
     def get_original_inv_numbers(self):
         self = self.sudo()
         for rec in self:
+            rec.original_inv_numbers = ''
             original_inv_numbers = []
             invoice_origin = rec.invoice_origin
-            if invoice_origin:
+            if invoice_origin and rec.move_type in ('out_refund','in_refund'):
                 invoice_origin = invoice_origin.replace(', ', ',').split(',')
                 sale_order = self.env['sale.order'].search([('name', 'in', invoice_origin)])
                 if sale_order:
@@ -67,6 +68,7 @@ class AccountMove(models.Model):
                                 if invoice.move_type == 'out_invoice':
                                     original_inv_numbers.append(invoice.name)
                 rec.original_inv_numbers = ', '.join(original_inv_numbers)
+                print('original_inv_numbers',rec.original_inv_numbers)
 
     def translate_to_arabic(self, string):
         translator = Translator(to_lang='ar')

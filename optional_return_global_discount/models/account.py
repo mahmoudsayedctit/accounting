@@ -17,7 +17,12 @@ class AccountMove(models.Model):
         print('create_acc_move ctx',ctx)
         res = super(AccountMove, self).create(values)
         print('res',res)
-        if not res.return_global_discount:
+        print(res.global_discount_percent, res.global_discount_amount)
+        # return_global_discount = True if res.move_type in ['entry','out_invoice','in_invoice'] else res.return_global_discount
+        return_global_discount = res.return_global_discount
+        print('move_type',res.move_type)
+        print('return_global_discount',return_global_discount)
+        if not return_global_discount:
             print('LLLLLLLLL>>>>>>')
         # if not ctx.get('return_global_discount'):
             print('KKKKKKKKKKKKK>>>>>>')

@@ -6,7 +6,7 @@ class AccountMove(models.Model):
 
     return_global_discount = fields.Boolean(
         string='Return Global Discount',
-        required=False)
+        required=False,default=True)
 
 
 

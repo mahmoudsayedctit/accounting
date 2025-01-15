@@ -1,8 +1,6 @@
 from itertools import groupby
 
 from odoo import api, fields, models, SUPERUSER_ID, _
-from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.fields import Command
 import ast
 
 class SaleOrder(models.Model):
@@ -13,7 +11,7 @@ class SaleOrder(models.Model):
     #     required=False)
     return_global_discount_dict = fields.Char(
         string='return_global_discount_dict',
-        default='{}')
+        default='{}',copy=False)
 
     def _prepare_invoice(self):
         print('_prepare_invoice ctx',self._context)

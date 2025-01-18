@@ -181,20 +181,23 @@
                         </div>
             -->
             <t t-set="o" t-value="o.with_context(lang=lang)"/>
+<!--
             <t t-set="address">
-                <!--
+                &lt;!&ndash;
                                     <address t-field="o.partner_id"
                                              t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
-                -->
+                &ndash;&gt;
                 <div t-if="o.partner_id.vat" class="mt16">
                     <t t-if="o.company_id.country_id.vat_label" t-esc="o.company_id.country_id.vat_label"
                        id="inv_tax_id_label"/>
                     <t t-else="">Tax ID</t>:
-                    <!--                        <span t-field="o.partner_id.vat"/>-->
+                    &lt;!&ndash;                        <span t-field="o.partner_id.vat"/>&ndash;&gt;
                 </div>
             </t>
+-->
             <br/>
             <!--                <t t-esc="address"/>-->
+<!--
             <div class="page">
 
 
@@ -203,7 +206,7 @@
                     <center>
                         Pro-Forma Invoice - فاتورة مبدئية
                     </center>
-                    <!--                        <center style="width:400px;height:4px;background:#1c9dd9;margin-left:27.7%;margin-top:5px;"></center>-->
+                    &lt;!&ndash;                        <center style="width:400px;height:4px;background:#1c9dd9;margin-left:27.7%;margin-top:5px;"></center>&ndash;&gt;
 
                 </h4>
 
@@ -214,7 +217,7 @@
                     </span>
 
                     <span style="margin-top:50px">Customer Name:</span>
-                    <!--                        <span t-field="o.partner_id.name"/>-->
+                    &lt;!&ndash;                        <span t-field="o.partner_id.name"/>&ndash;&gt;
 
 
                     <br/>
@@ -233,7 +236,7 @@
                     <thead style="width:100%;background:#70B1EC;">
                         <tr style="width:100%;border:2px solid;border-radius:12px">
 
-                            <!--                                <th name="customer_po" class="text-center" style="vertical-align:middle">Quotation NO   </th>-->
+                            &lt;!&ndash;                                <th name="customer_po" class="text-center" style="vertical-align:middle">Quotation NO   </th>&ndash;&gt;
                             <th name="customer_po" class="text-center"
                                 style="vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-left-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;width:10%">
                                 Quotation No
@@ -267,7 +270,7 @@
                         </tr>
                     </thead>
 
-                    <!--
+                    &lt;!&ndash;
                                         <tbody class="invoice_tbody">
 
                                             <td class="text-center"
@@ -309,7 +312,7 @@
 
 
                                         </tbody>
-                    -->
+                    &ndash;&gt;
                 </table>
                 <br/>
 
@@ -402,36 +405,36 @@
                                     </td>
                                     <td name="account_invoice_line_name"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--                                            <span t-field="line.product_id.name" t-options="{'widget': 'text'}"/>-->
-                                        <!--
+                                        &lt;!&ndash;                                            <span t-field="line.product_id.name" t-options="{'widget': 'text'}"/>&ndash;&gt;
+                                        &lt;!&ndash;
                                                                                     <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                     <td class="text-center"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--
+                                        &lt;!&ndash;
                                                                                     <span t-field="line.product_id.default_code"/>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                     <td class="text-center"
-                                        style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff"><!--
+                                        style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">&lt;!&ndash;
                                             <span t-field="line.quantity"/>
                                             <span t-field="line.product_uom_id" groups="uom.group_uom"/>
-                                        --></td>
+                                        &ndash;&gt;</td>
                                     <td t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--
+                                        &lt;!&ndash;
                                                                                     <span class="text-nowrap" t-field="line.price_unit"/>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                     <td t-if="display_discount" class="text-center"
                                         groups="product.group_discount_per_so_line"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--
+                                        &lt;!&ndash;
                                                                                     <center>
                                                                                         <span t-esc="round(line.discount)"/>
                                                                                     </center>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                     <td t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
@@ -440,18 +443,18 @@
                                     </td>
                                     <td class="text-center o_price_total"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--  <span class="text-nowrap" t-field="line.price_subtotal"
+                                        &lt;!&ndash;  <span class="text-nowrap" t-field="line.price_subtotal"
                                                 groups="account.group_show_line_subtotals_tax_excluded"/>
                                           <span class="text-nowrap" t-field="line.price_total"
-                                                groups="account.group_show_line_subtotals_tax_included"/>-->
+                                                groups="account.group_show_line_subtotals_tax_included"/>&ndash;&gt;
                                     </td>
                                 </t>
                                 <t t-if="line.display_type == 'line_section'">
                                     <td colspan="99"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--
+                                        &lt;!&ndash;
                                                                                     <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                     <t t-set="current_section" t-value="line"/>
                                     <t t-set="current_subtotal" t-value="0"/>
@@ -459,9 +462,9 @@
                                 <t t-if="line.display_type == 'line_note'">
                                     <td colspan="99"
                                         style="vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                        <!--
+                                        &lt;!&ndash;
                                                                                     <span t-field="line.name" t-options="{'widget': 'text'}"/>
-                                        -->
+                                        &ndash;&gt;
                                     </td>
                                 </t>
                             </tr>
@@ -483,7 +486,7 @@
                 </table>
                 <br/>
 
-                <!--
+                &lt;!&ndash;
                                 <div style="width:100%;">
                                     <div id="total" class="row" style="width:100%;">
                                         &lt;!&ndash;                            <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ml-auto">&ndash;&gt;
@@ -662,7 +665,7 @@
                                         </div>
                                     </div>
                                 </div>
-                -->
+                &ndash;&gt;
                 <br/>
                 <table class="invoice_table" style="width:90%;margin:auto;">
                     <thead style="width:100%;background:#70B1EC;">
@@ -673,8 +676,8 @@
                             </th>
                             <th name="customer_po" class="text-left"
                                 style="margin-left:20px;background:#DDDDDD;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-right-radius:20px;border-left-color:#fff;border-top-color:#fff;border-bottom-color:#fff;border-bottom-color:#fff">
-                                <!--                                <span t-field="doc.note"></span>
-                                <span t-esc="o.narration"/> -->
+                                &lt;!&ndash;                                <span t-field="doc.note"></span>
+                                <span t-esc="o.narration"/> &ndash;&gt;
 
                             </th>
                         </tr>
@@ -682,7 +685,7 @@
                 </table>
 
 
-                <!--
+                &lt;!&ndash;
                                     <strong style="font-size:20px;margin-top:30px">
                                                          <p t-if="o.move_type in ('out_invoice', 'in_refund')" style="font-family:serif;letter-spacing:2px;border-right-style:1px solid;margin-left:20px;">
                                                             <span style="margin-top:50px;width:5px;height:100px;background:#0b5ed7;color:#0b5ed7;padding-top:10px;padding-bottom:10px">|</span>
@@ -693,43 +696,43 @@
                                         </b>
                                     </p>
                                     </strong>
-                -->
-                <!--
+                &ndash;&gt;
+                &lt;!&ndash;
                                     <p t-if="o.narration" name="comment">
                                         <span t-field="o.narration"/>
                                     </p>
-                -->
-                <!--
+                &ndash;&gt;
+                &lt;!&ndash;
                                     <p t-if="o.invoice_payment_term_id" name="payment_term" style="font-family:serif;letter-spacing:2px;border-right-style:1px solid;margin-left:100px;">
 
                                         <span t-field="o.invoice_payment_term_id.note" style="margin-left:100px;"/>
 
                                     </p>
-                -->
-                <!--
+                &ndash;&gt;
+                &lt;!&ndash;
                                     <p t-if="o.fiscal_position_id.note" name="note">
                                         <span t-field="o.fiscal_position_id.note"/>
                                     </p>
-                -->
-                <!--                    <div id="qrcode"-->
-                <!--                         t-if="(o.company_id.qr_code) and (o.currency_id.name == 'EUR') and (o.invoice_partner_bank_id.acc_number != False)">-->
-                <!--                        <p t-if="(o.invoice_partner_bank_id.qr_code_valid)">-->
-                <!--                            <strong class="text-center">Scan me with your banking app.</strong>-->
-                <!--                            <br/>-->
-                <!--                            <br/>-->
-                <!--                            <img class="border border-dark rounded"-->
-                <!--                                 t-att-src="o.invoice_partner_bank_id.build_qr_code_url(o.amount_residual, o.invoice_payment_ref or o.ref or o.name)"/>-->
-                <!--                        </p>-->
-                <!--                        <p t-if="(o.invoice_partner_bank_id.qr_code_valid == False)">-->
-                <!--                            <strong class="text-center">The SEPA QR Code informations are not set correctly.</strong>-->
-                <!--                            <br/>-->
-                <!--                        </p>-->
-                <!--                    </div>-->
+                &ndash;&gt;
+                &lt;!&ndash;                    <div id="qrcode"&ndash;&gt;
+                &lt;!&ndash;                         t-if="(o.company_id.qr_code) and (o.currency_id.name == 'EUR') and (o.invoice_partner_bank_id.acc_number != False)">&ndash;&gt;
+                &lt;!&ndash;                        <p t-if="(o.invoice_partner_bank_id.qr_code_valid)">&ndash;&gt;
+                &lt;!&ndash;                            <strong class="text-center">Scan me with your banking app.</strong>&ndash;&gt;
+                &lt;!&ndash;                            <br/>&ndash;&gt;
+                &lt;!&ndash;                            <br/>&ndash;&gt;
+                &lt;!&ndash;                            <img class="border border-dark rounded"&ndash;&gt;
+                &lt;!&ndash;                                 t-att-src="o.invoice_partner_bank_id.build_qr_code_url(o.amount_residual, o.invoice_payment_ref or o.ref or o.name)"/>&ndash;&gt;
+                &lt;!&ndash;                        </p>&ndash;&gt;
+                &lt;!&ndash;                        <p t-if="(o.invoice_partner_bank_id.qr_code_valid == False)">&ndash;&gt;
+                &lt;!&ndash;                            <strong class="text-center">The SEPA QR Code informations are not set correctly.</strong>&ndash;&gt;
+                &lt;!&ndash;                            <br/>&ndash;&gt;
+                &lt;!&ndash;                        </p>&ndash;&gt;
+                &lt;!&ndash;                    </div>&ndash;&gt;
                 <br/>
-                <!--<t t-set="show_banks" t-value="o.sudo().company_id.filter_companies()"/>-->
-<!--
+                &lt;!&ndash;<t t-set="show_banks" t-value="o.sudo().company_id.filter_companies()"/>&ndash;&gt;
+&lt;!&ndash;
                 <t t-foreach="show_banks" t-as="bank">
--->
+&ndash;&gt;
                     <table class="invoice_table" style="margin-left:10px;width:90%;margin:auto">
                         <thead style="width:100%,border:2px solid black;border-collapse: collapse;">
                             <tr>
@@ -739,9 +742,9 @@
                                 </th>
                                 <th class="text-left"
                                     style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-<!--
+&lt;!&ndash;
                                     <span t-field="o.company_id.ar_name"/>
--->
+&ndash;&gt;
                                 </th>
                             </tr>
                             <tr>
@@ -751,7 +754,7 @@
                                 </th>
                                 <th class="text-left"
                                     style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                    <!--<span t-field="bank.acc_no"/>-->
+                                    &lt;!&ndash;<span t-field="bank.acc_no"/>&ndash;&gt;
 
                                 </th>
                             </tr>
@@ -762,7 +765,7 @@
                                 </th>
                                 <th class="text-left"
                                     style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">
-                                    <!--<span t-field="bank.iban"/>-->
+                                    &lt;!&ndash;<span t-field="bank.iban"/>&ndash;&gt;
                                 </th>
                             </tr>
                             <tr>
@@ -772,31 +775,33 @@
                                 </th>
                                 <th class="text-left"
                                     style="font-family:Almarai-Bold;padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">
-                                    <!--
+                                    &lt;!&ndash;
                                                                             <span t-field="bank.bank_id.bank_id.name"/>
-                                    -->
+                                    &ndash;&gt;
                                 </th>
                             </tr>
-                            <!--
+                            &lt;!&ndash;
                                                         <tr>
                                                             <th class="text-left" style="padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">VAT ID</th>
                                                             <th class="text-left" style="padding-left:20px;vertical-align:middle;border:2px solid #92B4EC; border-right-style: solid;border-right-color: #fff;border-top-color:#fff;border-bottom-color:#fff">310025492300003</th>
                                                         </tr>
-                            -->
-                            <!--
+                            &ndash;&gt;
+                            &lt;!&ndash;
                                                         <tr>
                                                             <th class="text-left" style="padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">Company name for bank cheque</th>
                                                             <th class="text-left" style="padding-left:20px;vertical-align:middle;background:#DDDDDD;border:2px solid #fff">مؤسسة أساليب التواصـل لتقنية
                                                                 المعلومات
                                                             </th>
                                                         </tr>
-                            -->
+                            &ndash;&gt;
                         </thead>
                     </table>
                     <br/>
-                <!--</t>-->
+                &lt;!&ndash;</t>&ndash;&gt;
 
             </div>
+-->
+<!--
             <div class="footer" style="font-size:16px">
                 <hr style="color:#1c9dd9;width:97%;height:2px;background:#1c9dd9"/>
                 <table style="width:100%">
@@ -825,8 +830,9 @@
                     </tr>
                 </table>
 
-                <!--            <img t-att-src="'/pro_forma_invoice/static/src/footer.png'" style="height:60px;width:900px;" alt="Logo"/>-->
+                &lt;!&ndash;            <img t-att-src="'/pro_forma_invoice/static/src/footer.png'" style="height:60px;width:900px;" alt="Logo"/>&ndash;&gt;
             </div>
+-->
             <!--</t>-->
         </template>
 
@@ -840,6 +846,7 @@
                 </t>
             </t>
         </template>
+<!--
         <record id="paperformat_invoice_report" model="report.paperformat">
             <field name="name">Invoice Report</field>
             <field name="default" eval="True"/>
@@ -853,6 +860,7 @@
             <field name="header_spacing">60</field>
             <field name="dpi">90</field>
         </record>
+-->
 
 
         <record id="action_report_pro_forma_invoice" model="ir.actions.report">
@@ -860,7 +868,9 @@
             <field name="model">account.move</field>
             <field name="report_type">qweb-pdf</field>
             <field name="binding_model_id" ref="account.model_account_move"/>
+<!--
             <field name="paperformat_id" ref="pro_forma_invoice.paperformat_invoice_report"/>
+-->
             <field name="report_name">pro_forma_invoice.report_pro_forma_invoice_template_id</field>
             <field name="report_file">pro_forma_invoice.report_pro_forma_invoice_template_id</field>
 <!--

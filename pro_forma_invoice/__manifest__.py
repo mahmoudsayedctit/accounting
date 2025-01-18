@@ -23,7 +23,7 @@ Long description of module's purpose
     # always loaded
     'data': [
         # 'security/ir.model.access.csv',
-        # 'report/pro_forma_invoice.xml',
+        'report/pro_forma_invoice.xml',
         'views/views.xml',
         'views/account_move.xml',
         'views/templates.xml',

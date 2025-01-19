@@ -158,7 +158,6 @@ class AccountMoveLine(models.Model):
 
 
     def write(self, vals):
-        print('wwwrite_vals',vals)
         if 'product_id' in vals:
             current_product = self.env['product.product'].sudo().browse(vals['product_id'])
         else:

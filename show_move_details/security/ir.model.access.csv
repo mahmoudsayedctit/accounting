@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_show_move_details_show_move_details,show_move_details.show_move_details,model_show_move_details_show_move_details,base.group_user,1,1,1,1

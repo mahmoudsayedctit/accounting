@@ -88,8 +88,9 @@ class AccountMove(models.Model):
             context = context and ast.literal_eval(context)
             default_move_type = context and context.get('default_move_type', False)
             if default_move_type in ('out_invoice', 'in_invoice'):
-                elements = arch.xpath(f"//{view_type}")
-                for element in elements:
-                    element.set('create', '0')
+                if self.env.user.id != self.env.ref('base.user_admin').id:
+                    elements = arch.xpath(f"//{view_type}")
+                    for element in elements:
+                        element.set('create', '0')
         res['arch'] = etree.tostring(arch)
         return res

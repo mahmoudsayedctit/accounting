@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="dynamic_partner_ledger_form_view" model="ir.ui.view">
+            <field name="name">dynamic.partner.ledger.form</field>
+            <field name="model">dynamic.partner.ledger</field>
+            <field name="arch" type="xml">
+                <form string="Dynamic partner Ledger">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Title"/>
+                            </h1>
+                        </div>
+                        <group string="General Info">
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="date_from"/>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="ref"/>
+                                <field name="date_to"/>
+                                <field name="hijri_date"/>
+                            </group>
+                        </group>
+                        <group string="Initial Info">
+                            <group>
+                                <field name="is_initial"/>
+                                <field name="initial_debit"/>
+                            </group>
+                            <group>
+                                <field name="initial_credit"/>
+                                <field name="initial_balance"/>
+                            </group>
+                        </group>
+                        <group string="Total Info">
+                            <group>
+                                <field name="tot_debit"/>
+                                <field name="tot_balance"/>
+                            </group>
+                            <group>
+                                <field name="tot_credit"/>
+                            </group>
+                        </group>
+                        <group string="Due Amount Info">
+                            <group>
+                                <field name="days_30"/>
+                                <field name="days_90"/>
+                                <field name="over_180_days"/>
+                            </group>
+                            <group>
+                                <field name="days_60"/>
+                                <field name="over_120_days"/>
+                            </group>
+                        </group>
+                        <group string="Total Amount In Words">
+                            <group>
+                                <field name="amount_total_en_words"/>
+                            </group>
+                            <group>
+                                <field name="amount_total_ar_words"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="line_ids" string="Lines">
+                                <field name="line_ids">
+                                    <tree editable="bottom">
+                                        <field name="date"/>
+                                        <field name="journal"/>
+                                        <field name="move"/>
+                                        <field name="description"/>
+                                        <field name="debit"/>
+                                        <field name="credit"/>
+                                        <field name="balance"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="dynamic_partner_ledger_tree_view" model="ir.ui.view">
+            <field name="name">dynamic.partner.ledger.tree</field>
+            <field name="model">dynamic.partner.ledger</field>
+            <field name="arch" type="xml">
+                <tree string="Dynamic partner Ledger">
+                    <field name="partner_id"/>
+                    <field name="tot_balance"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="dynamic_partner_ledger_act_window" model="ir.actions.act_window">
+            <field name="name">Dynamic partner Ledger</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">dynamic.partner.ledger</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Dynamic partner Ledger.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Dynamic partner Ledger" id="dynamic_partner_ledger_menu" parent="bi_menu_finance_report_partner_ledger_report"
+                  action="dynamic_partner_ledger_act_window"/>
+
+    </data>
+</odoo>

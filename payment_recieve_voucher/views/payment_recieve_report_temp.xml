@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+        <record id="paperformat_paym_rec_voucher" model="report.paperformat">
+            <field name="name">Paym Reports Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">7</field>
+            <field name="margin_bottom">15</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">5</field>
+            <field name="dpi">90</field>
+        </record>
+
+
+        <record id="payment_voucher_report_action" model="ir.actions.report">
+            <field name="name">Payment Voucher</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="binding_model_id" ref="account.model_account_payment"/>
+            <field name="paperformat_id" ref="payment_recieve_voucher.paperformat_paym_rec_voucher"/>
+            <field name="report_name">payment_recieve_voucher.payment_voucher_main_temp</field>
+            <field name="report_file">payment_recieve_voucher.payment_voucher_main_temp</field>
+            <field name="print_report_name">
+                ('Payment Voucher - %s' % (object.name))
+            </field>
+        </record>
+
+        <record id="recieve_voucher_report_action" model="ir.actions.report">
+            <field name="name">Recieve Voucher</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="binding_model_id" ref="account.model_account_payment"/>
+            <field name="paperformat_id" ref="payment_recieve_voucher.paperformat_paym_rec_voucher"/>
+            <field name="report_name">payment_recieve_voucher.recieve_voucher_main_temp</field>
+            <field name="report_file">payment_recieve_voucher.recieve_voucher_main_temp</field>
+            <field name="print_report_name">
+                ('Receive Voucher - %s' % (object.name))
+            </field>
+        </record>
+
+
+        <template id="payment_voucher_main_temp">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="payment_recieve_voucher.payment_recieve_voucher_details_temp">
+                        <t t-set="doc" t-value="doc.with_context(pay_type='payment')"/>
+                        <t t-set="o" t-value="doc.with_context(lang=lang)"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="recieve_voucher_main_temp">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="payment_recieve_voucher.payment_recieve_voucher_details_temp">
+                        <t t-set="doc" t-value="doc.with_context(pay_type='recieve')"/>
+                        <t t-set="o" t-value="doc.with_context(lang=lang)"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <template id="get_lang_temp">
+            <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name"
+                 t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-raw="0"/>
+            </div>
+        </template>
+
+
+        <template id="payment_recieve_voucher_details_temp">
+            <t t-call="payment_recieve_voucher.get_lang_temp">
+                <style type="text/css">
+                    @import
+                    url(https://fonts.googleapis.com/earlyaccess/lateef.css);
+                    div.page
+                    {
+                    page-break-after: always;
+                    page-break-inside: avoid;
+                    border: 2px solid #1c9dd9;
+                    border-top-left-radius:10px;
+                    border-top-right-radius:10px;
+                    border-bottom-left-radius:10px;
+                    border-bottom-right-radius:10px;
+                    padding-left:15px;
+                    padding-top:35px;
+                    padding-right:15px;
+                    padding-bottom:15px;
+                    }
+                    @font-face {
+                    font-family: 'mywebfont';
+                    src: url('adobe_regular.eot');
+                    src: url('adobe_regular.eot?#iefix') format('embedded-opentype'),
+                    url('adobe_regular.woff') format('woff'),
+                    url('adobe_regular.ttf') format('truetype'),
+                    url('adobe_regular.svg#adobe_regular') format('svg');
+                    font-weight: normal;
+                    font-style: normal;
+                    }
+                </style>
+                <t t-set="pay_type" t-value="doc._context.get('pay_type',False)"/>
+<!--                <t t-esc="doc.test()"/>-->
+
+                <div class="page text-center"
+                     style="direction: ltr;font-family:Verdana, Arial,sans-serif;color: #292430; margin-top:1000px">
+                    <table style="width:100%;">
+                        <tr style="color:#1c9dd9;">
+                            <td class="text-left"
+                                style="height:50px;width:33%;vertical-align: top;color:#1c9dd9;background:solid">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)"
+                                     style="height:100px;width:150px;" alt="Logo"/>
+                            </td>
+                            <td class="text-center" style="width:22%;vertical-align: top;">
+                            </td>
+                            <td class="text-right"
+                                style="height:50px;width:33%;vertical-align: top;font-family:mywebfont;" dir="rtl">
+                                <img t-if="doc.company_id.arabic_logo" t-att-src="image_data_uri(doc.company_id.arabic_logo)"
+                                     style="height:100px;width:150px;" alt="Logo"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <table style="width:100%;" class="text-center">
+                        <tr style="color:#1c9dd9;" class="text-center">
+                            <td class="text-left" style="height:50px;width:33%;vertical-align: top;">
+                                <!--                                <p>التاريخ:   /      /    14 هج</p>-->
+                                <p dir="rtl" style="margin-left:31px;">
+                                    <span>التاريخ</span>
+                                    <span style="margin-left:20px;margin-right:20px;">/</span>
+                                    <span style="margin-left:20px;margin-right:20px;">/</span>
+                                    <span>14 هج</span>
+                                </p>
+                                <!--                                <p dir="rtl">الموافق:   /      /    14 م</p>-->
+                                <p dir="rtl">
+                                    <span>الموافق</span>
+                                    <span t-esc="doc.date.day" style="margin-left:2px;margin-right:10px;"/>
+                                    <span style="margin-left:10px;margin-right:2px;">/</span>
+                                    <span t-esc="doc.date.month" style="margin-left:0px;margin-right:0px;"/>
+                                    <span style="margin-left:10px;margin-right:10px;">/</span>
+                                    <span t-esc="doc.date.year" style="margin-left:8px;"/>م
+                                </p>
+                            </td>
+                            <td class="text-center" style="width:34%;vertical-align: top;font-size:16px;">
+                                <p t-if="pay_type == 'payment' " style="line-height:10px;">
+                                    <strong>سند صرف</strong>
+                                </p>
+                                <p t-if="pay_type == 'payment' " style="line-height:10px;">
+                                    <strong>Payment Voucher</strong>
+                                </p>
+                                <p t-if="pay_type == 'recieve' " style="line-height:10px;">
+                                    <strong>سند قبض</strong>
+                                </p>
+                                <p t-if="pay_type == 'recieve' " style="line-height:10px;">
+                                    <strong>Recieved Voucher</strong>
+                                </p>
+                                <p style="line-height:2px;">
+                                    <hr style="width:50%;color:#1c9dd9;height:2px;background:#1c9dd9;margin-left:25%;margin-right:25%;height:2px;"
+                                        class="text-center"/>
+                                </p>
+                            </td>
+                            <td class="text-right"
+                                style="height:100px;width:33%;vertical-align:top;font-family:mywebfont;">
+                                <p style="line-height:20px;font-family:mywebfont;width:70%;margin-left:30%">
+                                    <span style="margin-left:0px;margin-right:40px;">S.R.</span>
+                                    <span style="margin-left:5px;margin-right:70px;">ريال</span>
+                                    <span style="margin-right:7px;">H</span>
+                                </p>
+                                <div class="row" style="margin-left:30%;width:70%;">
+                                    <div style="border: 1px solid #1c9dd9;width:60%;height:40px;margin-left:0px;text-align:center;padding-top:10px;">
+                                        <t t-esc="int(doc.amount)"/>
+                                    </div>
+                                    <div style="border: 1px solid #1c9dd9;width:30%;height:40px;margin-right:0px;margin-left:10%;text-align: center;padding-top:10px;">
+                                        <t t-esc="round(doc.amount - int(doc.amount),4)"/>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%;" class="text-center">
+                        <tr style="color:#1c9dd9;" class="text-center">
+                            <td class="text-left"
+                                style="height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                <strong t-if="pay_type == 'payment' ">Paid To Mr./Mes:</strong>
+                                <strong t-if="pay_type == 'recieve' ">Received From:</strong>
+                            </td>
+                            <td class="text-center"
+                                style="width:34%;vertical-align: center;line-height:20px;height:20px;">
+                                <t t-if="doc.partner_id.id">
+                                    <strong>
+                                        <span t-field="doc.partner_id.name" style="font-size:20px;"/>
+                                    </strong>
+                                </t>
+                                <t t-else="">
+                                    ..................................................................................
+                                </t>
+                            </td>
+                            <td class="text-right"
+                                style="height:100px;width:33%;vertical-align:center;font-family:mywebfont;line-height:50px;height:50px;"
+                                dir="rtl">
+                                <strong t-if="pay_type == 'payment' ">اصرفو للسيد/السيدة:</strong>
+                                <strong t-if="pay_type == 'recieve' ">استلمنا من المكرم:</strong>
+                            </td>
+                        </tr>
+                        <tr style="color:#1c9dd9;">
+                            <td class="text-left"
+                                style="height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                <strong>Amount:</strong>
+                            </td>
+                            <td class="text-center"
+                                style="width:34%;vertical-align: center;line-height:20px;height:20px;">
+                                <t t-if="doc.amount">
+                                    <t t-set="amount">
+                                        (<span t-field="doc.amount" style="font-size:20px;"/>)
+                                    </t>
+                                    <strong>
+                                        <span t-esc="amount" style="font-size:20px;"/>
+                                        <span t-esc="doc.get_ar_word(round(doc.amount_total,3),'ar')"/>
+                                        <span style="margin-right:3px;margin-left:10px;">ريال سعودي</span>
+                                    </strong>
+                                </t>
+                                <t t-else="">
+                                    ..................................................................................
+                                </t>
+                            </td>
+                            <td class="text-right"
+                                style="height:100px;width:33%;vertical-align:center;font-family:mywebfont;line-height:20px;height:20px;"
+                                dir="rtl">
+                                <strong>مبلغ و قدره:</strong>
+                            </td>
+                        </tr>
+                        <tr style="color:#1c9dd9;" t-if="pay_type == 'recieve' ">
+                            <td class="text-left"
+                                style="height:50px;width:30%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                <strong>Cash/Cheque No:</strong>
+                                <span>....................</span>
+                            </td>
+                            <td class="text-center"
+                                style="width:40%;vertical-align: center;line-height:20px;height:20px;">
+                                <strong>Bank</strong>
+                                <span t-if="not doc.journal_id.id">....................</span>
+                                <strong>
+                                    <span t-if="doc.journal_id.id" t-field="doc.journal_id.name"
+                                          style="margin-left:20px;margin-right:20px;" dir="ltr"/>
+                                </strong>
+                                <strong>على بنك</strong>
+                            </td>
+                            <td class="text-right"
+                                style="height:100px;width:30%;vertical-align:center;font-family:mywebfont;line-height:20px;height:20px;"
+                                dir="rtl">
+                                <strong>نقدا/شيك رقم:</strong>
+                                <span>....................</span>
+                            </td>
+                        </tr>
+                        <tr style="color:#1c9dd9;">
+                            <td class="text-left"
+                                style="width:33%;vertical-align: center;color:#1c9dd9;background:solid">
+                                <strong>Being:</strong>
+                            </td>
+                            <td t-if="not doc.ref" class="text-center" style="width:34%;vertical-align: center;">
+                                ..................................................................................
+                            </td>
+                            <td t-if="doc.ref" class="text-center" style="width:34%;vertical-align: center;">
+                                <strong>
+                                    <span t-field="doc.ref" style="font-size:20px;"/>
+                                </strong>
+                            </td>
+                            <td class="text-right" style="width:33%;vertical-align:center;font-family:mywebfont;"
+                                dir="rtl">
+                                <strong>وذلك مقابل:</strong>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <br/>
+                    <div style="width:100%;">
+                        <table style="width:90%;margin-left:5%;margin-right:5%;">
+                            <tr style="color:#1c9dd9;">
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <strong>
+                                        <span>Received By</span>
+                                    </strong>
+                                    <strong>
+                                        <span style="margin-left:30px">المستلم</span>
+                                    </strong>
+                                </td>
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <strong>
+                                        <span>Manager</span>
+                                    </strong>
+                                    <strong>
+                                        <span style="margin-left:30px">المدير</span>
+                                    </strong>
+                                </td>
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <strong>
+                                        <span>Accountant</span>
+                                    </strong>
+                                    <strong>
+                                        <span style="margin-left:30px">المحاسب</span>
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr style="color:#1c9dd9;">
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <!--                                    <strong><span>Received By</span></strong>-->
+                                    <span>................................................</span>
+                                </td>
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <!--                                    <strong><span>Received By</span></strong>-->
+                                    <span>................................................</span>
+                                </td>
+                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                    <span t-esc="doc.env.user.name"/>
+                                    <!--                                    <strong><span t-esc="doc.env.user.name"/></strong>-->
+                                    <!--                                    <span>................................................</span>-->
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <br/>
+                    <div style="width:100%;color:#1c9dd9;border-top: 1px solid #1c9dd9;padding-top:20px;padding-left:0px;padding-right:0px;">
+                        <table style="width:100%">
+                            <tr>
+                                <td style="text-align:center">
+                                    <p>
+                                        <i class="fa fa-phone" style="font-size:30px;color:#1c9dd9"></i>
+                                        <strong>+966 126458867</strong>
+                                    </p>
+
+                                </td>
+                                <td style="text-align:center">
+                                    <p>
+                                        <i class="fa fa-globe" style="font-size:30px;color:#1c9dd9"></i>
+                                        <strong>www.ctit.com.sa</strong>
+                                    </p>
+
+                                </td>
+                                <td style="text-align:center">
+                                    <p>
+                                        <i class="fa fa-envelope" style="font-size:30px;color:#1c9dd9"></i>
+                                        <strong>info@ctit.com.sa</strong>
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

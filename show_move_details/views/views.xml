@@ -1,0 +1,94 @@
+<odoo>
+    <data>
+
+
+
+
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="view_account_invoice_filter_reversal" model="ir.ui.view">
+            <field name="name">account.move</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+
+                <field name="name" position="after">
+
+                    <group>
+                        <filter string="Reversal Moves" name="reversal_move_id" domain="[('reversal_move_id', '!=', False) ]" />
+                    </group>
+                </field>
+
+
+
+            </field>
+        </record>
+
+
+
+
+
+
+        <record id="view_move_form_custom" model="ir.ui.view">
+            <field name="name">account.move.form.custom</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <notebook position="inside">
+                    <page string="Reverse Moves"
+                          invisible="not show_view_reversal"
+                         >
+                        <field name="reversal_move_id" readonly="1"/>
+                        <field name="show_view_reversal" invisible="1"/>
+
+                    </page>
+                    <page string="Reverse Move"
+                            invisible="move_type in ('out_invoice','in_invoice')"
+                          >
+                        <field name="reversed_entry_id" readonly="1"/>
+
+
+                    </page>
+
+                </notebook>
+            </field>
+        </record>
+
+
+        <record id="view_account_move_tree_inherit" model="ir.ui.view">
+            <field name="name">account.move.tree.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="show_view_reversal" invisible="1"/>
+                    <field name="show_view_reversal_entry" invisible="1"/>
+                    <field name="reversal_move_id" invisible="1"/>
+                    <field name="reversed_entry_id" invisible="1"/>
+                    <button
+                            type="object"
+                            name="action_view_reversal"
+                            string="View reversal"
+                            class="oe_link"
+                            colspan="2"
+                           invisible="not show_view_reversal"
+
+                    />
+                             <button
+                            type="object"
+                            name="action_view_reversal_entry"
+                            string="View reversal"
+                            class="oe_link"
+                            colspan="2"
+
+                          invisible="not show_view_reversal_entry"
+
+                    />
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

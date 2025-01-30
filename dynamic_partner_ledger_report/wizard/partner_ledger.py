@@ -51,7 +51,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                                          ], string="Partner's", required=True, default='customer')
     initial_balance = fields.Boolean(string='Include Initial Balance',
                                      help='If you selected date, this field allow you to add a row to display the amount of debit/credit/balance that precedes the filter you\'ve set.')
-    report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]",default = lambda self: self.env.ref('dynamic_partner_ledger_report.partnerledger_2_action'))
+    report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]")
     server_id = fields.Many2one('ir.actions.server',string='Print Dotmatrix',domain="[('model_id.model','=','dynamic.partner.ledger'),('dynamic_report_dotmatrix_id','!=', False)]")
 
     @api.onchange('server_id')
@@ -65,6 +65,11 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         for rec in self:
             if rec.report_id:
                 rec.server_id = False
+    @api.model
+    def default_get(self, fields):
+        result = super(Accounting_reportPartner_ledger, self).default_get(fields)
+        result['report_id'] = self.env['ir.actions.report'].search([('model_id.model','=','dynamic.partner.ledger')],limit=1).id
+        return result
 
     def _lines(self, data, partner):
         full_account = []

@@ -15,20 +15,20 @@
             <field name="dpi">90</field>
         </record>
 
-        <record id="partnerledger_action" model="ir.actions.report">
-            <field name="name">Partner Ledger 2</field>
-            <field name="model">dynamic.partner.ledger</field>
-            <field name="report_type">qweb-pdf</field>
-            <field name="report_name">dynamic_partner_ledger_report.partnerledger</field>
-            <field name="report_file">dynamic_partner_ledger_report.partnerledger</field>
-            <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_dynamic"/>
-        </record>
         <record id="partnerledger_2_action" model="ir.actions.report">
             <field name="name">Partner Ledger</field>
             <field name="model">dynamic.partner.ledger</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">dynamic_partner_ledger_report.partnerledger_2</field>
             <field name="report_file">dynamic_partner_ledger_report.partnerledger_2</field>
+            <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_dynamic"/>
+        </record>
+        <record id="partnerledger_action" model="ir.actions.report">
+            <field name="name">Partner Ledger 2</field>
+            <field name="model">dynamic.partner.ledger</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">dynamic_partner_ledger_report.partnerledger</field>
+            <field name="report_file">dynamic_partner_ledger_report.partnerledger</field>
             <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_dynamic"/>
         </record>
 

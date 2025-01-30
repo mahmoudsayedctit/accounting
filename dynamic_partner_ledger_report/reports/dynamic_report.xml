@@ -19,11 +19,15 @@
                                 <field name="partner_id"/>
                                 <field name="date_from"/>
                                 <field name="date"/>
+                                <field name="branch"/>
+                                <field name="fax"/>
                             </group>
                             <group>
                                 <field name="ref"/>
                                 <field name="date_to"/>
                                 <field name="hijri_date"/>
+                                <field name="phone"/>
+                                <field name="cr"/>
                             </group>
                         </group>
                         <group string="Initial Info">
@@ -107,8 +111,10 @@
             </field>
         </record>
 
+<!--
         <menuitem name="Dynamic partner Ledger" id="dynamic_partner_ledger_menu" parent="bi_menu_finance_report_partner_ledger_report"
                   action="dynamic_partner_ledger_act_window"/>
+-->
 
     </data>
 </odoo>

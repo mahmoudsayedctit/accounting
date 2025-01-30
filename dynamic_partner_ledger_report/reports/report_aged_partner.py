@@ -13,6 +13,7 @@ class AgedPartnerBalance(models.AbstractModel):
     _description="Report Aged Partner Balance"
 
     def _get_partner_move_lines(self, partner):
+        self = self.sudo()
         if not partner:
             return [], [], {}
 
@@ -48,17 +49,28 @@ class AgedPartnerBalance(models.AbstractModel):
 
         arg_list = (tuple(move_state), tuple(account_type), partner.id, date_from, tuple(company_ids))
 
+        cr.execute("""
+             SELECT column_name
+             FROM information_schema.columns
+             WHERE table_name = 'account_move' AND column_name = 'quotation_type'
+         """)
+        quotation_type_exists = cr.fetchone() is not None
+
+        quotation_condition = "AND am.quotation_type = 'credit'" if quotation_type_exists else ""
+        print('quotation_type_exists',quotation_type_exists)
+
         query = f'''
-            SELECT l.id
-            FROM account_move_line AS l
-            JOIN account_account ON l.account_id = account_account.id
-            JOIN account_move am ON l.move_id = am.id
-            WHERE am.state IN %s
-                AND account_account.account_type IN %s
-                AND l.partner_id = %s
-                AND {date_field} <= %s
-                AND l.company_id IN %s
-        '''
+             SELECT l.id
+             FROM account_move_line AS l
+             JOIN account_account ON l.account_id = account_account.id
+             JOIN account_move am ON l.move_id = am.id
+             WHERE am.state IN %s
+                 {quotation_condition}
+                 AND account_account.account_type IN %s
+                 AND l.partner_id = %s
+                 AND {date_field} <= %s
+                 AND l.company_id IN %s
+         '''
         cr.execute(query, arg_list)
         aml_ids = [x[0] for x in cr.fetchall()]
 

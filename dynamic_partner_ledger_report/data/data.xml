@@ -1,0 +1,16 @@
+<odoo>
+    <data>
+
+        <record model="ir.cron" id="ir_cron_action_delete_partner_ledger_records">
+            <field name="name">Delete Partner Ledger Records</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="doall" eval="False"/>
+            <field name="model_id" ref="dynamic_partner_ledger_report.model_dynamic_partner_ledger"/>
+            <field name="state">code</field>
+            <field name="code">model.action_delete_records()</field>
+        </record>
+    </data>
+</odoo>

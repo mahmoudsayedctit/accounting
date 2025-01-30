@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="partnerledger_2">
+        <t t-call="web.external_layout">
+            <t t-call="web.html_container">
+                <center>
+                    <h2>كشف حساب</h2>
+                    <h2>Statement Of Account</h2>
+                </center>
+                <t t-foreach="docs" t-as="o">
+                    <style>
+                        .table_capsule_border {
+                        border: 1px solid #000000;
+                        border-radius: 15px;
+                        padding: 1px;
+                        font-weight: 600;
+                        width: 100%;
+                        border-collapse: collapse;
+                        display: inline-block;
+                        }
+                    </style>
+
+                    <table dir="rtl" style="width:100%;border:0px solid white;">
+                        <tr style="border:0px solid white;">
+                            <td style="width:12%;border:0px solid white;">
+                                <span>فرع:</span>
+                            </td>
+                            <td style="width:48%;border:0px solid white;">
+                                <span t-esc="o.branch"/>
+                            </td>
+                            <td style="width:12%;border:0px solid white;">
+                                <span>التاريخ:</span>
+                            </td>
+                            <td style="width:28%;border:0px solid white;">
+                                <span t-esc="o.hijri_date"/>
+                            </td>
+                        </tr>
+                        <tr style="border:0px solid white;">
+                            <td style="width:12%;border:0px solid white;">
+                                <span>تليفون:</span>
+                            </td>
+                            <td style="width:48%;border:0px solid white;">
+                                <span t-esc="o.phone"/>
+                            </td>
+                            <td style="width:12%;border:0px solid white;">
+                                <span>الموافق:</span>
+                            </td>
+                            <td style="width:28%;border:0px solid white;">
+                                <span t-esc="o.date"/>
+                            </td>
+                        </tr>
+                        <tr style="border:0px solid white;">
+                            <td style="width:12%;border:0px solid white;">
+                                <span>فاكس:</span>
+                            </td>
+                            <td style="width:48%;border:0px solid white;">
+                                <span t-esc="o.fax"/>
+                            </td>
+                            <td style="width:12%;border:0px solid white;">
+                                <span>رقم الحساب:</span>
+                            </td>
+                            <td style="width:28%;border:0px solid white;">
+                                <span t-esc="o.ref"/>
+                            </td>
+                        </tr>
+                        <tr style="border:0px solid white;">
+                            <td style="width:12%;border:0px solid white;">
+                                <span>سجل تجاري:</span>
+                            </td>
+                            <td style="width:48%;border:0px solid white;">
+                                <span t-esc="o.cr"/>
+                            </td>
+                            <td style="width:12%;border:0px solid white;">
+                            </td>
+                            <td style="width:28%;border:0px solid white;">
+                            </td>
+                        </tr>
+                    </table>
+                    <div dir="rtl" style="margin-top:20px;" class="row">
+                        <div style="width:10%;">
+                            إسم العميل:
+                        </div>
+                        <div class="text-center"
+                             style="width:50%;border:1px solid black;height:30px;background-color:#a678ab;">
+                            <span style="font-weight:bold;" t-esc="o.partner_id.name"/>
+                        </div>
+                    </div>
+                    <div dir="rtl" class="row mt10 mb10" id="partner_header">
+                        <div style="width:10%;">
+                            <strong dir="ltr">:من تاريخ</strong>
+                        </div>
+                        <div style="width:25%;">
+                            <span t-esc="o.date_from"/>
+                        </div>
+                        <div style="width:10%;">
+                            <strong dir="ltr">:إلي تاريخ</strong>
+                        </div>
+                        <div style="width:25%;">
+                            <span t-esc="o.date_to"/>
+                        </div>
+                    </div>
+                    <br/>
+                    <div dir="rtl" style="width:100%;font-weight:bold;">
+                        <span t-esc="o.note"/>
+                    </div>
+                    <div dir="ltr" style="margin-top:20px;width:100%;">
+                        <table dir="ltr" class="table table-condensed" style="width:100%;">
+                            <thead>
+                                <tr style="background-color:#a678ab;">
+                                    <th style="width:14%;">Date<br/>التاريخ
+                                    </th>
+                                    <th style="width:35%;">Description<br/>المرجع
+                                    </th>
+                                    <th style="width:17%;">DEBIT<br/>مدين
+                                    </th>
+                                    <th style="width:17%;">CREDIT<br/>دائن
+                                    </th>
+                                    <th style="width:17%;">BALANCE<br/>الرصيد
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="o.is_initial">
+                                    <td colspan="2">
+                                        <strong>Intial Balance</strong>
+                                        <br/>
+                                        <strong>الرصيد الافتتاحي</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="o.initial_debit"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="o.initial_credit"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong t-esc="o.initial_balance"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td>
+                                        <span t-esc="line.date"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="line.description"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="line.debit"
+                                              t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="line.credit"
+                                              t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="line.balance"
+                                              t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center" colspan="2"
+                                        style="border-left:0px solid white;border-bottom:0px solid white;">
+                                        <strong>إجمالي الرصيد</strong>
+                                    </td>
+                                    <td style="background-color:#a678ab;">
+                                        <span style="float:left;">Tot DB.</span>
+                                        <span style="float:right;">رصيد مدين</span>
+                                        <br/>
+                                        <strong style="text-align:center;" t-esc="o.tot_debit"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td style="background-color:#a678ab;">
+                                        <span style="float:left;">Tot CR.</span>
+                                        <span style="float:right;">رصيد دائن</span>
+                                        <br/>
+                                        <strong style="text-align:center;" t-esc="o.tot_credit"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td style="background-color:#a678ab;">
+                                        <span style="float:left;">Balance.</span>
+                                        <span style="float:right;">الرصيد</span>
+                                        <br/>
+                                        <strong style="text-align:center;" t-esc="o.tot_balance"
+                                                t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <div class="table_capsule_border">
+                            <div style="width:100%;" class="row">
+                                <div style="width:20%;border-right:1px solid black;">
+                                    <span style="float:left;margin-left:2px;">30 Days</span>
+                                    <span dir="rtl" style="float:right;margin-right:2px;">1 - 30 يوم</span>
+                                    <br/>
+                                    <br/>
+                                    <center>
+                                        <span t-esc="o.days_30" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </center>
+                                </div>
+                                <div style="width:20%;border-right:1px solid black;">
+                                    <span style="float:left;margin-left:2px;">60 Days</span>
+                                    <span dir="rtl" style="float:right;margin-right:2px;">31 - 60 يوم</span>
+                                    <br/>
+                                    <br/>
+                                    <center>
+                                        <span t-esc="o.days_60" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </center>
+                                </div>
+                                <div style="width:20%;border-right:1px solid black;">
+                                    <span style="float:left;margin-left:2px;">90 Days</span>
+                                    <span dir="rtl" style="float:right;margin-right:2px;">61 - 90 يوم</span>
+                                    <br/>
+                                    <br/>
+                                    <center>
+                                        <span t-esc="o.days_90" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </center>
+                                </div>
+                                <div style="width:20%;border-right:1px solid black;">
+                                    <span style="float:left;">+120 Days</span>
+                                    <span dir="rtl" style="float:right;margin-right:2px;">120+ يوم</span>
+                                    <br/>
+                                    <br/>
+                                    <center>
+                                        <span t-esc="o.over_120_days" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </center>
+                                </div>
+                                <div style="width:20%;">
+                                    <span style="float:left;">+180 Days</span>
+                                    <span dir="rtl" style="float:right;margin-right:2px;">180+ يوم</span>
+                                    <br/>
+                                    <br/>
+                                    <center>
+                                        <span t-esc="o.over_180_days" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </center>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <div dir="rtl" class="text-center" style="margin-top:20px;width:100%;">
+                    <span style="color:red;font-weight:bold;font-size:12px;" t-esc="o.important_note"/>
+                </div>
+                <br/>
+                <div dir="rtl" class="row" id="partner_header">
+                    <div class="text-center" style="width:15%;">
+                        <strong>المحاسب</strong>
+                        <br/>
+                    </div>
+                    <div class="text-center" style="width:15%;">
+                        <strong>المدير</strong>
+                        <br/>
+                    </div>
+                    <div class="text-center" style="width:30%;">
+                        <strong dir="ltr">تصادق علي صحة الرصيد</strong>
+                        <br/>
+                    </div>
+                    <div class="text-center" style="width:20%;">
+                        <strong dir="ltr">توقيع العميل</strong>
+                        <br/>
+                    </div>
+                    <div class="text-center" style="width:20%;">
+                        <strong dir="ltr">الختم</strong>
+                        <br/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

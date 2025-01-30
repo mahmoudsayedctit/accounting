@@ -14,6 +14,10 @@ class DynamicPartnerLedger(models.Model):
     partner_id = fields.Many2one('res.partner',string='Partner')
     ref = fields.Char(string='Account Number',related='partner_id.ref')
     note = fields.Char(string='Note')
+    branch = fields.Char(string='Branch',)
+    phone = fields.Char(string='Phone',)
+    fax = fields.Char(string='Fax',)
+    cr = fields.Char(string='CR.',)
     important_note = fields.Char(string='Important Note')
     date_from = fields.Date(string="Date From")
     date_to = fields.Date(string="Date To")
@@ -70,7 +74,18 @@ class DynamicPartnerLedger(models.Model):
         result = super(DynamicPartnerLedger, self).default_get(fields)
         result['note'] = "تحية:وبعد فيما يلي كشف بحسابكم في دفاترنا نرجو التكرم بمراجعته وتسديده لنا في اقرب فرصة ممكنة."
         result['important_note'] = "ملاحظة هامة: إذا لم يصلنا منكم أعتراض علي ما جاء بالكشف أعلاه خلال خمسة عشر يوماً من تاريخه فإننا نعتبر ذلك موافقة منكم علي ما جاء فيه."
+        result['branch'] = self.env.company.name
+        result['phone'] = self.env.company.phone
+        result['fax'] = self.env.company.mobile
+        result['cr'] = self.env.company.company_registry
         return result
+
+
+    def action_delete_records(self):
+        partner_records = self.env['dynamic.partner.ledger'].sudo().search([])
+        if partner_records:
+            partner_records.sudo().unlink()
+
 
 class DynamicPartnerLedgerLine(models.Model):
     _name = 'dynamic.partner.ledger.line'

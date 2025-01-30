@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="paperformat_tax_invoice" model="report.paperformat">
+        <record id="paperformat_dynamic" model="report.paperformat">
             <field name="name">Invoice Reports Format</field>
             <field name="default" eval="True"/>
             <field name="format">A4</field>
             <field name="orientation">Portrait</field>
-            <field name="margin_top">80</field>
+            <field name="margin_top">50</field>
             <field name="margin_bottom">32</field>
             <field name="margin_left">7</field>
             <field name="margin_right">7</field>
             <field name="header_line" eval="False"/>
-            <field name="header_spacing">80</field>
+            <field name="header_spacing">50</field>
             <field name="dpi">90</field>
         </record>
 
         <record id="partnerledger_action" model="ir.actions.report">
-            <field name="name">Partner Ledger</field>
+            <field name="name">Partner Ledger 2</field>
             <field name="model">dynamic.partner.ledger</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">dynamic_partner_ledger_report.partnerledger</field>
             <field name="report_file">dynamic_partner_ledger_report.partnerledger</field>
-            <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_tax_invoice"/>
+            <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_dynamic"/>
         </record>
-
-        <record id="action_aged_partner_balance_report" model="ir.actions.report">
-            <field name="name">Aged Partner Balance</field>
-            <field name="model">bi.account.aged.partner.balance</field>
+        <record id="partnerledger_2_action" model="ir.actions.report">
+            <field name="name">Partner Ledger</field>
+            <field name="model">dynamic.partner.ledger</field>
             <field name="report_type">qweb-pdf</field>
-            <field name="report_name">dynamic_partner_ledger_report.agedpartnerbalance</field>
-            <field name="report_file">dynamic_partner_ledger_report.agedpartnerbalance</field>
+            <field name="report_name">dynamic_partner_ledger_report.partnerledger_2</field>
+            <field name="report_file">dynamic_partner_ledger_report.partnerledger_2</field>
+            <field name="paperformat_id" ref="dynamic_partner_ledger_report.paperformat_dynamic"/>
         </record>
 
     </data>

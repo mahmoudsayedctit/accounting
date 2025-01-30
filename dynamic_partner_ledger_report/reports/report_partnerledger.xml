@@ -31,6 +31,10 @@
                                 <tr>
                                     <th style="width:15%;">DATe<br/>التاريخ
                                     </th>
+                                    <th style="width:5%;">JRNL<br/>اليومية
+                                    </th>
+                                    <th style="width:15%;">MOVE<br/>الحركة
+                                    </th>
                                     <th style="width:30%;">REFERENCE<br/>المرجع
                                     </th>
                                     <th style="width:10%;">DEBIT<br/>مدين
@@ -44,7 +48,7 @@
 
                             <tbody>
                                 <tr t-if="o.is_initial">
-                                    <td colspan="2">
+                                    <td colspan="4">
                                         <strong>Intial Balance</strong>
                                         <br/>
                                         <strong>الرصيد الافتتاحي</strong>
@@ -68,6 +72,12 @@
                                         <span t-esc="line.date"/>
                                     </td>
                                     <td>
+                                        <span t-esc="line.journal"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="line.move"/>
+                                    </td>
+                                    <td>
                                         <span t-esc="line.description"/>
                                     </td>
                                     <td class="text-right">
@@ -84,7 +94,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td colspan="2">
+                                    <td colspan="4">
                                         <strong>Ending Balance</strong>
                                         <br/>
                                         <strong>الرصيد النهائي</strong>
@@ -103,7 +113,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td colspan="2">
+                                    <td colspan="4">
                                         <strong>Ending Balance In Words</strong>
                                     </td>
                                     <td dir="ltr" colspan="3" class="text-left">
@@ -111,7 +121,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td colspan="2">
+                                    <td colspan="4">
                                         <strong>الرصيد النهائي بالتفقيط</strong>
                                     </td>
                                     <td colspan="3" class="text-right">

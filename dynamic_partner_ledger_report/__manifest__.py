@@ -8,18 +8,17 @@
     'website': 'https://www.ctit.com.sa',
     'category': 'Accounting',
     'description': """
-	partner ledger report in pdf
+	Dynamic Partner Ledger Report
     """,
     'license':'OPL-1',
     'depends': ['account'],
     'data': [
         'security/ir.model.access.csv',
+        'data/data.xml',
         'reports/reports.xml',
         'reports/report_partnerledger.xml',
-        'reports/report_aged_partner.xml',
+        'reports/report_partnerledger_2.xml',
         'wizard/partner_ledger.xml',
-        'wizard/excel_report.xml',
-        'wizard/account_aged_partner_balance.xml',
         'reports/dynamic_report.xml',
 
     ],

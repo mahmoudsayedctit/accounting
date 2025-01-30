@@ -1,5 +1,4 @@
 "id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
-access_excel_report,excel.report,dynamic_partner_ledger_report.model_excel_report,,1,1,1,1
 access_accounting_report.partner_ledger,accounting_report.partner_ledger,dynamic_partner_ledger_report.model_accounting_report_partner_ledger,,1,1,1,1
 access_dynamic_partner_ledger,dynamic_partner_ledger,dynamic_partner_ledger_report.model_dynamic_partner_ledger,,1,1,1,1
 access_dynamic_partner_ledger_line,dynamic_partner_ledger_line,dynamic_partner_ledger_report.model_dynamic_partner_ledger_line,,1,1,1,1

@@ -22,18 +22,26 @@ class Accounting_reportPartner_ledger(models.TransientModel):
     journal_ids = fields.Many2many('account.journal', string='Journals', required=True,
                                    default=lambda self: self.env['account.journal'].search([]))
     partner_ids = fields.Many2many('res.partner', string='Partners',)
+    # branch_ids = fields.Many2many('res.branch', string='Branch',default=lambda self: self.env['res.branch'].search([]))
     start_date = fields.Date(string='Overdue Start Date',default=fields.Date.today())
     date_from = fields.Date(string='Start Date')
     date_to = fields.Date(string='End Date')
     target_move = fields.Selection([('posted', 'All Posted Entries'),
                                     ('all', 'All Entries'),
                                     ], string='Target Moves', required=True, default='posted')
+    # branch = fields.Selection([('all', 'All Branches'),
+    #                                 ('select', 'Select branch'),
+    #                                 ], string='Branch', required=True, default='all')
     journals = fields.Selection([('all', 'All Journals'),
                                     ('select', 'Select Journals'),
                                     ], string='Journals', required=True, default='all')
     due_amount_by = fields.Selection([('invoice_date', 'Invoice Date'),
                                     ('due_date', 'Due Date'),
                                     ], string='Overdue By', required=True, default='invoice_date')
+    inv_type = fields.Selection([('cash', 'Cash'),
+                                    ('credit', 'Credit'),
+                                    ('all', 'Cash/Credit'),
+                                    ], string='Invoice Type', required=True, default='all')
     amount_currency = fields.Boolean("With Currency",
                                      help="It adds the currency column on report if the currency differs from the company currency.")
     reconciled = fields.Boolean('Reconciled Entries')
@@ -43,8 +51,20 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                                          ], string="Partner's", required=True, default='customer')
     initial_balance = fields.Boolean(string='Include Initial Balance',
                                      help='If you selected date, this field allow you to add a row to display the amount of debit/credit/balance that precedes the filter you\'ve set.')
-    report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]")
-    server_id = fields.Many2one('ir.actions.server',string='Print Dotmatrix',domain="[('model_id.model','=','dynamic.partner.ledger')]")
+    report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]",default = lambda self: self.env.ref('dynamic_partner_ledger_report.partnerledger_2_action'))
+    server_id = fields.Many2one('ir.actions.server',string='Print Dotmatrix',domain="[('model_id.model','=','dynamic.partner.ledger'),('dynamic_report_dotmatrix_id','!=', False)]")
+
+    @api.onchange('server_id')
+    def _onchange_server_id(self):
+        for rec in self:
+            if rec.server_id:
+                rec.report_id = False
+
+    @api.onchange('report_id')
+    def _onchange_report_id(self):
+        for rec in self:
+            if rec.report_id:
+                rec.server_id = False
 
     def _lines(self, data, partner):
         full_account = []
@@ -61,6 +81,23 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             domain.append(('date', '>=', from_date))
         if to_date:
             domain.append(('date', '<=', to_date))
+        cr = self.env.cr
+
+        if self.inv_type == 'cash':
+            inv_type = ['cash']
+        elif self.inv_type == 'credit':
+            inv_type = ['credit']
+        else:
+            inv_type = ['cash', 'credit']
+        cr.execute("""
+             SELECT column_name
+             FROM information_schema.columns
+             WHERE table_name = 'account_move' AND column_name = 'quotation_type'
+         """)
+        quotation_type_exists = cr.fetchone() is not None
+        inv_type = tuple(inv_type)
+        quotation_condition = f"AND m.quotation_type IN %s" if quotation_type_exists else ""
+
 
         if self._context.get('used_context'):
             query_get_data = self.env['account.move.line'].with_context(self._context.get('used_context'))._where_calc(
@@ -68,7 +105,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         else:
             query_get_data = self.env['account.move.line']._where_calc(domain).get_sql()
 
-        params = [partner.id, tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])] + \
+        params = [partner.id, tuple(data['computed']['move_state']),inv_type, tuple(data['computed']['account_ids'])] + \
                  query_get_data[2]
         query = """
             SELECT "account_move_line".id, "account_move_line".date, j.code, acc.code as a_code, acc.name as a_name, "account_move_line".ref, m.name as move_name, "account_move_line".name, "account_move_line".debit, "account_move_line".credit, "account_move_line".amount_currency,"account_move_line".currency_id, c.symbol AS currency_code
@@ -78,7 +115,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             LEFT JOIN res_currency c ON ("account_move_line".currency_id=c.id)
             LEFT JOIN account_move m ON (m.id="account_move_line".move_id)
             WHERE "account_move_line".partner_id = %s
-                AND m.state IN %s
+                AND m.state IN %s """ + quotation_condition + """
                 AND "account_move_line".account_id IN %s AND """ + query_get_data[1] + """
                 ORDER BY "account_move_line".date"""
         self.env.cr.execute(query, tuple(params))
@@ -133,14 +170,30 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                 domain).get_sql()
         else:
             query_get_data = self.env['account.move.line']._where_calc(domain).get_sql()
+        cr = self.env.cr
 
-        params = [partner.id, tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])] + \
+        if self.inv_type == 'cash':
+            inv_type = ['cash']
+        elif self.inv_type == 'credit':
+            inv_type = ['credit']
+        else:
+            inv_type = ['cash', 'credit']
+        cr.execute("""
+             SELECT column_name
+             FROM information_schema.columns
+             WHERE table_name = 'account_move' AND column_name = 'quotation_type'
+         """)
+        quotation_type_exists = cr.fetchone() is not None
+        inv_type = tuple(inv_type)
+        quotation_condition = f"AND m.quotation_type IN %s" if quotation_type_exists else ""
+
+        params = [partner.id, tuple(data['computed']['move_state']),inv_type, tuple(data['computed']['account_ids'])] + \
                  query_get_data[2]
         query = """SELECT sum(""" + field + """)
                 FROM """ + query_get_data[0] + """, account_move AS m
                 WHERE "account_move_line".partner_id = %s
                     AND m.id = "account_move_line".move_id
-                    AND m.state IN %s
+                    AND m.state IN %s  """ + quotation_condition + """
                     AND account_id IN %s
                     AND """ + query_get_data[1]
         self.env.cr.execute(query, tuple(params))
@@ -171,13 +224,29 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             domain += [('move_id.state', 'in', ['draft', 'posted'])]
 
         domain += [('company_id', '=', self.env.company.id)]
+        cr = self.env.cr
+
+        if self.inv_type == 'cash':
+            inv_type = ['cash']
+        elif self.inv_type == 'credit':
+            inv_type = ['credit']
+        else:
+            inv_type = ['cash', 'credit']
+        cr.execute("""
+             SELECT column_name
+             FROM information_schema.columns
+             WHERE table_name = 'account_move' AND column_name = 'quotation_type'
+         """)
+        quotation_type_exists = cr.fetchone() is not None
+        inv_type = tuple(inv_type)
+        quotation_condition = f"AND m.quotation_type IN %s" if quotation_type_exists else ""
 
         if self._context.get('used_context'):
             query_get_data = self.env['account.move.line'].with_context(self._context.get('used_context'))._where_calc(
                 domain).get_sql()
         else:
             query_get_data = self.env['account.move.line']._where_calc(domain).get_sql()
-        params = [partner.id, date_from, tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])]
+        params = [partner.id, date_from, tuple(data['computed']['move_state']),inv_type, tuple(data['computed']['account_ids'])]
 
         sql = ("""SELECT 'Initial Balance' AS lname,l.partner_id AS partner_id,
                 COALESCE(SUM(l.debit), 0.0) AS debit,
@@ -187,7 +256,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         WHERE l.partner_id = %s
             AND m.id = l.move_id
             -- AND m.date < %s
-            AND m.state IN %s
+            AND m.state IN %s """ + quotation_condition + """
             AND l.account_id IN %s
             GROUP BY l.partner_id""")
 
@@ -221,6 +290,22 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             data['computed']['ACCOUNT_TYPE'] = ['asset_receivable']
         else:
             data['computed']['ACCOUNT_TYPE'] = ['liability_payable', 'asset_receivable']
+        cr = self.env.cr
+
+        if self.inv_type == 'cash':
+            inv_type = ['cash']
+        elif self.inv_type == 'credit':
+            inv_type = ['credit']
+        else:
+            inv_type = ['cash', 'credit']
+        cr.execute("""
+             SELECT column_name
+             FROM information_schema.columns
+             WHERE table_name = 'account_move' AND column_name = 'quotation_type'
+         """)
+        quotation_type_exists = cr.fetchone() is not None
+        inv_type = tuple(inv_type)
+        quotation_condition = f"AND am.quotation_type IN %s" if quotation_type_exists else ""
 
         self.env.cr.execute("""
                     SELECT a.id
@@ -228,7 +313,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                     WHERE a.account_type IN %s
                     AND NOT a.deprecated""", (tuple(data['computed']['ACCOUNT_TYPE']),))
         data['computed']['account_ids'] = [a for (a,) in self.env.cr.fetchall()]
-        params = [tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])] + query_get_data[2]
+        params = [tuple(data['computed']['move_state']),inv_type, tuple(data['computed']['account_ids'])] + query_get_data[2]
 
         query = """
                     SELECT DISTINCT "account_move_line".partner_id
@@ -236,7 +321,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                     WHERE "account_move_line".partner_id IS NOT NULL
                         AND "account_move_line".account_id = account.id
                         AND am.id = "account_move_line".move_id
-                        AND am.state IN %s
+                        AND am.state IN %s """ + quotation_condition + """
                         AND "account_move_line".account_id IN %s
                         AND NOT account.deprecated
                         AND """ + query_get_data[1]
@@ -287,6 +372,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             over_180_days = total and total[4]
 
             lines = self.with_context(used_context)._lines(data,partner)
+            print('linessss',lines)
             vals.append({
                 'partner_id':partner_id,
                 'date_from':date_from,
@@ -317,6 +403,14 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         dynamic_report_ids = self.env['dynamic.partner.ledger'].create(vals)
         if dynamic_report_ids:
             if self.report_id:
-                return self.report_id.report_action(dynamic_report_ids.ids)
+                return self.sudo().report_id.report_action(dynamic_report_ids.ids)
             elif self.server_id:
-                return self.with_context(dict(self._context,active_ids=dynamic_report_ids.ids,active_model='dynamic.partner.ledger')).server_id.run()
+                for rec in dynamic_report_ids:
+                    context = dict(self.env.context)
+                    context.update({
+                        'active_ids': rec.ids,
+                        'active_id': rec.id,
+                        'active_model': 'dynamic.partner.ledger'
+                    })
+
+                    return self.sudo().with_context(context).server_id.run()

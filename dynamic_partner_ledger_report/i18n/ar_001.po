@@ -1,0 +1,768 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_partner_ledger_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e-20231130\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-30 14:46+0000\n"
+"PO-Revision-Date: 2025-01-30 14:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__days_30
+msgid "30 Days"
+msgstr "30 يوم"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__days_60
+msgid "60 Days"
+msgstr "60 يوم"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__days_90
+msgid "90 Days"
+msgstr "90 يوم"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;\">+120 Days</span>\n"
+"                                    <span dir=\"rtl\" style=\"float:right;margin-right:2px;\">120+ يوم</span>\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;\">+180 Days</span>\n"
+"                                    <span dir=\"rtl\" style=\"float:right;margin-right:2px;\">180+ يوم</span>\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;\">Balance.</span>\n"
+"                                        <span style=\"float:right;\">الرصيد</span>\n"
+"                                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;\">Tot CR.</span>\n"
+"                                        <span style=\"float:right;\">رصيد دائن</span>\n"
+"                                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;\">Tot DB.</span>\n"
+"                                        <span style=\"float:right;\">رصيد مدين</span>\n"
+"                                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;margin-left:2px;\">30 Days</span>\n"
+"                                    <span dir=\"rtl\" style=\"float:right;margin-right:2px;\">1 - 30 يوم</span>\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;margin-left:2px;\">60 Days</span>\n"
+"                                    <span dir=\"rtl\" style=\"float:right;margin-right:2px;\">31 - 60 يوم</span>\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<span style=\"float:left;margin-left:2px;\">90 Days</span>\n"
+"                                    <span dir=\"rtl\" style=\"float:right;margin-right:2px;\">61 - 90 يوم</span>\n"
+"                                    <br/>\n"
+"                                    <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>التاريخ:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>الموافق:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>تليفون:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>رقم الحساب:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>سجل تجاري:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>فاكس:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<span>فرع:</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "<span>فقط لا غير</span>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<strong dir=\"ltr\">:إلي تاريخ</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<strong dir=\"ltr\">:من تاريخ</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">إلي تاريخ/Date to</strong>\n"
+"                            <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong dir=\"ltr\">الختم</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">المحاسب / Accountant</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">المدير العام / General Manager</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">المراجع / Auditor</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong dir=\"ltr\">تصادق علي صحة الرصيد</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong dir=\"ltr\">توقيع العميل</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">كشف حساب /Partner Ledger</strong>\n"
+"                            <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong dir=\"ltr\">من تاريخ/Date from</strong>\n"
+"                            <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "<strong>Ending Balance In Words</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid ""
+"<strong>Ending Balance</strong>\n"
+"                                        <br/>\n"
+"                                        <strong>الرصيد النهائي</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong>Intial Balance</strong>\n"
+"                                        <br/>\n"
+"                                        <strong>الرصيد الافتتاحي</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "<strong>إجمالي الرصيد</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "<strong>الرصيد النهائي بالتفقيط</strong>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong>المحاسب</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid ""
+"<strong>المدير</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__ref
+msgid "Account Number"
+msgstr "رقم الحساب"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model,name:dynamic_partner_ledger_report.model_accounting_report_partner_ledger
+msgid "Accounting Report Partner Ledger"
+msgstr "تقرير كشف الحساب"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__target_move__all
+msgid "All Entries"
+msgstr "كل الفواتير"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__journals__all
+msgid "All Journals"
+msgstr "كل اليوميات"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__target_move__posted
+msgid "All Posted Entries"
+msgstr "كل الفواتير المرحلة"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "BALANCE<br/>الرصيد"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__balance
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__branch
+msgid "Branch"
+msgstr "فرع"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__cr
+msgid "CR."
+msgstr "سجل تجاري"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "CREDIT<br/>دائن"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_report_form_partner_ledger
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__inv_type__cash
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__inv_type__all
+msgid "Cash/Credit"
+msgstr "نقدي/آجل"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__company_id
+msgid "Company"
+msgstr "شركة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__create_uid
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__create_uid
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__create_date
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__create_date
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__credit
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__inv_type__credit
+msgid "Credit"
+msgstr "دائن"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "DATe<br/>التاريخ"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "DEBIT<br/>مدين"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__date
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__date_from
+msgid "Date From"
+msgstr "تاريخ من"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__date_to
+msgid "Date To"
+msgstr "تاريخ الي"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "Date<br/>التاريخ"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.actions.server,name:dynamic_partner_ledger_report.ir_cron_action_delete_partner_ledger_records_ir_actions_server
+msgid "Delete Partner Ledger Records"
+msgstr "حذف سجلات كشف الحساب"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "Description<br/>المرجع"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__display_name
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__display_name
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_report_form_partner_ledger
+msgid "Due Amount Info"
+msgstr "معلومات مبلغ الاستحقاق"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__due_amount_by__due_date
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model,name:dynamic_partner_ledger_report.model_dynamic_partner_ledger
+msgid "Dynamic Partner Ledger"
+msgstr "كشف حساب داينامك"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model,name:dynamic_partner_ledger_report.model_dynamic_partner_ledger_line
+msgid "Dynamic Partner Ledger Line"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__line_ids
+msgid "Dynamic Report Lines"
+msgstr "بنود التقرير الداينامك"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.actions.act_window,name:dynamic_partner_ledger_report.dynamic_partner_ledger_act_window
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__dynamic_report_id
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_tree_view
+msgid "Dynamic partner Ledger"
+msgstr "كشف حساب داينامك"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__date_to
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__fax
+msgid "Fax"
+msgstr "فاكس"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "General Info"
+msgstr "معلومات عامة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__hijri_date
+msgid "Hijri Date"
+msgstr "التاريخ الهجري"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__id
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__id
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__id
+msgid "ID"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,help:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__initial_balance
+msgid ""
+"If you selected date, this field allow you to add a row to display the "
+"amount of debit/credit/balance that precedes the filter you've set."
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__important_note
+msgid "Important Note"
+msgstr "ملاحظة هامة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__initial_balance
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__is_initial
+msgid "Include Initial Balance"
+msgstr "يشتمل علي الرصيد الافتتاحي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__initial_balance
+msgid "Initial Balance"
+msgstr "رصيد افتتاحي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__initial_credit
+msgid "Initial Credit"
+msgstr "دائن افتتاحي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__initial_debit
+msgid "Initial Debit"
+msgstr "مدين افتتاحي"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "Initial Info"
+msgstr "معلومات الرصيد الافتتاحي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__due_amount_by__invoice_date
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__inv_type
+msgid "Invoice Type"
+msgstr "نوع الفاتورة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,help:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__amount_currency
+msgid ""
+"It adds the currency column on report if the currency differs from the "
+"company currency."
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__journal
+msgid "JRNL"
+msgstr "اليومية"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__journal_ids
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__journals
+msgid "Journals"
+msgstr "اليومية"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__write_uid
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__write_uid
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__write_date
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__write_date
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "Lines"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__move
+msgid "Move"
+msgstr "الحركة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__over_120_days
+msgid "Over 120 Days"
+msgstr "اكثر من 120 يوم"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__over_180_days
+msgid "Over 180 Days"
+msgstr "اكثر من 180 يوم"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__due_amount_by
+msgid "Overdue By"
+msgstr "الاستحقاق حسب"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__start_date
+msgid "Overdue Start Date"
+msgstr "تاريخ بداية الاستحقاق"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.ui.menu,name:dynamic_partner_ledger_report.bi_menu_finance_report_partner_ledger_report
+msgid "PDF Reports"
+msgstr "تقارير pdf"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__partner_id
+msgid "Partner"
+msgstr "العميل"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.actions.act_window,name:dynamic_partner_ledger_report.bi_financial_pdf_reports_action_partner_ledger
+#: model:ir.actions.report,name:dynamic_partner_ledger_report.partnerledger_2_action
+#: model:ir.ui.menu,name:dynamic_partner_ledger_report.dynamic_partner_ledger_report_menu_partner_ledger
+msgid "Partner Ledger"
+msgstr "كشف حساب العميل"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.actions.report,name:dynamic_partner_ledger_report.partnerledger_action
+msgid "Partner Ledger 2"
+msgstr "كشف حساب العميل 2"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_report_form_partner_ledger
+msgid "Partner Type"
+msgstr "نوع العميل"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__result_selection
+msgid "Partner's"
+msgstr "العملاء"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__partner_ids
+msgid "Partners"
+msgstr "العملاء"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__result_selection__supplier
+msgid "Payable Accounts"
+msgstr "حسابات مدينة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__phone
+msgid "Phone"
+msgstr "التليفون"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_report_form_partner_ledger
+msgid "Print"
+msgstr "طباعة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__server_id
+msgid "Print Dotmatrix"
+msgstr "طباعة نقطية"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__report_id
+msgid "Print Report"
+msgstr "طباعة تقارير"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "REFERENCE<br/>المرجع"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__result_selection__customer
+msgid "Receivable Accounts"
+msgstr "حسابات دائنة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__result_selection__customer_supplier
+msgid "Receivable and Payable Accounts"
+msgstr "حسابات دائنة ومدينة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__reconciled
+msgid "Reconciled Entries"
+msgstr "فواتير تم تسويتها"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model,name:dynamic_partner_ledger_report.model_partner_aged_mixin
+msgid "Report Aged Partner Balance"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_report_form_partner_ledger
+msgid "Report Options"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields.selection,name:dynamic_partner_ledger_report.selection__accounting_report_partner_ledger__journals__select
+msgid "Select Journals"
+msgstr "اختار يومية"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__date_from
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "Statement Of Account"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__target_move
+msgid "Target Moves"
+msgstr "نوع الحركات"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.actions.act_window,help:dynamic_partner_ledger_report.dynamic_partner_ledger_act_window
+msgid "There is no examples click here to add new Dynamic partner Ledger."
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "Title"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__amount_total_ar_words
+msgid "Total Amount Ar Words"
+msgstr "اجمالي المبلغ باللغة العرية"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__amount_total_en_words
+msgid "Total Amount En Words"
+msgstr "اجمالي المبلغ باللغة الانجليزية"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "Total Amount In Words"
+msgstr "اجمالي المبلغ بالحروف"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__tot_balance
+msgid "Total Balance"
+msgstr "الرصيد الاجمالي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__tot_credit
+msgid "Total Credit"
+msgstr "اجمالي الدائن"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger__tot_debit
+msgid "Total Debit"
+msgstr "اجمالي المدين"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.dynamic_partner_ledger_form_view
+msgid "Total Info"
+msgstr "معلومات الاجمالي"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_accounting_report_partner_ledger__amount_currency
+msgid "With Currency"
+msgstr "مع العملة"
+
+#. module: dynamic_partner_ledger_report
+#: model:ir.model.fields,field_description:dynamic_partner_ledger_report.field_dynamic_partner_ledger_line__debit
+msgid "debit"
+msgstr "مدين"
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "إسم العميل:"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger_2
+msgid "كشف حساب"
+msgstr ""
+
+#. module: dynamic_partner_ledger_report
+#: model_terms:ir.ui.view,arch_db:dynamic_partner_ledger_report.partnerledger
+msgid "كشف حساب Partner Ledger"
+msgstr ""

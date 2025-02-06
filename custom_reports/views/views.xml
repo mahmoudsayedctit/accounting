@@ -40,13 +40,13 @@
                 <xpath expr="//page[@name='general_info']" position="inside">
                     <group string="Header Info">
                         <group string="English Info">
-                            <field name="en_name"/>
-                            <field name="en_address"/>
+<!--                            <field name="en_name"/>-->
+<!--                            <field name="en_address"/>-->
                             <field name="en_bank_account"/>
                         </group>
                         <group string="Arabic Info">
-                            <field name="ar_name"/>
-                            <field name="ar_address"/>
+<!--                            <field name="ar_name"/>-->
+<!--                            <field name="ar_address"/>-->
                             <field name="ar_bank_account"/>
                         </group>
                     </group>

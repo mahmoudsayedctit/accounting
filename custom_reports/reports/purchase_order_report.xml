@@ -228,7 +228,7 @@
                                                 <span>Remarks :</span>
                                             </div>
                                             <div class="text-center" style=" width:50%;border: 1px solid black;">
-                                                <span t-esc="sum(l.product_uom_qty for l in o.order_line)"/>
+                                                <span t-esc="round(sum(l.product_uom_qty for l in o.order_line),5)"/>
                                             </div>
                                         </div>
                                         <div style="width:100%;border: 1px solid black;margin-top:5px" class="row">

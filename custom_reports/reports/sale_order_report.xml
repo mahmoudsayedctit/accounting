@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_sale_order" model="report.paperformat">
+            <field name="name">Quotation Reports Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">32</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">30</field>
+            <field name="dpi">90</field>
+        </record>
+        <record id="sale_pdf_quote_builder.action_report_saleorder_raw" model="ir.actions.report">
+            <field name="paperformat_id" ref="custom_reports.paperformat_sale_order"/>
+        </record>
+        <record id="sale.action_report_saleorder" model="ir.actions.report">
+            <field name="paperformat_id" ref="custom_reports.paperformat_sale_order"/>
+        </record>
+        <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//div[@class='page']" position="before">
+                <style>
+                    .o_report_layout_boxed .page > table:not(.o_main_table) tr td:last-child {
+                    background-color: white;
+                    }
+                    .table_capsule_border {
+                    border: 1px solid #000000;
+                    border-radius: 15px;
+                    padding: 1px;
+                    font-weight: 600;
+                    width: 100%;
+                    border-collapse: collapse;
+                    display: inline-block;
+                    }
+                    .page {
+                    font-family:Tajawal;
+                    }
+                </style>
+            </xpath>
+            <xpath expr="//h2" position="replace">
+            </xpath>
+            <xpath expr="//div[@id='informations']" position="replace">
+            </xpath>
+            <xpath expr="//p[@t-if='not is_html_empty(doc.payment_term_id.note)']" position="replace">
+            </xpath>
+            <xpath expr="//t[@t-set='address']" position="replace">
+                <div class="row">
+                    <div class="text-left" style="margin-top:10px;font-size:18px;font-weight:bold;font-family:Tajawal;">
+                        <div style="text-align:center">
+                            <span style="font-weight:bold;"
+                                  t-if="env.context.get('proforma', False) or is_pro_forma">Pro-Forma Invoice
+                            </span>
+                            <span style="font-weight:bold;" t-elif="doc.state in ['draft','sent']">Quotation
+                            </span>
+                            <span style="font-weight:bold;" t-else="">Sale Order</span>
+                        </div>
+                        <div style="text-align:center">
+                            <span style="font-weight:bold;"
+                                  t-if="env.context.get('proforma', False) or is_pro_forma">فاتورة مبدئية
+                            </span>
+                            <span style="font-weight:bold;" t-elif="doc.state in ['draft','sent']">عرض سعر
+                            </span>
+                            <span style="font-weight:bold;" t-else="">أمر بيع</span>
+                        </div>
+                    </div>
+                </div>
+                <table style="border-collapse: collapse;width:60%;margin-top:10px;">
+                    <tr>
+                        <td class="text-left" style="margin-left:5px;padding-left:5px;width:33.33%;">
+                            <span style="font-weight:bold;"
+                                  t-if="env.context.get('proforma', False) or is_pro_forma">Pro-Forma Invoice #
+                            </span>
+                            <span style="font-weight:bold;" t-elif="doc.state in ['draft','sent']">Quotation #
+                            </span>
+                            <span style="font-weight:bold;" t-else="">Order #</span>
+                        </td>
+                        <td class="text-center"
+                            style="margin-left:5px;width:33.33%;vertical-align:middle">
+                            <span style="font-weight:bold;" t-esc="doc.name"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;width:33.33%;vertical-align:middle">
+                            <span t-if="doc.state in ['draft','sent']" style="font-weight:bold;">رقم عرض السعر
+                            </span>
+                            <span t-else="" style="font-weight:bold;">رقم الطلب</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left" style="margin-left:5px;padding-left:5px;width:33.33%;">
+                            <span style="font-weight:bold;" t-if="doc.state in ['draft', 'sent']">Quotation
+                                Date:
+                            </span>
+                            <span style="font-weight:bold;" t-else="">Order Date:</span>
+                        </td>
+                        <td class="text-center"
+                            style="margin-left:5px;width:33.33%;vertical-align:middle">
+                            <span style="font-weight:bold;" t-esc="doc.date_order"
+                                  t-options='{"widget": "date"}'/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;width:33.33%;vertical-align:middle">
+                            <span style="font-weight:bold;" t-if="doc.state in ['draft', 'sent']">تاريخ عرض
+                                السعر
+                            </span>
+                            <span style="font-weight:bold;" t-else="">تاريخ الطلب</span>
+                        </td>
+                    </tr>
+                </table>
+                <table style="border-collapse: collapse;width:100%;margin-top:20px;margin-bottom:20px;">
+                    <tr style="background-color:#c6cbcc;">
+                        <td colspan="2" style="width:50%;vertical-align:middle;">
+                            <span style="font-weight:bold;float:left;margin-left:5px;">Buyer</span>
+                            <span style="font-weight:bold;float:right;margin-right:5px;">العميل</span>
+                        </td>
+                        <td colspan="2" style="width:50%;vertical-align:middle;">
+                            <span style="font-weight:bold;float:left;margin-left:5px;">Seller</span>
+                            <span style="font-weight:bold;float:right;margin-right:5px;">المورد</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">الأسم</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.partner_id.name"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">الأسم</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.company_id.name"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">تليفون</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.partner_id.phone"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">تليفون</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.company_id.phone"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">العنوان</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.partner_id.contact_address_complete"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">العنوان</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.company_id.ar_address"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">الرقم الضريبي</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.partner_id.vat"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">الرقم الضريبي</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.company_id.vat"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">المرجع</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.client_order_ref"/>
+                        </td>
+                        <td class="text-right" style="margin-right:5px;padding-right:5px;width:15%;">
+                            <span style="float:right;margin-right:5px">آيبان</span>
+                        </td>
+                        <td class="text-right"
+                            style="margin-right:5px;width:35%;vertical-align:middle">
+                            <span dir="rtl" style="font-weight:bold;font-size:13px;float:right;margin-right:5px"
+                                  t-esc="doc.company_id.ar_bank_account"/>
+                        </td>
+                    </tr>
+                </table>
+            </xpath>
+            <xpath expr="//div[@name='so_total_summary']" position="replace">
+                <div class="clearfix pt-0 pb-3" style="page-break-inside: avoid;font-family:Tajawal;">
+                    <table width="100%" style="page-break-inside: avoid;">
+                        <div style="page-break-inside: avoid;font-weight:bold;">
+                            <div style="page-break-inside: avoid;width:100%;" class="row">
+                                <div style="width:60%; border-radius: 8px;margin:5px; border: 1px solid black;"
+                                     class="row">
+                                    <div style="width:40%;margin-top:60px;margin-left:5px">
+                                        <t t-set="print_date"
+                                           t-value="datetime.datetime.now().strftime('%m/%d - %H:%M:%S')"/>
+                                        <div style="width:100%;" class="row">
+                                            <div style="width:50%;">
+                                                <span>Remarks :</span>
+                                            </div>
+                                            <div class="text-center" style=" width:50%;border: 1px solid black;">
+                                                <span t-esc="sum(l.product_uom_qty for l in doc.order_line)"/>
+                                            </div>
+                                        </div>
+                                        <div style="width:100%;border: 1px solid black;margin-top:5px" class="row">
+                                            <div style="width:75%;margin-left:5px">
+                                                <span t-out="print_date">02/15 - 9:80:45</span>
+                                            </div>
+                                            <div style="width:25%;" class="text-right" dir="rtl">
+                                                <span style="margin-right:5px;">
+                                                    الوقت :
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div t-if="doc.partner_id.debit != doc.partner_id.credit"
+                                         style="width:40%;margin-top:60px;margin-left:5px"
+                                         class="text-center">
+                                        <div style="width:100%;" class="text-center">
+                                            <span>الرصيد حتي هذه الفاتورة</span>
+                                        </div>
+                                        <div style="width:100%;border: 1px solid black;margin-top:5px"
+                                             class="text-center">
+                                            <span t-esc="round((doc.partner_id.debit - doc.partner_id.credit ) * -1 , 4) "/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="width:40%;">
+                                    <div class="row">
+                                        <div style="width:50%; border: 1px solid black; border-radius: 8px;"
+                                             class="text-center"
+                                             dir="rtl">
+                                            <span style="margin-right:5px;font-weight:bold;">المبلغ قبل الضريبة</span>
+                                        </div>
+                                        <div class="text-center"
+                                             style="width:50%; border: 1px solid black; border-radius: 8px;margin-left:5px">
+                                            <span style="margin-left:5px;font-weight:bold;">
+                                                <span t-if="'amount_discount' in doc"
+                                                      t-esc="round(current_subtotal,2)"/>
+                                                <span t-if="'discount_total' in doc"
+                                                      t-esc="round(doc.total_before_disc,2)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div style="width:50%; border: 1px solid black; border-radius: 8px;margin-right:5px"
+                                             class="text-center"
+                                             dir="rtl">
+                                            <span style="margin-right:5px;font-weight:bold;">الخصم</span>
+                                        </div>
+                                        <div class="text-center"
+                                             style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                            <span style="margin-left:5px;font-weight:bold;">
+                                                <span t-if="'amount_discount' in doc"
+                                                      t-esc="round(doc.amount_discount,2)"/>
+                                                <span t-if="'discount_total' in doc"
+                                                      t-esc="round(doc.discount_total,2)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div style="width:50%; border: 1px solid black; border-radius: 8px;"
+                                             class="text-center"
+                                             dir="rtl">
+                                            <span style="margin-right:5px;font-weight:bold;">الاجمالي بعد الخصم</span>
+                                        </div>
+                                        <div class="text-center"
+                                             style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                            <span style="margin-left:5px;font-weight:bold;">
+                                                <span t-if="'amount_discount' in doc"
+                                                      t-esc="round(current_subtotal - doc.amount_discount ,2)"/>
+                                                <span t-if="'discount_total' in doc" t-esc="round(current_subtotal,2)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div style="width:50%; border: 1px solid black; border-radius: 8px;"
+                                             class="text-center"
+                                             dir="rtl">
+                                            <span style="margin-right:5px;font-weight:bold;">ضريبة القيمة المضافة</span>
+                                        </div>
+                                        <div class="text-center"
+                                             style="width:50%; border: 1px solid black; border-radius: 8px;margin-right:5px">
+
+                                            <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                                            <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
+                                                <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
+                                                <!-- copy-pasted template "account.tax_groups_totals" with reversed columns order -->
+                                                <t t-foreach="tax_totals['groups_by_subtotal'][subtotal_to_show]"
+                                                   t-as="amount_by_group">
+                                                    <div class="text-left">
+                                                        <t>
+                                                            <div class="text-center"
+                                                                 style=";margin-left:5px;font-weight:bold;">
+                                                                <span class="text-nowrap"
+                                                                      t-esc="amount_by_group['tax_group_amount']"/>
+                                                            </div>
+                                                            <!--                                                            <div class="text-left" style=";margin-left:5px">-->
+                                                            <!--                                                                <span class="text-nowrap"-->
+                                                            <!--                                                                      t-esc="amount_by_group['tax_group_name']"/>-->
+                                                            <!--                                                            </div>-->
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div style="width:50%; border: 1px solid black; border-radius: 8px;"
+                                             class="text-center"
+                                             dir="rtl">
+                                            <span style="margin-right:5px;font-weight:bold;">الصافي</span>
+                                        </div>
+                                        <div class="text-center"
+                                             style="width:50%; border: 1px solid black; border-radius: 8px;">
+                                            <span style="margin-left:5px;font-weight:bold;">
+                                                <span t-esc="round(doc.amount_total ,2)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="page-break-inside: avoid;width:60%; border-radius: 8px;margin:5px; border: 1px solid black;"
+                                 class="row">
+                                <div class="text-center" style="width:10%;margin-left:5px">
+                                    <span>only :</span>
+                                </div>
+                                <div style="width:80%;" class="text-center">
+                                    <small class="text-muted lh-sm">
+                                        <span t-esc="doc.translate_to_arabic(doc.amount_total)">Thirty one dollar and
+                                            Five
+                                            cents
+                                        </span>
+                                    </small>
+                                </div>
+
+                                <div class="text-center" style="width:10%;margin-right:5px" dir="rtl">
+                                    <span>فقط :</span>
+                                </div>
+                            </div>
+                            <div style="page-break-inside: avoid;width:100%;" class="row">
+                                <div style="width:50%;">
+                                    <span>Received By : .......................... : المستلم</span>
+                                </div>
+                                <div style="width:50%;" class="text-center">
+                                </div>
+                            </div>
+                        </div>
+                    </table>
+                </div>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

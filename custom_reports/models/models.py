@@ -99,5 +99,5 @@ class Company(models.Model):
 class DeliveryLocation(models.Model):
     _name = 'delivery.location'
 
-    name = fields.Char('res.partner')
+    name = fields.Char('res.partner',required=True)
     partner_id = fields.Many2one('res.partner',string='Partner')

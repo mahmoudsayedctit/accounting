@@ -43,7 +43,7 @@
                         </group>
                         <notebook>
                             <page name="journals" string="Journals">
-                                <field name="account_journal_ids" >
+                                <field name="account_insurance_journal_ids" >
                                     <tree>
                                         <field name="name"/>
                                         <field name="journal_date"/>

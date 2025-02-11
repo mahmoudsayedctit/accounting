@@ -27,6 +27,7 @@ Long description of module's purpose
         'views/templates.xml',
         'views/account_insurance.xml',
         'views/account_move.xml',
+        'views/account_insurance_journal.xml',
 
     ],
     # only loaded in demonstration mode

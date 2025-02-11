@@ -7,10 +7,10 @@ class AccountInsurance(models.Model):
     _inherit = ['mail.thread']
     _description = 'Account Insurance'
 
-    name = fields.Char(string="Name")
-    partner_id = fields.Many2one(comodel_name='res.partner', string='Customer')
-    address = fields.Char(string="Address")
-    inv_date = fields.Date(string="Invoice Date")
+    name = fields.Char(string="Name" , readonly=True)
+    partner_id = fields.Many2one(comodel_name='res.partner', string='Customer',readonly=True)
+    address = fields.Char(string="Address", tracking=True)
+    inv_date = fields.Date(string="Invoice Date", tracking=True)
     inv_expiry_date = fields.Date(string="Expiry Date", tracking=True)
     move_id = fields.Many2one('account.move', string='Related Invoice')
     status = fields.Selection(
@@ -38,7 +38,7 @@ class AccountInsurance(models.Model):
     def _compute_insurance_status(self):
         today = date.today()
         for rec in self:
-            if rec.inv_expiry_date and rec.inv_expiry_date >= today:
+            if not rec.inv_expiry_date or rec.inv_expiry_date >= today:
                 rec.status = 'running'
             else:
                 rec.status = 'expired'

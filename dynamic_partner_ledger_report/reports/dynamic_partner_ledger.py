@@ -60,7 +60,9 @@ class DynamicPartnerLedger(models.Model):
         translator = Translator(to_lang='ar')
         for rec in self:
             try:
+                print('currency',currency.name)
                 amount_total_en_words = currency.amount_to_text(rec.tot_balance).replace(',', '')
+                print('amount_total_en_words',amount_total_en_words)
                 amount_total_ar_words = translator.translate(amount_total_en_words)
                 rec.amount_total_en_words = amount_total_en_words
                 rec.amount_total_ar_words = amount_total_ar_words

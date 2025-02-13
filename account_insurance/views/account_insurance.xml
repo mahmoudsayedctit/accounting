@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_insurance_view_form" model="ir.ui.view">
+            <field name="name">Insurance</field>
+            <field name="model">account.insurance</field>
+            <field name="arch" type="xml">
+                <form string="_form">
+                    <header>
+                        <field name="status" widget="statusbar" invisible="1" nolabel="1" readonly="1"/>
+                    </header>
+                    <sheet>
+
+                        <widget name="web_ribbon"
+                                title="Running"
+                                bg_color="text-bg-success"
+                                invisible="status != 'running'"
+                        />
+
+                        <widget name="web_ribbon"
+                                title="Expired"
+                                bg_color="text-bg-danger"
+                                invisible="status != 'expired'"
+                        />
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name..."/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+
+                                <field name="partner_id"/>
+                                <field name="address"/>
+                            </group>
+                            <group>
+                                <field name="inv_date"/>
+                                <field name="inv_expiry_date"/>
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="journals" string="Journals">
+                                <field name="account_insurance_journal_ids" >
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="journal_date"/>
+
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="account_insurance_view_tree" model="ir.ui.view">
+            <field name="name">account_insurance_view_tree</field>
+            <field name="model">account.insurance</field>
+            <field name="arch" type="xml">
+                <tree string="account_insurance_tree">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="address"/>
+                    <field name="inv_date"/>
+                    <field name="inv_expiry_date"/>
+
+                </tree>
+            </field>
+        </record>
+        <record id="account_insurance_action" model="ir.actions.act_window">
+            <field name="name">Insurance</field>
+            <field name="res_model">account.insurance</field>
+            <field name="view_mode">form</field>
+            <!--            <field name="context">{'default_move_id': active_id}</field>-->
+            <!--<field name="target">new</field>-->
+        </record>
+
+    </data>
+</odoo>

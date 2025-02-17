@@ -48,7 +48,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
     result_selection = fields.Selection([('customer', 'Receivable Accounts'),
                                          ('supplier', 'Payable Accounts'),
                                          ('customer_supplier', 'Receivable and Payable Accounts')
-                                         ], string="Partner's", required=True, default='customer')
+                                         ], string="Partner's", required=True, default='customer_supplier')
     initial_balance = fields.Boolean(string='Include Initial Balance',
                                      help='If you selected date, this field allow you to add a row to display the amount of debit/credit/balance that precedes the filter you\'ve set.')
     report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]")
@@ -125,7 +125,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         FROM account_move_line l,account_move AS m
         WHERE l.partner_id = %s
             AND m.id = l.move_id
-            -- AND m.date < %s
+            AND m.date < %s
             AND m.state IN %s 
             AND l.account_id IN %s
             """ + quotation_condition + """
@@ -133,7 +133,6 @@ class Accounting_reportPartner_ledger(models.TransientModel):
 
         self.env.cr.execute(initial_sql, initial_params)
         final_row = self.env.cr.dictfetchall()
-        print('final_row',final_row)
         query = """
             SELECT "account_move_line".id, "account_move_line".date, j.code, acc.code as a_code, acc.name as a_name, "account_move_line".ref, m.name as move_name, "account_move_line".name, "account_move_line".debit, "account_move_line".credit, "account_move_line".amount_currency,"account_move_line".currency_id, c.symbol AS currency_code
             FROM """ + query_get_data[0] + """
@@ -147,7 +146,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                 ORDER BY "account_move_line".date"""
         self.env.cr.execute(query, tuple(params))
         res = self.env.cr.dictfetchall()
-        sum = final_row[0]['initial_balance']
+        sum = final_row and final_row[0]['initial_balance'] or 0
         lang_code = self.env.context.get('lang') or 'en_US'
         lang = self.env['res.lang']
         lang_id = lang._lang_get(lang_code)
@@ -188,10 +187,10 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             from_date = ctx.get('date_from')
             to_date = ctx.get('date_to')
         domain = [('company_id', '=', self.env.company.id)]
-        # if from_date:
-        #     domain.append(('date', '>=', from_date))
-        # if to_date:
-        #     domain.append(('date', '<=', to_date))
+        if from_date:
+            domain.append(('date', '>=', from_date))
+        if to_date:
+            domain.append(('date', '<=', to_date))
         if self._context.get('used_context'):
             query_get_data = self.env['account.move.line'].with_context(self._context.get('used_context'))._where_calc(
                 domain).get_sql()
@@ -256,7 +255,6 @@ class Accounting_reportPartner_ledger(models.TransientModel):
 
         domain += [('company_id', '=', self.env.company.id)]
         cr = self.env.cr
-
         if self.inv_type == 'cash':
             inv_type = ['cash',None]
         elif self.inv_type == 'credit':
@@ -288,7 +286,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         FROM account_move_line l,account_move AS m
         WHERE l.partner_id = %s
             AND m.id = l.move_id
-            -- AND m.date < %s
+            AND m.date < %s
             AND m.state IN %s 
             AND l.account_id IN %s
             """ + quotation_condition + """
@@ -388,9 +386,6 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         vals = []
         for partner in partners:
             res , total, movelines = self._get_partner_move_lines(partner=partner)
-            print('res',res)
-            print('total',total)
-            print('movelines',movelines)
             partner_id = partner.id
             date_from = self.date_from
             date_to = self.date_to

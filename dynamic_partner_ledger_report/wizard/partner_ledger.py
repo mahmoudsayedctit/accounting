@@ -189,8 +189,6 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             from_date = ctx.get('date_from')
             to_date = ctx.get('date_to')
         domain = [('company_id', '=', self.env.company.id)]
-        if from_date:
-            domain.append(('date', '>=', from_date))
         if to_date:
             domain.append(('date', '<=', to_date))
         if self._context.get('used_context'):
@@ -233,7 +231,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         contemp = self.env.cr.fetchone()
         if contemp is not None:
             result = contemp[0] or 0.0
-
+        print('result',result)
         return result
 
     def _calculate_initial_balancne(self, data, partner):

@@ -87,7 +87,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         if to_date:
             domain.append(('date', '<=', to_date))
         cr = self.env.cr
-
+        date_from = from_date or fields.Date.today()
         if self.inv_type == 'cash':
             inv_type = ['cash',None]
         elif self.inv_type == 'credit':
@@ -114,7 +114,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                  query_get_data[2]
         if not quotation_type_exists:
             params.append(inv_type)
-        initial_params = [partner.id, from_date, tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])]
+        initial_params = [partner.id, date_from, tuple(data['computed']['move_state']), tuple(data['computed']['account_ids'])]
         if not quotation_type_exists:
             initial_params.append(inv_type)
 
@@ -242,7 +242,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             date_from = ctx.get('used_context').get('date_from')
             target_move = ctx.get('used_context').get('state')
         else:
-            date_from = ctx.get('date_from')
+            date_from = ctx.get('date_from') or fields.Date.today()
             target_move = ctx.get('state')
 
         if date_from:
@@ -253,7 +253,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
 
         else:
             domain += [('move_id.state', 'in', ['draft', 'posted'])]
-
+        date_from = date_from or fields.Date.today()
         domain += [('company_id', '=', self.env.company.id)]
         cr = self.env.cr
         if self.inv_type == 'cash':

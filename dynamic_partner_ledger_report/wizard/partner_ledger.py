@@ -151,17 +151,18 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         lang = self.env['res.lang']
         lang_id = lang._lang_get(lang_code)
         date_format = lang_id.date_format
+        res = sorted(res, key=lambda k: k['id'] if k['id'] else '')
         for r in res:
             r['date'] = r['date']
             r['displayed_name'] = '-'.join(
                 r[field_name] for field_name in ('move_name', 'ref', 'name')
                 if r[field_name] not in (None, '', '/')
             )
+            print('summm',sum)
             sum += r['debit'] - r['credit']
             r['progress'] = sum
             r['currency_id'] = currency.browse(r.get('currency_id'))
             full_account.append(r)
-        full_account = sorted(full_account, key=lambda k: k['id'] if k['id'] else '')
         return full_account
 
     def amount_in_words(self, amount):
@@ -406,7 +407,6 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             over_180_days = total and total[4]
 
             lines = self.with_context(used_context)._lines(data,partner)
-            print('linessss',lines)
             vals.append({
                 'partner_id':partner_id,
                 'date_from':date_from,

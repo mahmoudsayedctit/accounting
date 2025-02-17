@@ -161,6 +161,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
             r['progress'] = sum
             r['currency_id'] = currency.browse(r.get('currency_id'))
             full_account.append(r)
+        full_account = sorted(full_account, key=lambda k: k['id'] if k['id'] else '')
         return full_account
 
     def amount_in_words(self, amount):

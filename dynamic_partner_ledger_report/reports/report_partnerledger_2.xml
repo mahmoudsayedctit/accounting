@@ -94,7 +94,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr t-if="o.is_initial">
+                                <tr t-if="o.is_initial" style="page-break-inside: avoid;">
                                     <td colspan="2">
                                         <strong>Intial Balance</strong>
                                         <br/>
@@ -114,7 +114,7 @@
                                     </td>
                                 </tr>
 
-                                <tr t-foreach="o.line_ids" t-as="line">
+                                <tr t-foreach="o.line_ids" t-as="line" style="page-break-inside: avoid;">
                                     <td>
                                         <span t-esc="line.date"/>
                                     </td>
@@ -134,7 +134,7 @@
                                               t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
                                     </td>
                                 </tr>
-                                <tr>
+                                <tr style="page-break-inside: avoid;">
                                     <td class="text-center" colspan="2"
                                         style="border-left:0px solid white;border-bottom:0px solid white;">
                                         <strong>إجمالي الرصيد</strong>
@@ -164,7 +164,7 @@
                             </tbody>
                         </table>
                         <br/>
-                        <div class="table_capsule_border">
+                        <div class="table_capsule_border" style="page-break-inside: avoid;">
                             <div style="width:100%;" class="row">
                                 <div style="width:20%;border-right:1px solid black;">
                                     <span style="float:left;margin-left:2px;">30 Days</span>

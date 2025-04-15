@@ -24,8 +24,8 @@ class Accounting_reportPartner_ledger(models.TransientModel):
     partner_ids = fields.Many2many('res.partner', string='Partners',)
     # branch_ids = fields.Many2many('res.branch', string='Branch',default=lambda self: self.env['res.branch'].search([]))
     start_date = fields.Date(string='Overdue Start Date',default=fields.Date.today())
-    date_from = fields.Date(string='Start Date')
-    date_to = fields.Date(string='End Date')
+    date_from = fields.Date(string='Start Date',default=fields.Date.today().replace(day=1,month=1))
+    date_to = fields.Date(string='End Date',default=fields.Date.today())
     target_move = fields.Selection([('posted', 'All Posted Entries'),
                                     ('all', 'All Entries'),
                                     ], string='Target Moves', required=True, default='posted')
@@ -49,7 +49,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                                          ('supplier', 'Payable Accounts'),
                                          ('customer_supplier', 'Receivable and Payable Accounts')
                                          ], string="Partner's", required=True, default='customer_supplier')
-    initial_balance = fields.Boolean(string='Include Initial Balance',
+    initial_balance = fields.Boolean(string='Include Initial Balance', default=True,
                                      help='If you selected date, this field allow you to add a row to display the amount of debit/credit/balance that precedes the filter you\'ve set.')
     report_id = fields.Many2one('ir.actions.report',string='Print Report',domain="[('model','=','dynamic.partner.ledger')]")
     server_id = fields.Many2one('ir.actions.server',string='Print Dotmatrix',domain="[('model_id.model','=','dynamic.partner.ledger'),('dynamic_report_dotmatrix_id','!=', False)]")

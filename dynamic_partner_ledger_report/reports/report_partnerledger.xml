@@ -45,7 +45,6 @@
                                     </th>
                                 </tr>
                             </thead>
-
                             <tbody>
                                 <tr t-if="o.is_initial">
                                     <td colspan="4">

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <odoo>
             <template id="pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main">
                 <xpath expr="//header/div[hasclass('o_title')]" position="replace">
                 </xpath>
@@ -25,6 +24,5 @@
                     </footer>
                 </xpath>
             </template>
-        </odoo>
     </data>
 </odoo>

@@ -10,7 +10,7 @@
                         <t t-out="report_title"/>
                     </div>
                 </xpath>
-                <xpath expr="//div[@class='col-12']" position="replace">
+                <xpath expr="//div[@class='col-8']" position="replace">
                     <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
                 </xpath>
                 <xpath expr="//div[@class='col-4']" position="replace">

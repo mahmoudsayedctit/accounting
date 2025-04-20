@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <odoo>
             <template id="pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main">
                 <xpath expr="//header/div[hasclass('o_title')]" position="replace">
+
                 </xpath>
                 <xpath expr="//header" position="inside">
                     <div class="o_title">
@@ -10,10 +11,10 @@
                         <t t-out="report_title"/>
                     </div>
                 </xpath>
-                <xpath expr="//div[@class='col-12']" position="replace">
+                <xpath expr="//div[hasclass('col-8')]" position="replace">
                     <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
                 </xpath>
-                <xpath expr="//div[@class='col-4']" position="replace">
+                <xpath expr="//div[hasclass('col-4')]" position="replace">
 
                 </xpath>
             </template>
@@ -24,5 +25,6 @@
                     </footer>
                 </xpath>
             </template>
+        </odoo>
     </data>
 </odoo>

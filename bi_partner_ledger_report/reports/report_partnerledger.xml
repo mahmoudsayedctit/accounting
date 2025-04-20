@@ -8,17 +8,17 @@
                 </center>
                 <t t-foreach="docs" t-as="o">
                     <div dir="rtl" class="row mt32 mb32" id="partner_header">
-                        <div style="width:33.33%;">
+                        <div>
                             <strong dir="ltr">من تاريخ/Date from</strong>
                             <br/>
                             <span t-esc="extra['date_from'] or ''"/>
                         </div>
-                        <div style="width:33.33%;">
+                        <div>
                             <strong dir="ltr">إلي تاريخ/Date to</strong>
                             <br/>
                             <span t-esc="extra['date_to'] or ''"/>
                         </div>
-                        <div style="width:33.33%;">
+                        <div>
                             <strong dir="ltr">كشف حساب /Partner Ledger</strong>
                             <br/>
                             <span t-esc="o.name"/>
@@ -26,22 +26,23 @@
                     </div>
                     <br/>
                     <div dir="rtl" class="page">
-                        <table class="table table-condensed" style="width:100%;">
+
+                        <table>
                             <thead>
                                 <tr>
-                                    <th style="width:15%;">DATe<br/>التاريخ
+                                    <th>DATe<br/>التاريخ
                                     </th>
-                                    <th style="width:5%;">JRNL<br/>اليومية
+                                    <th>JRNL<br/>اليومية
                                     </th>
-                                    <th style="width:15%;">MOVE<br/>الحركة
+                                    <th >MOVE<br/>الحركة
                                     </th>
-                                    <th style="width:30%;">REFERENCE<br/>المرجع
+                                    <th>REFERENCE<br/>المرجع
                                     </th>
-                                    <th style="width:10%;">DEBIT<br/>مدين
+                                    <th>DEBIT<br/>مدين
                                     </th>
-                                    <th style="width:10%;">CREDIT<br/>دائن
+                                    <th>CREDIT<br/>دائن
                                     </th>
-                                    <th style="width:10%;">BALANCE<br/>الرصيد
+                                    <th>BALANCE<br/>الرصيد
                                     </th>
                                 </tr>
                             </thead>

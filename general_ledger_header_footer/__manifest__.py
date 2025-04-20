@@ -22,6 +22,7 @@
         # 'security/ir.model.access.csv',
         'views/custom_header_footer.xml',
         'views/general_ledger.xml',
+        'views/partner_ledger.xml',
      ],
 
 }

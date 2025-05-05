@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-            <template id="pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main">
-                <xpath expr="//header/div[hasclass('o_title')]" position="replace">
-                </xpath>
-                <xpath expr="//header" position="inside">
-                    <div class="o_title">
-                        <t t-if="report.filter_show_draft and options['all_entries']">[Draft]</t>
-                        <t t-out="report_title"/>
-                    </div>
-                </xpath>
-                <xpath expr="//div[@class='col-8']" position="replace">
-                    <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
-                </xpath>
-                <xpath expr="//div[@class='col-4']" position="replace">
+        <template id="pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main">
+            <xpath expr="//header/div[hasclass('o_title')]" position="replace">
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <div class="o_title">
+                    <t t-if="report.filter_show_draft and options['all_entries']">[Draft]</t>
+                    <t t-out="report_title"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@class='col-8']" position="replace">
+                <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
+            </xpath>
+            <xpath expr="//div[@class='col-4']" position="replace">
 
-                </xpath>
-            </template>
-            <template id="pdf_export_main_inherit_footer" inherit_id="account_reports.internal_layout">
-                <xpath expr="//div[hasclass('header')]" position="replace">
-                    <footer>
-                        <t t-call="general_ledger_header_footer.custom_external_layout_standard_footer"/>
-                    </footer>
-                </xpath>
-            </template>
+            </xpath>
+        </template>
+        <template id="pdf_export_main_inherit_footer" inherit_id="account_reports.internal_layout">
+            <xpath expr="//div[hasclass('header')]" position="replace">
+                <footer>
+                    <t t-call="general_ledger_header_footer.custom_external_layout_standard_footer"/>
+                </footer>
+            </xpath>
+        </template>
     </data>
 </odoo>

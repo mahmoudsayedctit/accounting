@@ -8,12 +8,12 @@
                 <xpath expr="//header" position="inside">
                     <div class="o_title">
                         <t t-if="report.filter_show_draft and options['all_entries']">[Draft]</t>
-                        <t t-out="report_title"/>
+                        <t t-out="'Statement Of Account' if report_title == 'Partner Ledger' else report_title"/>
                     </div>
                 </xpath>
-                <xpath expr="//div[hasclass('col-8')]" position="replace">
-                    <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
-                </xpath>
+<!--                <xpath expr="//div[hasclass('col-8')]" position="replace">-->
+<!--                    <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>-->
+<!--                </xpath>-->
                 <xpath expr="//div[hasclass('col-4')]" position="replace">
 
                 </xpath>

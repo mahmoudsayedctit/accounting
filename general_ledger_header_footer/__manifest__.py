@@ -2,12 +2,9 @@
 {
     'name': "general_ledger_header_footer",
 
-    'summary': """
-         Manage Sequence For Branch """,
+    'summary': """Customization For General ledger & Partner ledger""",
 
-    'description': """
-        Manage Sequence For Branch In Move 
-    """,
+    'description': """Customization For General ledger & Partner ledger""",
 
     'author': "CTIT-al daifii",
     'website': "http://www.yourcompany.com",

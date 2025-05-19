@@ -355,7 +355,7 @@
 
             <div dir="ltr" t-attf-class="footer o_company_#{company.id}_layout">
                 <hr/>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
+                <div t-if="o and o._name != 'dynamic.partner.ledger'" style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:black"
                      class="row">
 
                     <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
@@ -367,7 +367,7 @@
                     </div>
 
                 </div>
-                <div style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
+                <div t-if="o and o._name != 'dynamic.partner.ledger'" style="font-size:20px;width:100%; border: 1px solid black; border-radius: 8px;background-color:#F5B7B1;"
                      class="row">
 
                     <div style="width:70%;margin:5px 0px 5px 15px" class="text-left">
@@ -379,12 +379,14 @@
                     </div>
 
                 </div>
+<!--
                 <div style="font-size:10px;width:100%; color:red;text-align:center" class="text-center">
                     <span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام
                         من
                         تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
                     </span>
                 </div>
+-->
                 <table style="width:100%;">
                     <tr>
                         <td>

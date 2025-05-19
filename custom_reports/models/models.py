@@ -7,6 +7,7 @@ except:
     pass
 
 
+
 class AccountMove(models.Model):
     _inherit = 'account.move'
 

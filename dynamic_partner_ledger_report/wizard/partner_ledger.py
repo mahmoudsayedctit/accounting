@@ -297,6 +297,7 @@ class Accounting_reportPartner_ledger(models.TransientModel):
         return final_row
 
     def print_partner_ledger(self):
+        self = self.sudo()
         data = {}
         data['computed'] = {}
         from_date = self.date_from
@@ -444,5 +445,4 @@ class Accounting_reportPartner_ledger(models.TransientModel):
                         'active_id': rec.id,
                         'active_model': 'dynamic.partner.ledger'
                     })
-
                     return self.sudo().with_context(context).server_id.run()

@@ -1,0 +1,536 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alsaiaf_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20231130\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-03-20 15:22+0000\n"
+"PO-Revision-Date: 2025-03-20 15:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,print_report_name:alsaiaf_reports.purchase_order_id
+#: model:ir.actions.report,print_report_name:alsaiaf_reports.request_of_quotation_id
+#: model:ir.actions.report,print_report_name:alsaiaf_reports.sale_order_id
+#: model:ir.actions.report,print_report_name:alsaiaf_reports.sale_order_report_id
+#: model:ir.actions.report,print_report_name:alsaiaf_reports.tax_invoice_id
+msgid "(object._get_report_base_filename())"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid ""
+"<b style=\"margin:0px\">Amount\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">Date</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<b style=\"margin:0px\">Delivery time</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">Description</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"<b style=\"margin:0px\">Disc%\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+msgid ""
+"<b style=\"margin:0px\">EXT PRICE\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid ""
+"<b style=\"margin:0px\">EXT PRICE –C$\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<b style=\"margin:0px\">Item Description</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">PO. No</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<b style=\"margin:0px\">Part Description</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">Part no</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">Qty</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">S/no</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"<b style=\"margin:0px\">Total\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+msgid ""
+"<b style=\"margin:0px\">UNIT PRICE\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid ""
+"<b style=\"margin:0px\">UNIT PRICE –C$\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"<b style=\"margin:0px\">Unit Price\n"
+"                                            </b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<b style=\"margin:0px\">Unit</b>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>Address:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Address</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Amount in word</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Approved by</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Best Regards:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Company name:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>Confirm DATE:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Contact name:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Date:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Discount</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Email ID:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>Email:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Grand total</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>Gross amount</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>Mobile no:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>PO DATE:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>PO NO:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>PR NO:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>PR Ref. NO:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>Payment Terms:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Ph No:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>Prepared by</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>Purchase from:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>QUOTATION</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "<span>Requested by:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>SO DATE:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>SO NO:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Terms &amp; Conditions:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>VAT 15%</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid "<span>Vat No:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>contact Name :</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+msgid "<span>sale To:</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "<span>total</span>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "Bill NO"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_bank_statement_line__l10n_sa_confirmation_datetime
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move__l10n_sa_confirmation_datetime
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_payment__l10n_sa_confirmation_datetime
+msgid "Confirmation Date"
+msgstr "تاريخ التأكيد"
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "Customer Account No"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"Customer name\n"
+"                                                    :"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "Customer vat no"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_sale_order_line__delivery_date
+msgid "Delivery Time"
+msgstr "وقت التوصيل"
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "INVOICE NO"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model,name:alsaiaf_reports.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: alsaiaf_reports
+#: model:ir.model,name:alsaiaf_reports.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_custom_header_footer
+msgid "Logo"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move_line__manufact_country_id
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_sale_order_line__manufact_country_id
+msgid "Manufacturing country"
+msgstr "بلد التصنيع"
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_bank_statement_line__po_no
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move__po_no
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_payment__po_no
+msgid "PO No"
+msgstr "رقم أمر الشراء"
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_sale_order__pr_no
+msgid "PR Ref. No"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_custom_header_footer
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_custom_header_footer
+msgid ""
+"Page:\n"
+"                                <span class=\"page\"/>\n"
+"                                /\n"
+"                                <span class=\"topage\"/>"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid ""
+"Please feel free to contact us for any further information and looking forward\n"
+"                                        to receive your valued order."
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model,name:alsaiaf_reports.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,name:alsaiaf_reports.purchase_order_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+msgid "Purchase Order (PO)"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_bank_statement_line__qr_code
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move__qr_code
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "QR Code"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,name:alsaiaf_reports.sale_order_report_id
+msgid "Quotation"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+msgid ""
+"Reference to your request above, we have much pleasure in submitting our\n"
+"                                            quotation. We hope that our offer meets your expectation"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,name:alsaiaf_reports.request_of_quotation_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+msgid "Request For Quotation (RFQ)"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,name:alsaiaf_reports.sale_order_id
+#: model:ir.model,name:alsaiaf_reports.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: alsaiaf_reports
+#: model:ir.model,name:alsaiaf_reports.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر المبيعات"
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.purchase_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.request_of_quotation_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_report_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.sale_order_template_id
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "Tax ID"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.actions.report,name:alsaiaf_reports.tax_invoice_id
+msgid "Tax Invoice"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move_line__total_price
+msgid "Total Price"
+msgstr "الاجمالي"
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"Vendor\n"
+"                                            Account No"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid ""
+"Vendor\n"
+"                                            vat no"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model_terms:ir.ui.view,arch_db:alsaiaf_reports.tax_invoice_template_id
+msgid "Vendor name :"
+msgstr ""
+
+#. module: alsaiaf_reports
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_bank_statement_line__l10n_sa_qr_code_str
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_move__l10n_sa_qr_code_str
+#: model:ir.model.fields,field_description:alsaiaf_reports.field_account_payment__l10n_sa_qr_code_str
+msgid "Zatka QR Code"
+msgstr ""

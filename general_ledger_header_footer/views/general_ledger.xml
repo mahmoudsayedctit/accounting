@@ -13,7 +13,7 @@
             <xpath expr="//div[@class='row o_header_font']/div[1]" position="replace">
                 <t t-call="general_ledger_header_footer.custom_external_layout_standard_header"/>
             </xpath>
-            <xpath expr="//div[@class='row o_header_font']/div[2]" position="replace">
+            <xpath expr="//div[hasclass('col-4')]" position="replace">
 
             </xpath>
         </template>

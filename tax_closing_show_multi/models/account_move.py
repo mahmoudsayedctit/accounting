@@ -11,4 +11,5 @@ class Partner(models.Model):
     _inherit = "res.partner"
 
     is_coa_installed = fields.Boolean(store=False, default=lambda partner: bool(partner.env.company.chart_template))
+    hide_peppol_fields = fields.Boolean()
 

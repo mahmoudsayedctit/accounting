@@ -5,11 +5,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class Partner(models.Model):
-    _inherit = "res.partner"
-
-    is_coa_installed = fields.Boolean(store=False, default=lambda partner: bool(partner.env.company.chart_template))
-
 
 class Branch(models.Model):
     _inherit = "res.branch"

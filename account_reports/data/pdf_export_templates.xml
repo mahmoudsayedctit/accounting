@@ -19,7 +19,7 @@
                              <t t-out="report_title"/>
                          </div>
                          <div class="row o_header_font">
-                             <div class="col-12">
+                             <div class="col-8">
 <!--                                 <t t-esc="env.company"/>-->
 <!--                                 <t t-call="account_reports.accounting_reports_custom_header_footer"/>-->
                                  <!-- All company information (name, address, vat, ...) -->

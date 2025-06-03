@@ -321,8 +321,11 @@
                                         <th style="vertical-align: middle;padding: 2px;font-size:14px;width:13%;color:black;">
                                             <b style="margin:0px">Part no</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:37%;font-size:14px;">
+                                        <th style="vertical-align: middle;width:30%;font-size:14px;">
                                             <b style="margin:0px">Description</b>
+                                        </th>
+                                        <th style="vertical-align: middle;width:17%;font-size:14px;">
+                                            <b style="margin:0px">Manufacturing Country</b>
                                         </th>
                                         <th style="vertical-align: middle;width:10%;font-size:14px;">
                                             <b style="margin:0px">Qty</b>
@@ -334,11 +337,11 @@
                                             <b style="margin:0px">Unit Price
                                             </b>
                                         </th>
-                                        <th style="vertical-align: middle;width:7%;font-size:14px;">
+                                        <th style="vertical-align: middle;width:10%;font-size:14px;">
                                             <b style="margin:0px">Disc%
                                             </b>
                                         </th>
-                                        <th style="vertical-align: middle;width:10%;font-size:14px;width:25%">
+                                        <th style="vertical-align: middle;width:15%;font-size:14px;width:25%">
                                             <b style="margin:0px">Total
                                             </b>
                                         </th>
@@ -360,6 +363,9 @@
                                             </td>
                                             <td class="text-left" style="font-size:14px;">
                                                 <span t-esc="line.product_id.name"/>
+                                            </td>
+                                            <td class="text-left" style="font-size:14px;">
+                                                <span t-esc="line.manufact_country"/>
                                             </td>
                                             <td class="text-center" style="font-size:14px;vertical-align: middle;">
                                                 <span t-esc="int(line.quantity)"/>

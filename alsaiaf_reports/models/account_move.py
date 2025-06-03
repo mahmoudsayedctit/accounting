@@ -20,11 +20,11 @@ class SalesLine(models.Model):
     _inherit = 'sale.order.line'
 
     delivery_date = fields.Date('Delivery Time')
-    manufact_country_id = fields.Many2one('res.country',string="Manufacturing country")
+    manufact_country = fields.Char(string="Manufacturing country")
 
     def _prepare_invoice_line(self, **optional_values):
         res = super(SalesLine, self)._prepare_invoice_line(**optional_values)
-        res.update({"manufact_country_id": self.manufact_country_id.id})
+        res.update({"manufact_country": self.manufact_country})
         return res
 
 
@@ -44,7 +44,8 @@ class AccountMoveLine(models.Model):
                                   currency_field='currency_id',
                                   compute="_compute_total_price",
                                   store=True)
-    manufact_country_id = fields.Many2one('res.country',string="Manufacturing country")
+    manufact_country = fields.Char(string="Manufacturing country")
+    # manufact_country_id = fields.Many2one('res.country',string="Manufacturing country")
 
     @api.depends('price_unit', 'quantity')
     def _compute_total_price(self):

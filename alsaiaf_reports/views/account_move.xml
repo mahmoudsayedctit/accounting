@@ -11,7 +11,7 @@
                     <field name="po_no" invisible="move_type not in ('out_invoice', 'out_refund')"/>
                 </xpath>
                 <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='quantity']" position="before">
-                    <field name="manufact_country_id" optional="show"/>
+                    <field name="manufact_country" optional="show"/>
                 </xpath>
             </field>
         </record>

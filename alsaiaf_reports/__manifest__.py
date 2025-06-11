@@ -28,6 +28,7 @@ Long description of module's purpose
         'reports/sale_order.xml',
         'reports/sale_order_report2.xml',
         'reports/tax_invoice.xml',
+        'reports/hr_expense_report.xml',
         'views/sale_order.xml',
         # 'views/purchase_order.xml',
         'views/account_move.xml',

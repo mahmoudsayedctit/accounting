@@ -259,29 +259,32 @@
                                     </td>
                                 </tr>
                             </table>
-                            <table style="margin-top:25px;font-size:15px;">
+                            <table style="margin-top:25px;font-size:15px;width: 100%; border-collapse: collapse;">
                                 <thead>
-                                    <tr class="text-center" style="padding: 2px;">
-                                        <th style="vertical-align: middle;padding: 2px;font-size:12px;width:5%;color:black;">
+                                    <tr class="text-center" style="padding: 8px;">
+                                        <th style="padding: 8px; font-size:12px; color:black;text-align: center;">
                                             <b style="margin:0px">S/no</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:20%;font-size:14px;">
-                                            <b style="margin:0px">Internal Reference</b>
+                                        <th style="padding: 8px; font-size:14px;text-align: left;">
+                                            <b style="margin:0px">Part no</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:55%;font-size:14px;">
+                                        <th style="padding: 8px; font-size:14px;text-align: left;">
                                             <b style="margin:0px">Part Description</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:10%;font-size:14px;">
+                                        <th style="padding: 8px; font-size:14px;text-align: center;">
+                                            <b style="margin:0px">Manufacturing Country</b>
+                                        </th>
+                                        <th style="padding: 8px; font-size:14px;text-align: center;">
                                             <b style="margin:0px">Delivery time</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:10%;font-size:14px;">
+                                        <th style="padding: 8px; font-size:14px; text-align: center;">
                                             <b style="margin:0px">Qty</b>
                                         </th>
-                                        <th style="vertical-align: middle;width:10%;font-size:14px;">
+                                        <th style="padding: 8px; font-size:14px; text-align: center;">
                                             <b style="margin:0px">Unit Price
                                             </b>
                                         </th>
-                                        <th style="vertical-align: middle;width:10%;font-size:14px;">
+                                        <th style="padding: 8px; font-size:14px; text-align: center;">
                                             <b style="margin:0px">Amount
                                             </b>
                                         </th>
@@ -295,26 +298,37 @@
                                     <t t-set="i" t-value="1"/>
                                     <tr t-foreach="doc.order_line" t-as="line">
                                         <t t-if="line.product_id">
-                                            <td class="text-center" style="font-size:14px;">
+                                            <td class="text-center"
+                                                style="font-size:14px; padding: 8px;">
                                                 <span t-esc="i"/>
                                             </td>
-                                            <td class="text-left" style="font-size:14px;">
+                                            <td class="text-left"
+                                                style="font-size:14px; padding: 8px;">
                                                 <span t-esc="line.product_id.default_code or ''"/>
                                             </td>
-                                            <td class="text-center" style="font-size:14px;">
+                                            <td class="text-left"
+                                                style="font-size:14px; padding: 8px;">
                                                 <span t-esc="line.product_id.name"/>
                                             </td>
-                                            <td class="text-center" style="font-size:14px;vertical-align: middle;">
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
+                                                <span t-esc="line.manufact_country"/>
+                                            </td>
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
                                                 <span t-esc="line.delivery_date"
                                                       t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/>
                                             </td>
-                                            <td class="text-center" style="font-size:14px;vertical-align: middle;">
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
                                                 <span t-esc="int(line.product_uom_qty)"/>
                                             </td>
-                                            <td class="text-center" style="font-size:14px;vertical-align: middle;">
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
                                                 <span t-esc="'{}'.format('{:,.2f}'.format(line.price_unit))"/>
                                             </td>
-                                            <td class="text-center" style="font-size:14px;vertical-align: middle;">
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
                                                 <span t-esc="'{}'.format('{:,.2f}'.format(line.price_unit*line.product_uom_qty))"/>
                                             </td>
                                             <t t-set="i" t-value="i+1"/>

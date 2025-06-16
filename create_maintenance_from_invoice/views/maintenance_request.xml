@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_equipment_request_view_form_inherit" model="ir.ui.view">
+            <field name="name">maintenance.request.form</field>
+            <field name="model">maintenance.request</field>
+            <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='maintenance_type']" position="after">
+                    <field name="product_ids" invisible="1"/>
+                    <field name="show_partner" invisible="1"/>
+                    <field name="show_invoice" invisible="1"/>
+                    <field name="show_product" invisible="1"/>
+                    <field name="partner_id" invisible="not show_partner" readonly="show_partner"/>
+                    <field name="invoice_id" invisible="not show_invoice" readonly="show_invoice"/>
+                    <field name="product_id" invisible="not show_product"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

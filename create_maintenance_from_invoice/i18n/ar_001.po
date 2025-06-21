@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* create_maintenance_from_invoice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250307\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-16 09:32+0000\n"
+"PO-Revision-Date: 2025-06-16 09:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: create_maintenance_from_invoice
+#: model_terms:ir.ui.view,arch_db:create_maintenance_from_invoice.view_move_form_inherit
+msgid "Create Maintenance Request"
+msgstr "إنشاء طلب صيانة"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model,name:create_maintenance_from_invoice.model_account_move
+msgid "Description"
+msgstr "الوصف"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__invoice_id
+msgid "Invoice No."
+msgstr "رقم الفاتورة:"
+
+#. module: create_maintenance_from_invoice
+#. odoo-python
+#: code:addons/create_maintenance_from_invoice/models/account_move.py:0
+#: model:ir.model,name:create_maintenance_from_invoice.model_maintenance_request
+#, python-format
+msgid "Maintenance Request"
+msgstr "طلب الصيانة"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model,name:create_maintenance_from_invoice.model_maintenance_team
+msgid "Maintenance Teams"
+msgstr "فرق الصيانة"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__product_ids
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__show_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_team__show_invoice
+msgid "Show Invoice No."
+msgstr "اظهر رقم الفاتورة:"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__show_partner
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_team__show_partner
+msgid "Show Partner"
+msgstr "اظهار الشريك"
+
+#. module: create_maintenance_from_invoice
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_request__show_product
+#: model:ir.model.fields,field_description:create_maintenance_from_invoice.field_maintenance_team__show_product
+msgid "Show Product"
+msgstr "إظهار المنتج"

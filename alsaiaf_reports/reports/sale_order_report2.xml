@@ -277,6 +277,9 @@
                                         <th style="padding: 8px; font-size:14px;text-align: center;">
                                             <b style="margin:0px">Delivery time</b>
                                         </th>
+                                        <th style="padding: 8px; font-size:14px;text-align: center;">
+                                            <b style="margin:0px">State</b>
+                                        </th>
                                         <th style="padding: 8px; font-size:14px; text-align: center;">
                                             <b style="margin:0px">Qty</b>
                                         </th>
@@ -316,8 +319,11 @@
                                             </td>
                                             <td class="text-center"
                                                 style="font-size:14px; vertical-align: middle; padding: 8px;">
-                                                <span t-esc="line.delivery_date"
-                                                      t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/>
+                                                <span t-esc="line.delivery_date"/>
+                                            </td>
+                                            <td class="text-center"
+                                                style="font-size:14px; vertical-align: middle; padding: 8px;">
+                                                <span t-esc="line.states"/>
                                             </td>
                                             <td class="text-center"
                                                 style="font-size:14px; vertical-align: middle; padding: 8px;">

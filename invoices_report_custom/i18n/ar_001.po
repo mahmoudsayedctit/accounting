@@ -568,6 +568,11 @@ msgid "Vendor Credit Note"
 msgstr "اشعار دائن المورد"
 
 #. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.view_move_form_credit_note_button
+msgid "Credit Notes"
+msgstr "إشعارات دائنة"
+
+#. module: invoices_report_custom
 #: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__warehouse_id
 #: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__warehouse_id
 #: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__warehouse_id

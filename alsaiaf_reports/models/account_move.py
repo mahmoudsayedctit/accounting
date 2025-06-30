@@ -19,7 +19,11 @@ class Purchase(models.Model):
 class SalesLine(models.Model):
     _inherit = 'sale.order.line'
 
-    delivery_date = fields.Date('Delivery Time')
+    delivery_date = fields.Char('Delivery Time')
+    states = fields.Selection(
+        [('available', 'Available'),
+         ('unavailable', 'Unavailable'),
+         ], string='State')
     manufact_country = fields.Char(string="Manufacturing country")
 
     def _prepare_invoice_line(self, **optional_values):

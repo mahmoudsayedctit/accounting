@@ -24,5 +24,35 @@
 
             </field>
         </record>
+        <!-- Add the credit note count field (hidden) -->
+        <record id="view_move_form_credit_note_count" model="ir.ui.view">
+            <field name="name">account.move.form.credit.note.count</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <field name="quotation_type" position="before">
+                    <field name="credit_note_count" invisible="1"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Add the smart button to the button box -->
+        <record id="view_move_form_credit_note_button" model="ir.ui.view">
+            <field name="name">account.move.form.credit.note.button</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button"
+                            name="action_view_credit_notes"
+                            type="object"
+                            icon="fa-credit-card"
+                            groups="account.group_account_invoice"
+                            invisible="move_type not in ('out_invoice', 'in_invoice') ">
+                        <field string="Credit Notes" name="credit_note_count" widget="statinfo"/>
+                    </button>
+                </xpath>
+            </field>
+        </record>
     </data>
 </odoo>

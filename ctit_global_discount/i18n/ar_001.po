@@ -1,0 +1,237 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ctit_global_discount
+# 	* fixed_discount_po_so_inv
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250606\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-25 11:17+0000\n"
+"PO-Revision-Date: 2025-06-25 14:30+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 3.6\n"
+
+#. module: ctit_global_discount
+#: model_terms:ir.ui.view,arch_db:ctit_global_discount.report_saleorder_document
+msgid "27.00"
+msgstr "27.00"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong class=\"mr16\">Subtotal</strong>"
+msgstr "<strong class=\"mr16\">المجموع الفرعي</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Amount</strong>"
+msgstr "<strong>المبلغ</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Date Req.</strong>"
+msgstr "<strong>التاريخ المطلوب</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Description</strong>"
+msgstr "<strong>الوصف:</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Discount %</strong>"
+msgstr "<strong>النسبة المئوية للخصم</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Qty</strong>"
+msgstr "<strong>الكمية</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Taxes</strong>"
+msgstr "<strong>الضرائب</strong>"
+
+#. module: ctit_global_discount
+#: model_terms:ir.ui.view,arch_db:ctit_global_discount.report_saleorder_document
+msgid "<strong>Total Before Discount</strong>"
+msgstr "<strong>المجموع قبل الخصم</strong>"
+
+#. module: ctit_global_discount
+#: model_terms:ir.ui.view,arch_db:ctit_global_discount.report_saleorder_document
+msgid "<strong>Total Discount</strong>"
+msgstr "<strong>إجمالي الخصم</strong>"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.report_purchase_discount_inherit
+msgid "<strong>Unit Price</strong>"
+msgstr "<strong>سعر الوحدة</strong>"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__account_move__global_discount_type__amount
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__purchase_order__global_discount_type__amount
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__sale_order__global_discount_type__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_move_line__discount
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_sale_order_line__discount
+msgid "Discount (%)"
+msgstr "خصم (%)"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_move_line__discount_fixed
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_purchase_order_line__discount_fixed
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_sale_order_line__discount_fixed
+msgid "Discount (Fixed)"
+msgstr "- الخصم (مبلغ ثابت)"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_bank_statement_line__discount_total
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_move__discount_total
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_payment__discount_total
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_purchase_order__discount_total
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_sale_order__discount_total
+msgid "Discount Total"
+msgstr "إجمالي الخصم"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model.fields,help:fixed_discount_po_so_inv.field_purchase_order_line__discount_fixed
+msgid "Fixed amount discount."
+msgstr "- الخصم (مبلغ ثابت)"
+
+#. module: ctit_global_discount
+#: model:product.template,name:ctit_global_discount.ctit_global_discount_product_product_template
+msgid "GLOBAL DISCOUNT"
+msgstr "خصم عام"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_bank_statement_line__global_discount_percent
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_move__global_discount_percent
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_payment__global_discount_percent
+#: model:ir.model.fields,field_description:ctit_global_discount.field_purchase_order__global_discount_percent
+#: model:ir.model.fields,field_description:ctit_global_discount.field_sale_order__global_discount_percent
+msgid "Global Discount (%)"
+msgstr "خصم عام %"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_bank_statement_line__global_discount_amount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_move__global_discount_amount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_payment__global_discount_amount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_sale_order__global_discount_amount
+msgid "Global Discount Amount"
+msgstr "مبلغ الخصم العام"
+
+#. module: ctit_global_discount
+#. odoo-python
+#: code:addons/ctit_global_discount/models/purchase_order.py:0
+#: code:addons/ctit_global_discount/models/sale_order.py:0
+#, python-format
+msgid "Global Discount Percend Can Not Be > 100"
+msgstr "لا يمكن أن تكون نسبة الخصم العام > 100"
+
+#. module: ctit_global_discount
+#. odoo-python
+#: code:addons/ctit_global_discount/models/purchase_order.py:0
+#: code:addons/ctit_global_discount/models/sale_order.py:0
+#, python-format
+msgid "Global Discount Percend Can Not Be > Total Untaxed Amount"
+msgstr "لا يمكن أن تكون نسبة الخصم العام > إجمالي المبلغ غير الخاضع للضريبة"
+
+#. module: ctit_global_discount
+#. odoo-python
+#: code:addons/ctit_global_discount/models/account_move.py:0
+#, python-format
+msgid "Global Discount Percent Can Not Be > 100"
+msgstr "لا يمكن أن تكون نسبة الخصم العام > 100"
+
+#. module: ctit_global_discount
+#. odoo-python
+#: code:addons/ctit_global_discount/models/account_move.py:0
+#, python-format
+msgid "Global Discount Percent Can Not Be > Total Untaxed Amount"
+msgstr "لا يمكن أن تكون نسبة الخصم العام > إجمالي المبلغ غير الخاضع للضريبة"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_bank_statement_line__global_discount_type
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_move__global_discount_type
+#: model:ir.model.fields,field_description:ctit_global_discount.field_account_payment__global_discount_type
+#: model:ir.model.fields,field_description:ctit_global_discount.field_purchase_order__global_discount_type
+#: model:ir.model.fields,field_description:ctit_global_discount.field_sale_order__global_discount_type
+msgid "Global Discount Type"
+msgstr "نوع الخصم"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields,field_description:ctit_global_discount.field_product_product__min_price_limit
+#: model:ir.model.fields,field_description:ctit_global_discount.field_product_template__min_price_limit
+msgid "Min Price Limit"
+msgstr "الحد الأدنى للسعر"
+
+#. module: ctit_global_discount
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__account_move__global_discount_type__percent
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__purchase_order__global_discount_type__percent
+#: model:ir.model.fields.selection,name:ctit_global_discount.selection__sale_order__global_discount_type__percent
+msgid "Percent"
+msgstr "نسبة مئوية"
+
+#. module: ctit_global_discount
+#: model:ir.model,name:ctit_global_discount.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model,name:fixed_discount_po_so_inv.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر المبيعات"
+
+#. module: fixed_discount_po_so_inv
+#: model:res.groups,name:fixed_discount_po_so_inv.super_discount_group
+msgid "Super discount"
+msgstr "الخصومات"
+
+#. module: fixed_discount_po_so_inv
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_bank_statement_line__total_before_disc
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_move__total_before_disc
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_account_payment__total_before_disc
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_purchase_order__total_before_discount
+#: model:ir.model.fields,field_description:fixed_discount_po_so_inv.field_sale_order__total_before_disc
+msgid "Total Before Discount"
+msgstr "المجموع قبل الخصم"
+
+#. module: fixed_discount_po_so_inv
+#: model_terms:ir.ui.view,arch_db:fixed_discount_po_so_inv.purchase_order_form_bi_inherit
+msgid "Total Discount Line"
+msgstr "اجمالي بند الخصم"

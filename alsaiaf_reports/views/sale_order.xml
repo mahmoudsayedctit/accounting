@@ -11,6 +11,10 @@
                     <field name="delivery_date" optional="show"/>
                     <field name="manufact_country" optional="show"/>
                 </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='tax_id']" position="after">
+                    <field name="states" decoration-success="states =='available'"
+                           decoration-danger="states != 'available'" optional="show"/>
+                </xpath>
                 <xpath expr="//group[@name='order_details']" position="inside">
                     <field name="pr_no"/>
                 </xpath>

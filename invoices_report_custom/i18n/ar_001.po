@@ -1,0 +1,701 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* invoices_report_custom
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250307\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-16 10:00+0000\n"
+"PO-Revision-Date: 2025-06-16 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__ar_address
+msgid " Address AR"
+msgstr "العنوان باللغة العربية"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "02/15 - 9:80:45"
+msgstr "02/15 - 9:80:45"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span style=\"color: white;\">NCB بنك الاهلي</span>"
+msgstr "<span style=\"color: white;\">NCB بنك الاهلي</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span style=\"color: white;\">مصرف الراجحي AL Rajhi Bank</span>"
+msgstr "<span style=\"color: white;\">مصرفمصرف الراجحي الراجحي</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+msgid ""
+"<span style=\"float:right;padding-right:5px;\">:\n"
+"                                            رقم الهاتف\n"
+"                                        </span>"
+msgstr ""
+"<span style=\"float:right;padding-right:5px;\">:\n"
+"                                            رقم الهاتف\n"
+"                                        </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span style=\"float:right;padding-right:5px;\">:\n"
+"                                            كود العميل\n"
+"                                        </span>"
+msgstr ""
+"<span style=\"float:right;padding-right:5px;\">:\n"
+"                                            كود العميل\n"
+"                                        </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span style=\"font-size:30px;font-weight:900;color:red;\">\n"
+"                                    Biladi\n"
+"                                </span>"
+msgstr ""
+"<span style=\"font-size:30px;font-weight:900;color:red;\">\n"
+"                                    بلادى\n"
+"                                </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span style=\"margin-left:50px\" class=\"text-right\" dir=\"rtl\">\n"
+"                                        البائع :\n"
+"                                    </span>"
+msgstr ""
+"<span style=\"margin-left:50px\" class=\"text-right\" dir=\"rtl\">\n"
+"                                        البائع :\n"
+"                                    </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span style=\"margin-right:5px;font-weight:bold;\">الاجمالي بعد الخصم</span>"
+msgstr ""
+"<span style=\"margin-right:5px;font-weight:bold;\">الاجمالي بعد الخصم</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">الخصم</span>"
+msgstr "<span style=\"margin-right:5px;font-weight:bold;\">الخصم</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">الصافي</span>"
+msgstr "<span style=\"margin-right:5px;font-weight:bold;\">الصافي</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span style=\"margin-right:5px;font-weight:bold;\">المبلغ قبل الضريبة</span>"
+msgstr ""
+"<span style=\"margin-right:5px;font-weight:bold;\">المبلغ قبل الضريبة</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span style=\"margin-right:5px;font-weight:bold;\">ضريبة القيمة "
+"المضافة</span>"
+msgstr ""
+"<span class=\"text-right arabic\" style=\"padding-right:-6px;\">ضريبة القيمة"
+" المضافة</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span style=\"white-space:nowrap;float: left;\">\n"
+"                                            Customer Code:\n"
+"                                        </span>"
+msgstr ""
+"<span style=\"white-space:nowrap;float: left;\">\n"
+"                                            رمز العميل:\n"
+"                                        </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+msgid ""
+"<span style=\"white-space:nowrap;float: left;\">\n"
+"                                            Phone No.:\n"
+"                                        </span>"
+msgstr ""
+"<span style=\"white-space:nowrap;float: left;\">\n"
+"                                            رقم الهاتف:\n"
+"                                        </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span style=\"width:10%;margin-left:50px\">\n"
+"                                        Sales Man :\n"
+"                                    </span>"
+msgstr ""
+"<span style=\"width:10%;margin-left:50px\">\n"
+"                                        مندوب المبيعات :\n"
+"                                    </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<span>\n"
+"                                                    الوقت :\n"
+"                                                </span>"
+msgstr ""
+"<span>\n"
+"                                                    الوقت :\n"
+"                                                </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>\n"
+"                                        الرقم الضريبي للعميل\n"
+"                                    </span>\n"
+"                                    <br/>\n"
+"                                    <span>\n"
+"                                        Customer Vat No.\n"
+"                                    </span>"
+msgstr ""
+"<span>\n"
+"                                        الرقم الضريبي للعميل\n"
+"                                    </span>\n"
+"                                    <br/>\n"
+"                                    <span>\n"
+"                                        رقم ضريبة القيمة المضافة للعميل\n"
+"                                    </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>12555039000109</span>"
+msgstr "<span>12555039000109</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>391608010085501</span>"
+msgstr "<span>391608010085501</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>CR:</span>"
+msgstr "<span>السجل التجاري:</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>CUSTOMER NAME AND ADDRESS</span>"
+msgstr "اسم وعنوان العميل"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>Mob:</span>"
+msgstr "<span>جوال:</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span>Received By : .......................... : المستلم</span>"
+msgstr "<span>تم الاستلام بواسطة ..........................: المستلم</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span>Remarks :</span>"
+msgstr "<span>ملاحظات :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>Tel:</span>"
+msgstr "<span>هاتف:</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>VAT :</span>"
+msgstr "<span>ضريبة القيمة المضافة :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span>only :</span>"
+msgstr "<span>فقط :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span>الرصيد حتي هذه الفاتورة</span>"
+msgstr "<span>الرصيد حتي هذه الفاتورة</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>الرقم الضريبي :</span>"
+msgstr "الرقم الضريبي:"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>المستودع</span>\n"
+"                                    <br/>\n"
+"                                    <span>Warehouse</span>"
+msgstr ""
+"<span>المستودع</span>\n"
+"                                    <br/>\n"
+"                                    <span>مستودع</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>تاريخ الاستحقاق</span>\n"
+"                                    <br/>\n"
+"                                    <span>Due Date</span>"
+msgstr ""
+"<br/>\n"
+"                                    <span>تاريخ الاستحقاق</span><span>تاريخ الاستحقاق</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>تاريخ الاصدار</span>\n"
+"                                    <br/>\n"
+"                                    <span>Inv Date</span>"
+msgstr ""
+"<br/>\n"
+"                                    <span>تاريخ الفاتورة</span><span>تاريخ الاصدار</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>تلفون :</span>"
+msgstr "<span>تلفون :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>جوال :</span>"
+msgstr "<span>جوال :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>رقم الفاتورة</span>\n"
+"                                    <br/>\n"
+"                                    <span>Inv No</span>"
+msgstr ""
+"<span>رقم الفاتورة</span>\n"
+"                                    <br/>\n"
+"                                    <span>رقم الفاتورة</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>رقم طلب الشراء</span>\n"
+"                                    <br/>\n"
+"                                    <span>PO No</span>"
+msgstr ""
+"<span>رقم طلب الشراء</span>\n"
+"                                    <br/>\n"
+"                                    <span>رقم طلب الشراء</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "<span>س.ت :</span>"
+msgstr "<span>س.ت:</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام\n"
+"                        من\n"
+"                        تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع\n"
+"                    </span>"
+msgstr ""
+"<span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 \n"
+"                         أيام                        من                        تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع\n"
+"                        \n"
+"                    </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "<span>فقط :</span>"
+msgstr "<span>فقط :</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"<span>نوع الفاتورة</span>\n"
+"                                    <br/>\n"
+"                                    <span>Inv Type</span>"
+msgstr ""
+"<br/>\n"
+"                                    <span>نوع الفاتورة</span><span>نوع الفاتورة</span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"<strong class=\"mr16\" style=\"display: inline-block\">Subtotal/الإجمالي "
+"الفرعي</strong>"
+msgstr ""
+"<strong class=\"mr16\" style=\"display: inline-block\">المجموع "
+"الفرعي/الإجمالي الفرعي</strong>"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__address
+msgid "Address EN"
+msgstr "عنوان"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.report_saleorder
+msgid "Bacon Burger"
+msgstr "برغر باللحم البقري المقدد"
+
+#. module: invoices_report_custom
+#: model:ir.model,name:invoices_report_custom.model_res_branch
+msgid "Branch"
+msgstr "فرع شجرة"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__cr
+msgid "CR."
+msgstr "السجل التجاري"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__can_edit_date
+msgid "Can Edit Date"
+msgstr "يمكن تعديل التاريخ"
+
+#. module: invoices_report_custom
+#: model:res.groups,name:invoices_report_custom.group_can_edit_payment_date
+msgid "Can Edit Payment Date"
+msgstr "يمكن تعديل تاريخ الدفع"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Cancelled Credit Note"
+msgstr "إشعار دائن ملغي"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Cancelled Invoice"
+msgstr "فاتورة ملغاة"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields.selection,name:invoices_report_custom.selection__account_move__quotation_type__cash
+msgid "Cash"
+msgstr "نقدى"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__company_report_ar
+msgid "Company Report AR"
+msgstr "تقرير الشركة باللغة العربية"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__company_report_en
+msgid "Company Report EN"
+msgstr "تقرير الشركة باللغة العربية"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields.selection,name:invoices_report_custom.selection__account_move__quotation_type__credit
+msgid "Credit"
+msgstr "آجِل"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Credit Note"
+msgstr "إشعار دائن"
+
+#. module: invoices_report_custom
+#: model:ir.model,name:invoices_report_custom.model_account_move
+msgid "Description"
+msgstr "قيد اليومية"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Draft Credit Note"
+msgstr "مسودة إشعار خصم (دائن)"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Draft Invoice"
+msgstr "فاتورة المشروع"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__quotation_type
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__quotation_type
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__quotation_type
+msgid "Inv type"
+msgstr "نوع الفاتورة"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__original_inv_numbers
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__original_inv_numbers
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__original_inv_numbers
+msgid "Invoice Number"
+msgstr "رقم الفاتورة"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__ar_mobile
+msgid "Mobile AR"
+msgstr "رقم الهاتف عربي"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__mobile
+msgid "Mobile EN"
+msgstr "رقم الهاتف انجليزي"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__po_no
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__po_no
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__po_no
+#: model:ir.model.fields,field_description:invoices_report_custom.field_sale_order__po_no
+msgid "PO No"
+msgstr "رقم أمر الشراء"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"Page:\n"
+"                                            <span class=\"page\"/>\n"
+"                                            /\n"
+"                                            <span class=\"topage\"/>"
+msgstr "الصفحة: <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__partner_balance
+msgid "Partner Balance"
+msgstr "رصيد اعمار الديون"
+
+#. module: invoices_report_custom
+#: model:ir.model,name:invoices_report_custom.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid "Reversal Of:"
+msgstr "عكس لـ"
+
+#. module: invoices_report_custom
+#: model:ir.model,name:invoices_report_custom.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: invoices_report_custom
+#: model:res.groups,name:invoices_report_custom.group_show_button_set_to_draft
+msgid "Show Button Reset To Draft"
+msgstr "عرض إعادة تعيين الزر إلى مسودة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Simplified Tax Invoice"
+msgstr "فاتورة ضريبية مبسطة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Tax Invoice"
+msgstr "فاتورة ضريبية"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__telephone
+msgid "Telephone No"
+msgstr "رقم الهاتف"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.arabic_english_invoice
+msgid ""
+"Thirty one dollar and\n"
+"                                            Five\n"
+"                                            cents"
+msgstr ""
+"واحد وثلاثون دولار و\n"
+"                                            خمسة\n"
+"                                            سنت"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__total_inv_lines_qty
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__total_inv_lines_qty
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__total_inv_lines_qty
+msgid "Total Quantity"
+msgstr "الكمية الإجمالية"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_res_branch__vat
+msgid "Vat"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Vendor Bill"
+msgstr "فاتورة البائع"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "Vendor Credit Note"
+msgstr "اشعار دائن المورد"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.view_move_form_credit_note_button
+msgid "Credit Notes"
+msgstr "إشعارات دائنة"
+
+#. module: invoices_report_custom
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_bank_statement_line__warehouse_id
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_move__warehouse_id
+#: model:ir.model.fields,field_description:invoices_report_custom.field_account_payment__warehouse_id
+msgid "Warehouse"
+msgstr "المستودع "
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "إشعار خصم"
+msgstr "إشعار خصم"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "إشعار خصم المسودة"
+msgstr "إشعار خصم المسودة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "إشعار خصم المورد"
+msgstr "إشعار خصم المورد"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "إشعار خصم ملغاة"
+msgstr "إشعار خصم ملغاة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "الصندوق جدة"
+msgstr "الصندوق جدة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "الصندوق/journal :"
+msgstr "الصندوق/journal :"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "رصيد العميل حتي هذا السند"
+msgstr "رصيد العميل حتي هذا السند"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "رصيد المورد حتي هذا السند"
+msgstr "رصيد المورد حتي هذا السند"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "سند الدفع :"
+msgstr "سند الدفع :"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "سند الصرف :"
+msgstr "سند الصرف :"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.vendor_payment_receipt_inherit
+msgid "سند القبض :"
+msgstr "سند القبض :"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid ""
+"شركة\n"
+"                                <span style=\"font-size:30px;font-weight:900;color:red;\">\n"
+"                                    بلادي\n"
+"                                </span>"
+msgstr ""
+"شركة\n"
+"                                <span style=\"font-size:30px;font-weight:900;color:red;\">\n"
+"                                    بلادي\n"
+"                                </span>"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "فاتورة المورد"
+msgstr "فاتورة المورد"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "فاتورة ضريبية"
+msgstr "فاتورة ضريبية"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "فاتورة ضريبية مبسطة"
+msgstr "فاتورة ضريبية مبسطة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "فاتورة ملغاة"
+msgstr "فاتورة ملغاة"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "مبيع آجل"
+msgstr "مبيع آجل"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "مبيع نقدي"
+msgstr "مبيع نقدي"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "مرتجع"
+msgstr "مرتجع"
+
+#. module: invoices_report_custom
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:invoices_report_custom.custom_external_layout_standard
+msgid "مسودة فاتورة"
+msgstr "مسودة فاتورة"

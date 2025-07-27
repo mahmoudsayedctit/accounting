@@ -27,8 +27,6 @@ class AccountReport(models.AbstractModel):
             'res.branch']
         options['selected_branch_ids'] = selected_branchs.mapped('name')
 
-        print("OOO",options)
-
 
     @api.model
     def _get_options_branch_domain(self, options):

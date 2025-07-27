@@ -31,6 +31,48 @@ class AccountMove(models.Model):
     po_no = fields.Char('PO No')
     original_inv_numbers = fields.Char('Invoice Number', compute='get_original_inv_numbers', store=True)
     total_inv_lines_qty = fields.Integer(string="Total Quantity", compute="compute_total_qty", readonly=True)
+    credit_note_count = fields.Integer(
+        compute='_compute_credit_note_count',
+        string='Credit Notes Count'
+    )
+
+    @api.depends('reversal_move_id', 'reversed_entry_id')
+    def _compute_credit_note_count(self):
+        for move in self:
+            if move.move_type in ('out_invoice', 'in_invoice'):
+                move.credit_note_count = self.search_count([
+                    ('reversed_entry_id', '=', move.id),
+                    ('move_type', 'in', ('out_refund', 'in_refund')),
+                    ('state', '!=', 'cancel')
+                ])
+            else:
+                move.credit_note_count = 0
+
+    def action_view_credit_notes(self):
+        self.ensure_one()
+        action = {
+            'name': _('Credit Notes'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'context': {'create': False},
+        }
+        credit_notes = self.search([
+            ('reversed_entry_id', '=', self.id),
+            ('move_type', 'in', ('out_refund', 'in_refund')),
+            ('state', '!=', 'cancel')
+        ])
+
+        if len(credit_notes) == 1:
+            action.update({
+                'view_mode': 'form',
+                'res_id': credit_notes.id,
+            })
+        else:
+            action.update({
+                'view_mode': 'tree,form',
+                'domain': [('id', 'in', credit_notes.ids)],
+            })
+        return action
 
     @api.depends('invoice_line_ids.quantity')
     def compute_total_qty(self):

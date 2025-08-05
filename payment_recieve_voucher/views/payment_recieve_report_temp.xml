@@ -111,26 +111,26 @@
 
                 <div class="page text-center"
                      style="direction: ltr;font-family:Verdana, Arial,sans-serif;color: #292430; margin-top:1000px">
-                    <table style="width:100%;">
+                    <table style="width:100%;border:0px solid white;">
                         <tr style="color:#1c9dd9;">
                             <td class="text-left"
-                                style="height:50px;width:33%;vertical-align: top;color:#1c9dd9;background:solid">
+                                style="height:50px;width:33%;vertical-align: top;color:#1c9dd9;background:solid;border:0px solid white;">
                                 <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)"
                                      style="height:100px;width:150px;" alt="Logo"/>
                             </td>
-                            <td class="text-center" style="width:22%;vertical-align: top;">
+                            <td class="text-center" style="width:22%;vertical-align: top;border:0px solid white;">
                             </td>
                             <td class="text-right"
-                                style="height:50px;width:33%;vertical-align: top;font-family:mywebfont;" dir="rtl">
+                                style="height:50px;width:33%;vertical-align: top;border:0px solid white;" dir="rtl">
                                 <img t-if="doc.company_id.arabic_logo" t-att-src="image_data_uri(doc.company_id.arabic_logo)"
                                      style="height:100px;width:150px;" alt="Logo"/>
                             </td>
                         </tr>
                     </table>
                     <br/>
-                    <table style="width:100%;" class="text-center">
+                    <table style="width:100%;border:0px solid white;" class="text-center">
                         <tr style="color:#1c9dd9;" class="text-center">
-                            <td class="text-left" style="height:50px;width:33%;vertical-align: top;">
+                            <td class="text-left" style="height:50px;width:33%;vertical-align: top;border:0px solid white;">
                                 <!--                                <p>التاريخ:   /      /    14 هج</p>-->
                                 <p dir="rtl" style="margin-left:31px;">
                                     <span>التاريخ</span>
@@ -148,17 +148,17 @@
                                     <span t-esc="doc.date.year" style="margin-left:8px;"/>م
                                 </p>
                             </td>
-                            <td class="text-center" style="width:34%;vertical-align: top;font-size:16px;">
-                                <p t-if="pay_type == 'payment' " style="line-height:10px;">
+                            <td class="text-center" style="width:34%;vertical-align: top;font-size:16px;border:0px solid white;">
+                                <p t-if="doc.payment_type == 'outbound' " style="line-height:10px;">
                                     <strong>سند صرف</strong>
                                 </p>
-                                <p t-if="pay_type == 'payment' " style="line-height:10px;">
+                                <p t-if="doc.payment_type == 'outbound' " style="line-height:10px;">
                                     <strong>Payment Voucher</strong>
                                 </p>
-                                <p t-if="pay_type == 'recieve' " style="line-height:10px;">
+                                <p t-if="doc.payment_type == 'inbound' " style="line-height:10px;">
                                     <strong>سند قبض</strong>
                                 </p>
-                                <p t-if="pay_type == 'recieve' " style="line-height:10px;">
+                                <p t-if="doc.payment_type == 'inbound' " style="line-height:10px;">
                                     <strong>Recieved Voucher</strong>
                                 </p>
                                 <p style="line-height:2px;">
@@ -167,8 +167,8 @@
                                 </p>
                             </td>
                             <td class="text-right"
-                                style="height:100px;width:33%;vertical-align:top;font-family:mywebfont;">
-                                <p style="line-height:20px;font-family:mywebfont;width:70%;margin-left:30%">
+                                style="height:100px;width:33%;vertical-align:top;border:0px solid white;">
+                                <p style="line-height:20px;width:70%;margin-left:30%">
                                     <span style="margin-left:0px;margin-right:40px;">S.R.</span>
                                     <span style="margin-left:5px;margin-right:70px;">ريال</span>
                                     <span style="margin-right:7px;">H</span>
@@ -184,15 +184,15 @@
                             </td>
                         </tr>
                     </table>
-                    <table style="width:100%;" class="text-center">
+                    <table style="width:100%;border:0px solid white;" class="text-center">
                         <tr style="color:#1c9dd9;" class="text-center">
                             <td class="text-left"
-                                style="height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
-                                <strong t-if="pay_type == 'payment' ">Paid To Mr./Mes:</strong>
-                                <strong t-if="pay_type == 'recieve' ">Received From:</strong>
+                                style="border:0px solid white;height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                <strong t-if="doc.payment_type == 'outbound' ">Paid To Mr./Mes:</strong>
+                                <strong t-if="doc.payment_type == 'inbound' ">Received From:</strong>
                             </td>
                             <td class="text-center"
-                                style="width:34%;vertical-align: center;line-height:20px;height:20px;">
+                                style="border:0px solid white;width:34%;vertical-align: center;line-height:20px;height:20px;">
                                 <t t-if="doc.partner_id.id">
                                     <strong>
                                         <span t-field="doc.partner_id.name" style="font-size:20px;"/>
@@ -203,19 +203,19 @@
                                 </t>
                             </td>
                             <td class="text-right"
-                                style="height:100px;width:33%;vertical-align:center;font-family:mywebfont;line-height:50px;height:50px;"
+                                style="border:0px solid white;height:100px;width:33%;vertical-align:center;line-height:50px;height:50px;"
                                 dir="rtl">
-                                <strong t-if="pay_type == 'payment' ">اصرفو للسيد/السيدة:</strong>
-                                <strong t-if="pay_type == 'recieve' ">استلمنا من المكرم:</strong>
+                                <strong t-if="doc.payment_type == 'outbound'">اصرفو للسيد/السيدة:</strong>
+                                <strong t-if="doc.payment_type == 'inbound' ">استلمنا من المكرم:</strong>
                             </td>
                         </tr>
                         <tr style="color:#1c9dd9;">
                             <td class="text-left"
-                                style="height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                style="border:0px solid white;height:50px;width:33%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
                                 <strong>Amount:</strong>
                             </td>
                             <td class="text-center"
-                                style="width:34%;vertical-align: center;line-height:20px;height:20px;">
+                                style="border:0px solid white;width:34%;vertical-align: center;line-height:20px;height:20px;">
                                 <t t-if="doc.amount">
                                     <t t-set="amount">
                                         (<span t-field="doc.amount" style="font-size:20px;"/>)
@@ -231,19 +231,19 @@
                                 </t>
                             </td>
                             <td class="text-right"
-                                style="height:100px;width:33%;vertical-align:center;font-family:mywebfont;line-height:20px;height:20px;"
+                                style="border:0px solid white;height:100px;width:33%;vertical-align:center;line-height:20px;height:20px;"
                                 dir="rtl">
                                 <strong>مبلغ و قدره:</strong>
                             </td>
                         </tr>
-                        <tr style="color:#1c9dd9;" t-if="pay_type == 'recieve' ">
+                        <tr style="color:#1c9dd9;" t-if="doc.payment_type == 'inbound' ">
                             <td class="text-left"
-                                style="height:50px;width:30%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
+                                style="border:0px solid white;height:50px;width:30%;vertical-align: center;color:#1c9dd9;background:solidline-height:50px;height:50px;">
                                 <strong>Cash/Cheque No:</strong>
                                 <span>....................</span>
                             </td>
                             <td class="text-center"
-                                style="width:40%;vertical-align: center;line-height:20px;height:20px;">
+                                style="border:0px solid white;width:40%;vertical-align: center;line-height:20px;height:20px;">
                                 <strong>Bank</strong>
                                 <span t-if="not doc.journal_id.id">....................</span>
                                 <strong>
@@ -253,7 +253,7 @@
                                 <strong>على بنك</strong>
                             </td>
                             <td class="text-right"
-                                style="height:100px;width:30%;vertical-align:center;font-family:mywebfont;line-height:20px;height:20px;"
+                                style="border:0px solid white;height:100px;width:30%;vertical-align:center;line-height:20px;height:20px;"
                                 dir="rtl">
                                 <strong>نقدا/شيك رقم:</strong>
                                 <span>....................</span>
@@ -261,18 +261,18 @@
                         </tr>
                         <tr style="color:#1c9dd9;">
                             <td class="text-left"
-                                style="width:33%;vertical-align: center;color:#1c9dd9;background:solid">
+                                style="border:0px solid white;width:33%;vertical-align: center;color:#1c9dd9;background:solid">
                                 <strong>Being:</strong>
                             </td>
                             <td t-if="not doc.ref" class="text-center" style="width:34%;vertical-align: center;">
                                 ..................................................................................
                             </td>
-                            <td t-if="doc.ref" class="text-center" style="width:34%;vertical-align: center;">
+                            <td t-if="doc.ref" class="text-center" style="width:34%;vertical-align: center;border:0px solid white;">
                                 <strong>
                                     <span t-field="doc.ref" style="font-size:20px;"/>
                                 </strong>
                             </td>
-                            <td class="text-right" style="width:33%;vertical-align:center;font-family:mywebfont;"
+                            <td class="text-right" style="width:33%;vertical-align:center;border:0px solid white;"
                                 dir="rtl">
                                 <strong>وذلك مقابل:</strong>
                             </td>
@@ -281,9 +281,9 @@
                     <br/>
                     <br/>
                     <div style="width:100%;">
-                        <table style="width:90%;margin-left:5%;margin-right:5%;">
+                        <table style="width:90%;margin-left:5%;margin-right:5%;border:0px solid white;">
                             <tr style="color:#1c9dd9;">
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <strong>
                                         <span>Received By</span>
                                     </strong>
@@ -291,7 +291,7 @@
                                         <span style="margin-left:30px">المستلم</span>
                                     </strong>
                                 </td>
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <strong>
                                         <span>Manager</span>
                                     </strong>
@@ -299,7 +299,7 @@
                                         <span style="margin-left:30px">المدير</span>
                                     </strong>
                                 </td>
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <strong>
                                         <span>Accountant</span>
                                     </strong>
@@ -309,15 +309,15 @@
                                 </td>
                             </tr>
                             <tr style="color:#1c9dd9;">
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <!--                                    <strong><span>Received By</span></strong>-->
                                     <span>................................................</span>
                                 </td>
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <!--                                    <strong><span>Received By</span></strong>-->
                                     <span>................................................</span>
                                 </td>
-                                <td class="text-center" style="width:33%;vertical-align:center;">
+                                <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
                                     <span t-esc="doc.env.user.name"/>
                                     <!--                                    <strong><span t-esc="doc.env.user.name"/></strong>-->
                                     <!--                                    <span>................................................</span>-->
@@ -327,23 +327,23 @@
                     </div>
                     <br/>
                     <div style="width:100%;color:#1c9dd9;border-top: 1px solid #1c9dd9;padding-top:20px;padding-left:0px;padding-right:0px;">
-                        <table style="width:100%">
+                        <table style="width:100%;border:0px solid white;">
                             <tr>
-                                <td style="text-align:center">
+                                <td style="text-align:center;border:0px solid white;">
                                     <p>
                                         <i class="fa fa-phone" style="font-size:30px;color:#1c9dd9"></i>
                                         <strong>+966 126458867</strong>
                                     </p>
 
                                 </td>
-                                <td style="text-align:center">
+                                <td style="text-align:center;border:0px solid white;">
                                     <p>
                                         <i class="fa fa-globe" style="font-size:30px;color:#1c9dd9"></i>
                                         <strong>www.ctit.com.sa</strong>
                                     </p>
 
                                 </td>
-                                <td style="text-align:center">
+                                <td style="text-align:center;border:0px solid white;">
                                     <p>
                                         <i class="fa fa-envelope" style="font-size:30px;color:#1c9dd9"></i>
                                         <strong>info@ctit.com.sa</strong>

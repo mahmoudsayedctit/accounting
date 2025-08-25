@@ -40,7 +40,8 @@ class AccountMove(models.Model):
                         total_price = line.quantity * line.price_unit
                         total_before_disc += total_price
                         if total_price:
-                            discount_amount = total_price - line.price_subtotal
+                            # discount_amount = total_price - line.price_subtotal
+                            discount_amount = total_price * (line.discount / 100)
                             if discount_amount:
                                 final_discount_amount = final_discount_amount + discount_amount
                 invoice.update({'discount_total': final_discount_amount,
@@ -72,12 +73,16 @@ class AccountMove(models.Model):
         self = self.sudo()
         if self.move_type in ['in_invoice', 'out_invoice']:
             discount_product = self.env.ref('ctit_global_discount.ctit_global_discount_product')[0]
-            amount_untaxed = self.amount_untaxed
             discount_line = self.invoice_line_ids.filtered(lambda l: l.product_id.id == discount_product.id)
-            if discount_line:
-                amount_untaxed = sum(
-                    self.invoice_line_ids.filtered(lambda l: l.product_id.id != discount_product.id).mapped(
-                        'price_subtotal'))
+            non_disc_lines = self.invoice_line_ids.filtered(lambda l: l.product_id.id != discount_product.id)
+            amount_untaxed = abs(
+                sum([l.quantity * (l.price_unit * (1 - (l.discount / 100))) for l in non_disc_lines]))
+            # amount_untaxed = self.amount_untaxed
+            # discount_line = self.invoice_line_ids.filtered(lambda l: l.product_id.id == discount_product.id)
+            # if discount_line:
+            #     amount_untaxed = sum(
+            #         self.invoice_line_ids.filtered(lambda l: l.product_id.id != discount_product.id).mapped(
+            #             'price_subtotal'))
 
             global_discount_amount = 0
             global_discount_type = self.global_discount_type
@@ -86,10 +91,13 @@ class AccountMove(models.Model):
             elif global_discount_type == 'percent':
                 global_discount_amount = amount_untaxed * (self.global_discount_percent / 100)
             if discount_line:
+                print('lllllkkkkkkkkkkkkkkkkkkk')
                 discount_line = discount_line[0]
                 discount_line._compute_tax_ids()
+                print('mmmmm',discount_line)
                 discount_line.with_context(check_move_validity=False).write(
                     {'price_unit': -global_discount_amount, 'quantity': 1})
+                print('ffffffffffffff')
                 # if global_discount_type == 'amount':
                 #     discount_line.with_context(check_move_validity=False).write({'tax_ids' : False})
                 # discount_line.tax_ids = False
@@ -106,6 +114,7 @@ class AccountMove(models.Model):
                         'account_id': discount_product.property_account_income_id.id if self.move_type == 'out_invoice' else discount_product.property_account_expense_id.id,
                         'move_id': self._origin.id,
                         'price_unit': -global_discount_amount,
+                        'tax_ids': discount_product.taxes_id.ids if self.move_type == 'out_invoice' else discount_product.supplier_taxes_id.ids,
                     }
                     # if global_discount_type == 'amount':
                     #     discount_line_vals.update(tax_ids=False)

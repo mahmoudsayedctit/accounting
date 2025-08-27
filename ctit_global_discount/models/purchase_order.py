@@ -51,7 +51,8 @@ class PurchaseOrder(models.Model):
                             total_price = line.product_qty * line.price_unit
                             total_before_discount += total_price
                             if total_price:
-                                discount_amount = total_price - line.price_subtotal
+                                # discount_amount = total_price - line.price_subtotal
+                                discount_amount = total_price * (line.discount / 100)
                                 if discount_amount:
                                     final_discount_amount += discount_amount
                     order.update({'discount_total': final_discount_amount,'total_before_discount':total_before_discount})
@@ -88,10 +89,13 @@ class PurchaseOrder(models.Model):
     def update_global_discount_line(self):
         self = self.sudo()
         discount_product = self.env.ref('ctit_global_discount.ctit_global_discount_product')[0]
-        amount_untaxed = self.amount_untaxed
+        # amount_untaxed = self.amount_untaxed
         discount_line = self.order_line.filtered(lambda l:l.product_id.id == discount_product.id)
-        if discount_line:
-            amount_untaxed = sum(self.order_line.filtered(lambda l:l.product_id.id != discount_product.id).mapped('price_subtotal'))
+        non_disc_lines = self.order_line.filtered(lambda l: l.product_id.id != discount_product.id)
+        amount_untaxed = abs(
+            sum([l.product_uom_qty * (l.price_unit * (1 - (l.discount / 100))) for l in non_disc_lines]))
+        # if discount_line:
+        #     amount_untaxed = sum(self.order_line.filtered(lambda l:l.product_id.id != discount_product.id).mapped('price_subtotal'))
 
         global_discount_amount = 0
         global_discount_type = self.global_discount_type

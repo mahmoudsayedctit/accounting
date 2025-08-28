@@ -1,4 +1,4 @@
-from odoo import fields, models, api
+from odoo import fields, models, api, _
 from translate import Translator
 from lxml import etree
 import ast

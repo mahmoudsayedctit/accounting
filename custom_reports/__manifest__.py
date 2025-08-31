@@ -28,7 +28,7 @@ Long description of module's purpose
         'reports/purchase_order_report.xml',
         'views/views.xml',
         'views/account_move_view_inherit.xml',
-        'views/templates.xml'
+        'views/delivery_location.xml'
 
     ],
     # only loaded in demonstration mode

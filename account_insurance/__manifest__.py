@@ -8,7 +8,7 @@
 Long description of module's purpose
     """,
 
-    'author': "My Company",
+    'author': "CTIT, M7HAM6D",
     'website': "https://www.yourcompany.com",
 
     # Categories can be used to filter modules in modules listing
@@ -18,15 +18,18 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','account'],
+    'depends': ['base','mail','account','contacts','custom_reports'],
 
     # always loaded
     'data': [
         'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+        'data/insurance_seq.xml',
+        'views/res_partner.xml',
+        'views/actions_view.xml',
+        'views/menus_view.xml',
         'views/account_insurance.xml',
         'views/account_move.xml',
+        'views/sale_order.xml',
         'views/account_insurance_journal.xml',
 
     ],

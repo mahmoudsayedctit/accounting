@@ -4,13 +4,14 @@ from datetime import date
 
 class AccountInsurance(models.Model):
     _name = 'account.insurance'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Account Insurance'
 
     name = fields.Char(string="Name" , readonly=True)
-    partner_id = fields.Many2one(comodel_name='res.partner', string='Customer',readonly=True)
+    partner_id = fields.Many2one(comodel_name='res.partner', string='Customer', required=True)
     address = fields.Char(string="Address", tracking=True)
-    inv_date = fields.Date(string="Invoice Date", tracking=True)
+    delivery_location_id = fields.Many2one('delivery.location', string='Delivery Location', domain="[('partner_id','=',partner_id)]")
+    start_date = fields.Date(string="Start Date", tracking=True)
     inv_expiry_date = fields.Date(string="Expiry Date", tracking=True)
     move_id = fields.Many2one('account.move', string='Related Invoice')
     status = fields.Selection(
@@ -25,7 +26,7 @@ class AccountInsurance(models.Model):
     account_insurance_journal_ids = fields.One2many(
         comodel_name='account.insurance.journal',
         inverse_name='insurance_id',
-        string='Journals',
+        string='Visits',
         required=False)
 
     # account_journal_ids = fields.One2many(
@@ -33,6 +34,34 @@ class AccountInsurance(models.Model):
     #     inverse_name='insurance_id',
     #     string='Journals',
     #     required=False)
+
+    from odoo import api, SUPERUSER_ID
+
+    def migrate_address_to_delivery_location(self):
+        Insurance = self.env['account.insurance']
+        DeliveryLoc = self.env['delivery.location']
+        recs = Insurance.search([('address', '!=', False), ('delivery_location_id', '=', False)])
+        for rec in recs:
+            name = (rec.address or '').strip()
+            if not name:
+                continue
+            domain = [('name', '=', name)]
+            if rec.partner_id:
+                domain.append(('partner_id', '=', rec.partner_id.id))
+            loc = DeliveryLoc.search(domain, limit=1)
+            if not loc:
+                vals = {'name': name}
+                if rec.partner_id:
+                    vals['partner_id'] = rec.partner_id.id
+                loc = DeliveryLoc.create(vals)
+            rec.delivery_location_id = loc.id
+
+    @api.model
+    def create(self, vals):
+        if not vals.get('name'):
+            vals['name'] = self.env['ir.sequence'].next_by_code('ins_seq')
+        res = super().create(vals)
+        return res
 
     @api.depends('inv_expiry_date')
     def _compute_insurance_status(self):
@@ -48,11 +77,11 @@ class AccountInsuranceJournal(models.Model):
     _name = 'account.insurance.journal'
     _description = 'Account Insurance Journal'
 
-    name = fields.Char('Journal Name')
+    name = fields.Char('Visit')
     insurance_id = fields.Many2one('account.insurance')
     journal_date = fields.Date(string="Date")
-    note = fields.Html(string="Notes",placeholder="Add any notes...",
-                       help='Add any notes', translate=True)
+    note = fields.Html(string="Notes", help='Add any notes', translate=True)
+    attachment_ids = fields.Many2many('ir.attachment', string='Attachments')
 
     employee_ids = fields.One2many(
         comodel_name='account.insurance.journal.employee.line',

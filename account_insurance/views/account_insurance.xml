@@ -8,6 +8,7 @@
                 <form string="_form">
                     <header>
                         <field name="status" widget="statusbar" invisible="1" nolabel="1" readonly="1"/>
+                        <button name="migrate_address_to_delivery_location" type="object" string="MIG"/>
                     </header>
                     <sheet>
 
@@ -25,28 +26,31 @@
 
                         <div class="oe_title">
                             <h1>
-                                <field name="name" placeholder="Name..."/>
+                                <field name="name"/>
                             </h1>
                         </div>
 
                         <group>
                             <group>
-
-                                <field name="partner_id"/>
-                                <field name="address"/>
+                                <field name="partner_id" readonly="id != False"/>
+                                <field name="address" readonly="id != False"/>
+                                <field name="delivery_location_id" readonly="id != False"/>
                             </group>
                             <group>
-                                <field name="inv_date"/>
+                                <field name="start_date"/>
                                 <field name="inv_expiry_date"/>
 
                             </group>
                         </group>
                         <notebook>
-                            <page name="journals" string="Journals">
-                                <field name="account_insurance_journal_ids" >
+                            <page name="journals" string="Visits">
+                                <field name="account_insurance_journal_ids">
                                     <tree>
-                                        <field name="name"/>
-                                        <field name="journal_date"/>
+                                        <field name="name" width="25%"/>
+                                        <field name="journal_date" width="25%"/>
+                                        <field name="attachment_ids" width="25%" widget="many2many_binary_preview"
+                                               class="oe_inline"/>
+                                        <field name="note" width="25%"/>
 
                                     </tree>
                                 </field>
@@ -68,18 +72,24 @@
                     <field name="name"/>
                     <field name="partner_id"/>
                     <field name="address"/>
-                    <field name="inv_date"/>
+                    <field name="delivery_location_id"/>
+                    <field name="start_date"/>
                     <field name="inv_expiry_date"/>
 
                 </tree>
             </field>
         </record>
-        <record id="account_insurance_action" model="ir.actions.act_window">
-            <field name="name">Insurance</field>
-            <field name="res_model">account.insurance</field>
-            <field name="view_mode">form</field>
-            <!--            <field name="context">{'default_move_id': active_id}</field>-->
-            <!--<field name="target">new</field>-->
+
+        <record id="account_insurance_view_search" model="ir.ui.view">
+            <field name="name">account_insurance_view_search</field>
+            <field name="model">account.insurance</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="delivery_location_id"/>
+                </search>
+            </field>
         </record>
 
     </data>

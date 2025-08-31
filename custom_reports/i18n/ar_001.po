@@ -466,7 +466,7 @@ msgstr ""
 #. module: custom_reports
 #: model_terms:ir.ui.view,arch_db:custom_reports.delivery_location_view_form
 msgid "Insurance"
-msgstr ""
+msgstr "التأمين"
 
 #. module: custom_reports
 #: model:ir.model.fields,field_description:custom_reports.field_delivery_location__insurance_count

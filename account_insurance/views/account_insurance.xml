@@ -8,6 +8,7 @@
                 <form string="_form">
                     <header>
                         <field name="status" widget="statusbar" invisible="1" nolabel="1" readonly="1"/>
+                        <button name="migrate_start_date" type="object" string="MIG"/>
                     </header>
                     <sheet>
 
@@ -35,6 +36,7 @@
                                 <field name="delivery_location_id" readonly="id != False"/>
                             </group>
                             <group>
+                                <field name="inv_date"/>
                                 <field name="start_date"/>
                                 <field name="inv_expiry_date"/>
 
@@ -71,6 +73,7 @@
                     <field name="partner_id"/>
                     <field name="delivery_location_id"/>
                     <field name="start_date"/>
+                    <field name="inv_date"/>
                     <field name="inv_expiry_date"/>
 
                 </tree>

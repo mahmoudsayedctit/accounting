@@ -23,7 +23,7 @@
                                 class="oe_stat_button"
                                 type="object"
                                 icon="fa-shield"
-                                >
+                                invisible="insurance_count == 0">
                             <div class="o_field_widget o_stat_info">
                                 <span class="o_stat_value d-flex gap-1">
                                     <field name="insurance_count" widget="statinfo" nolabel="1" class="oe_inline"/>

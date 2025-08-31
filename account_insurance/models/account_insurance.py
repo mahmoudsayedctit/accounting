@@ -11,6 +11,7 @@ class AccountInsurance(models.Model):
     partner_id = fields.Many2one(comodel_name='res.partner', string='Customer', required=True)
     # address = fields.Char(string="Address", tracking=True)
     delivery_location_id = fields.Many2one('delivery.location', string='Delivery Location', domain="[('partner_id','=',partner_id)]")
+    inv_date = fields.Date(string="Invoice Date", tracking=True)
     start_date = fields.Date(string="Start Date", tracking=True)
     inv_expiry_date = fields.Date(string="Expiry Date", tracking=True)
     move_id = fields.Many2one('account.move', string='Related Invoice')

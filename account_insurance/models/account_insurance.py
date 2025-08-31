@@ -9,9 +9,8 @@ class AccountInsurance(models.Model):
 
     name = fields.Char(string="Name" , readonly=True)
     partner_id = fields.Many2one(comodel_name='res.partner', string='Customer', required=True)
-    address = fields.Char(string="Address", tracking=True)
+    # address = fields.Char(string="Address", tracking=True)
     delivery_location_id = fields.Many2one('delivery.location', string='Delivery Location', domain="[('partner_id','=',partner_id)]")
-    inv_date = fields.Date(string="Invoice Date", tracking=True)
     start_date = fields.Date(string="Start Date", tracking=True)
     inv_expiry_date = fields.Date(string="Expiry Date", tracking=True)
     move_id = fields.Many2one('account.move', string='Related Invoice')
@@ -37,24 +36,6 @@ class AccountInsurance(models.Model):
     #     required=False)
 
 
-    def migrate_address_to_delivery_location(self):
-        Insurance = self.env['account.insurance']
-        DeliveryLoc = self.env['delivery.location']
-        recs = Insurance.search([('address', '!=', False), ('delivery_location_id', '=', False)])
-        for rec in recs:
-            name = (rec.address or '').strip()
-            if not name:
-                continue
-            domain = [('name', '=', name)]
-            if rec.partner_id:
-                domain.append(('partner_id', '=', rec.partner_id.id))
-            loc = DeliveryLoc.search(domain, limit=1)
-            if not loc:
-                vals = {'name': name}
-                if rec.partner_id:
-                    vals['partner_id'] = rec.partner_id.id
-                loc = DeliveryLoc.create(vals)
-            rec.delivery_location_id = loc.id
 
     @api.model
     def create(self, vals):

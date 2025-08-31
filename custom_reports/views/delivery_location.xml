@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="delivery_location_view_tree" model="ir.ui.view">
+        <field name="name">delivery_location_view_tree</field>
+        <field name="model">delivery.location</field>
+        <field name="arch" type="xml">
+            <tree string="delivery_location_tree">
+                <field name="name"/>
+                <field name="partner_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="delivery_location_view_form" model="ir.ui.view">
+        <field name="name">delivery_location_view_form</field>
+        <field name="model">delivery.location</field>
+        <field name="arch" type="xml">
+            <form string="delivery_location_form">
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <field name="insurance_count" invisible="True"/>
+                        <button string="Insurance"
+                                name="action_open_insurance"
+                                class="oe_stat_button"
+                                type="object"
+                                icon="fa-shield"
+                                invisible="insurance_count == 0">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value d-flex gap-1">
+                                    <field name="insurance_count" widget="statinfo" nolabel="1" class="oe_inline"/>
+                                </span>
+                                <span class="o_stat_text">Insurance</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

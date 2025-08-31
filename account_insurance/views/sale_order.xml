@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <!-- Inherit Search View of Sale Order -->
+        <record id="view_order_search_inherit_delivery_location" model="ir.ui.view">
+            <field name="name">sale.order.search.inherit.delivery.location</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+            <field name="arch" type="xml">
+
+                <!-- Add the field to search view -->
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="delivery_location_id"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

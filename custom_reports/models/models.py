@@ -100,5 +100,25 @@ class Company(models.Model):
 class DeliveryLocation(models.Model):
     _name = 'delivery.location'
 
-    name = fields.Char('res.partner',required=True)
+    name = fields.Char('Name',required=True)
     partner_id = fields.Many2one('res.partner',string='Partner')
+    insurance_count = fields.Integer(string="Insurance Count", compute="_compute_insurance_count")
+
+    def _compute_insurance_count(self):
+        for record in self:
+            record.insurance_count = self.env['account.insurance'].search_count([('delivery_location_id', '=', record.id)])
+
+    def action_open_insurance(self):
+        insurance_id = self.env['account.insurance'].search([('delivery_location_id', '=', self.id)])
+        print('insurance from smart >>', insurance_id)
+        if insurance_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Insurance',
+                'domain': [('delivery_location_id', '=', self.id)],
+                'res_model': 'account.insurance',
+                'view_mode': 'tree,form',
+                'target': 'current',
+            }
+        return None
+

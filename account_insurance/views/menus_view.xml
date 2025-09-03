@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_insurance_root" name="Insurance"/>
+    <menuitem id="menu_insurance" name="Insurance" parent="menu_insurance_root" action="account_insurance_action"/>
+    <menuitem id="menu_locations" name="Locations" parent="menu_insurance_root" action="locations_act_window"/>
+</odoo>

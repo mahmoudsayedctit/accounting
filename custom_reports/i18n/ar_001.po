@@ -1,0 +1,746 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* custom_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250107\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-31 08:37+0000\n"
+"PO-Revision-Date: 2025-08-31 11:40+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : "
+"n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 3.7\n"
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "27.00"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "31.05"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.delivery_location_view_form
+msgid "<span class=\"o_stat_text\">Insurance</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">إجمالي\n"
+"                                            المبلغ المستحق\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">الإجمالي\n"
+"                                            الخاضع للضريبة غير شامل ضريبة القيمة المضافة\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">الإجمالي\n"
+"                                            غير شامل ضريبة القيمة المضافة\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">الإجمالي\n"
+"                                            قبل الخصم\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">مجموع\n"
+"                                            الخصومات\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span dir=\"rtl\" style=\"font-weight:bold;float:right;margin-right:5px;\">مجموع\n"
+"                                            ضريبة القيمة المضافة\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">آيبان</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">الأسم</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">الرقم الضريبي</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">العنوان</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">المرجع</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"float:right;margin-right:5px\">تليفون</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;\">Date Of Supply</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;\">Invoice Issue Date</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;\">Invoice No</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;\">Order Number</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"<span style=\"font-weight:bold;float:left;margin-left:5px;\">Buyer</span>\n"
+"                            <span style=\"font-weight:bold;float:right;margin-right:5px;\">العميل</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"<span style=\"font-weight:bold;float:left;margin-left:5px;\">Seller</span>\n"
+"                            <span style=\"font-weight:bold;float:right;margin-right:5px;\">المورد</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span style=\"font-weight:bold;float:left;margin-left:5px;\">Total\n"
+"                                            Amounts\n"
+"                                        </span>\n"
+"                                        <span style=\"font-weight:bold;float:right;margin-right:5px;"
+"\">إجمالي\n"
+"                                            المبالغ\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;\">تاريخ اصدار الفاتورة</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;\">تاريخ التوريد</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;\">رقم الطلب</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;\">رقم الفاتورة</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;margin-right:5px;\">Discount</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span style=\"font-weight:bold;float:right;margin-right:5px;\">Total Amount Due\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span style=\"font-weight:bold;float:right;margin-right:5px;\">Total Before\n"
+"                                            Discount\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span style=\"font-weight:bold;float:right;margin-right:5px;\">Total Excluding\n"
+"                                            Vat\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span style=\"font-weight:bold;float:right;margin-right:5px;\">Total Taxable\n"
+"                                            Amount\n"
+"                                        </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<span style=\"font-weight:bold;float:right;margin-right:5px;\">Total Vat</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">الاجمالي بعد الخصم</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">الخصم</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">الصافي</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">المبلغ قبل الضريبة</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span style=\"margin-right:5px;font-weight:bold;\">ضريبة القيمة المضافة</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span>\n"
+"                        الضريبة\n"
+"                    </span>\n"
+"                    <br/>\n"
+"                    <span>\n"
+"                        TAX Amt\n"
+"                    </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span>\n"
+"                        المجموع\n"
+"                    </span>\n"
+"                    <br/>\n"
+"                    <span>\n"
+"                        Total\n"
+"                    </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span>\n"
+"                        ج ق ضريبة\n"
+"                    </span>\n"
+"                    <br/>\n"
+"                    <span>\n"
+"                        Tot.B.Tax\n"
+"                    </span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span>Received By : .......................... : المستلم</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span>only :</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid ""
+"<span>الوحدة</span>\n"
+"                    <br/>\n"
+"                    <span>UOM</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<span>فقط :</span>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "<strong class=\"mr16\" style=\"display: inline-block\">Subtotal/الإجمالي الفرعي</strong>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "<strong class=\"mr16\">Subtotal</strong>"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"A note, whose content usually applies to the section or\n"
+"                                    product above."
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "A section title"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__ar_address
+msgid "Arabic Address"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__ar_bank_account
+msgid "Arabic Bank Account"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.view_company_form
+msgid "Arabic Info"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__ar_name
+msgid "Arabic Name"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Bacon Burger"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Cancelled Credit Note"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Cancelled Invoice"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "Cancelled Purchase Order"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model,name:custom_reports.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Credit Note"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_account_bank_statement_line__delivery_location_id
+#: model:ir.model.fields,field_description:custom_reports.field_account_move__delivery_location_id
+#: model:ir.model.fields,field_description:custom_reports.field_account_payment__delivery_location_id
+#: model:ir.model.fields,field_description:custom_reports.field_purchase_order__delivery_location_id
+#: model:ir.model.fields,field_description:custom_reports.field_sale_order__delivery_location_id
+msgid "Delivery Location"
+msgstr "موقع التسليم"
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Draft Credit Note"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Draft Invoice"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__en_address
+msgid "English Address"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__en_bank_account
+msgid "English Bank Account"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.view_company_form
+msgid "English Info"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_res_company__en_name
+msgid "English Name"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.view_company_form
+msgid "Header Info"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__id
+msgid "ID"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.delivery_location_view_form
+msgid "Insurance"
+msgstr "التأمين"
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__insurance_count
+msgid "Insurance Count"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model,name:custom_reports.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.view_account_invoice_filter_inherit
+msgid "Locations"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Order #"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Order Date:"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "Order Deadline:"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model.fields,field_description:custom_reports.field_delivery_location__partner_id
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Pro-Forma Invoice"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Pro-Forma Invoice #"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model,name:custom_reports.model_purchase_order
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Quotation"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"Quotation\n"
+"                                Date:"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Quotation #"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid ""
+"Request\n"
+"                                for Quotation"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "Request for Quotation"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Sale Order"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model,name:custom_reports.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Simplified Tax Invoice"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "Tax 15%"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Tax Invoice"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"Thirty one dollar and\n"
+"                                            Five\n"
+"                                            cents"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "UoM"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Vendor Bill"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "Vendor Credit Note"
+msgstr ""
+
+#. module: custom_reports
+#: model:ir.model,name:custom_reports.model_delivery_location
+msgid "delivery.location"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.delivery_location_view_form
+msgid "delivery_location_form"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.delivery_location_view_tree
+msgid "delivery_location_tree"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "units"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "أمر بيع"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "أمر شراء"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "أمر شراء ملغي"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "إشعار خصم"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "إشعار خصم المسودة"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "إشعار خصم المورد"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "إشعار خصم ملغاة"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "تاريخ الطلب"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid ""
+"تاريخ عرض\n"
+"                                السعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "تاريخ عرض السعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "رقم الطلب"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "رقم عرض السعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid ""
+"طلب عرض\n"
+"                                السعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_purchaseorder_document
+msgid "طلب عرض سعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "عرض سعر"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "فاتورة المورد"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "فاتورة ضريبية"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "فاتورة ضريبية مبسطة"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.report_saleorder_document
+msgid "فاتورة مبدئية"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "فاتورة ملغاة"
+msgstr ""
+
+#. module: custom_reports
+#: model_terms:ir.ui.view,arch_db:custom_reports.arabic_english_invoice
+msgid "مسودة فاتورة"
+msgstr ""

@@ -107,7 +107,7 @@
                     }
                 </style>
                 <t t-set="pay_type" t-value="doc._context.get('pay_type',False)"/>
-<!--                <t t-esc="doc.test()"/>-->
+                <!--                <t t-esc="doc.test()"/>-->
 
                 <div class="page text-center"
                      style="direction: ltr;font-family:Verdana, Arial,sans-serif;color: #292430; margin-top:1000px">
@@ -122,7 +122,8 @@
                             </td>
                             <td class="text-right"
                                 style="height:50px;width:33%;vertical-align: top;border:0px solid white;" dir="rtl">
-                                <img t-if="doc.company_id.arabic_logo" t-att-src="image_data_uri(doc.company_id.arabic_logo)"
+                                <img t-if="doc.company_id.arabic_logo"
+                                     t-att-src="image_data_uri(doc.company_id.arabic_logo)"
                                      style="height:100px;width:150px;" alt="Logo"/>
                             </td>
                         </tr>
@@ -130,7 +131,8 @@
                     <br/>
                     <table style="width:100%;border:0px solid white;" class="text-center">
                         <tr style="color:#1c9dd9;" class="text-center">
-                            <td class="text-left" style="height:50px;width:33%;vertical-align: top;border:0px solid white;">
+                            <td class="text-left"
+                                style="height:50px;width:33%;vertical-align: top;border:0px solid white;">
                                 <!--                                <p>التاريخ:   /      /    14 هج</p>-->
                                 <p dir="rtl" style="margin-left:31px;">
                                     <span>التاريخ</span>
@@ -148,7 +150,8 @@
                                     <span t-esc="doc.date.year" style="margin-left:8px;"/>م
                                 </p>
                             </td>
-                            <td class="text-center" style="width:34%;vertical-align: top;font-size:16px;border:0px solid white;">
+                            <td class="text-center"
+                                style="width:34%;vertical-align: top;font-size:16px;border:0px solid white;">
                                 <p t-if="doc.payment_type == 'outbound' " style="line-height:10px;">
                                     <strong>سند صرف</strong>
                                 </p>
@@ -267,7 +270,8 @@
                             <td t-if="not doc.ref" class="text-center" style="width:34%;vertical-align: center;">
                                 ..................................................................................
                             </td>
-                            <td t-if="doc.ref" class="text-center" style="width:34%;vertical-align: center;border:0px solid white;">
+                            <td t-if="doc.ref" class="text-center"
+                                style="width:34%;vertical-align: center;border:0px solid white;">
                                 <strong>
                                     <span t-field="doc.ref" style="font-size:20px;"/>
                                 </strong>
@@ -318,7 +322,12 @@
                                     <span>................................................</span>
                                 </td>
                                 <td class="text-center" style="width:33%;vertical-align:center;border:0px solid white;">
-                                    <span t-esc="doc.env.user.name"/>
+                                    <span t-if="doc.accountant_id">
+                                        <t t-esc="doc.accountant_id.name"/>
+                                    </span>
+                                    <span t-else="">
+                                        ................................................
+                                    </span>
                                     <!--                                    <strong><span t-esc="doc.env.user.name"/></strong>-->
                                     <!--                                    <span>................................................</span>-->
                                 </td>

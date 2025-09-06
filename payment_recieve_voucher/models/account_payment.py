@@ -8,6 +8,7 @@ class AccountPayment(models.Model):
 
 
 
+
     def get_ar_word(self,amount,lang):
         return num2words(amount,lang=lang)
 

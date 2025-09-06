@@ -27,6 +27,24 @@ class AccountInsurance(models.Model):
         inverse_name='insurance_id',
         string='Visits',
         required=False)
+    period = fields.Selection(
+        string='Period',
+        selection=[
+            ('1_year', '1 Year'),
+            ('2_year', '2 Year'),
+        ],
+        default='1_year',
+        required=True
+    )
+    insurance_stage = fields.Selection(
+        string='Stage',
+        selection=[
+            ('draft', 'Draft'),
+            ('insurance', 'Insurance'),
+            ],
+        default='draft',
+        required=True
+    )
 
     # account_journal_ids = fields.One2many(
     #     comodel_name='account.journal',
@@ -35,7 +53,14 @@ class AccountInsurance(models.Model):
     #     required=False)
     address = fields.Char(string="Address", tracking=True)
     inv_date = fields.Date(string="Invoice Date", tracking=True)
+    invoices_count = fields.Integer(string="Invoices Count", compute='_compute_invoices_count')
 
+    def _compute_invoices_count(self):
+        for rec in self:
+            if rec.delivery_location_id:
+              rec.invoices_count = rec.move_id.search_count([('delivery_location_id', '=', self.delivery_location_id.id)])
+            else:
+                rec.invoices_count = 0
 
 
 
@@ -46,6 +71,28 @@ class AccountInsurance(models.Model):
             vals['name'] = self.env['ir.sequence'].next_by_code('ins_seq')
         res = super().create(vals)
         return res
+
+    def action_open_invoices(self):
+        invoices_id = self.env['account.move'].search([('delivery_location_id', '=', self.delivery_location_id.id)])
+        print('insurance from smart >>', invoices_id)
+        if invoices_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Invoices',
+                'domain': [('delivery_location_id', '=', self.delivery_location_id.id)],
+                'res_model': 'account.move',
+                'view_mode': 'tree,form',
+                'target': 'current',
+            }
+        return None
+
+    def action_set_insurance(self):
+        for rec in self:
+            rec.insurance_stage = 'insurance'
+
+    def action_set_draft(self):
+        for rec in self:
+            rec.insurance_stage = 'draft'
 
     @api.depends('inv_expiry_date')
     def _compute_insurance_status(self):

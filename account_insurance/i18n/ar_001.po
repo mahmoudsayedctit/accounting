@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0-20250107\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-31 08:22+0000\n"
-"PO-Revision-Date: 2025-08-31 11:34+0300\n"
+"POT-Creation-Date: 2025-09-06 08:12+0000\n"
+"PO-Revision-Date: 2025-09-06 11:21+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -16,6 +16,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 "X-Generator: Poedit 3.7\n"
+
+#. module: account_insurance
+#: model:ir.model.fields.selection,name:account_insurance.selection__account_insurance__period__1_year
+msgid "1 Year"
+msgstr "1 سنة"
+
+#. module: account_insurance
+#: model:ir.model.fields.selection,name:account_insurance.selection__account_insurance__period__2_year
+msgid "2 Year"
+msgstr "2 سنة"
+
+#. module: account_insurance
+#: model_terms:ir.ui.view,arch_db:account_insurance.account_insurance_view_form
+msgid "<span class=\"o_stat_text\">Invoices</span>"
+msgstr ""
 
 #. module: account_insurance
 #: model:ir.model,name:account_insurance.model_account_insurance
@@ -128,6 +143,12 @@ msgid "Display Name"
 msgstr "عرض الاسم"
 
 #. module: account_insurance
+#: model:ir.model.fields.selection,name:account_insurance.selection__account_insurance__insurance_stage__draft
+#: model_terms:ir.ui.view,arch_db:account_insurance.account_insurance_view_form
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance_journal__employee_ids
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance_journal_employee_line__employee_id
 #: model_terms:ir.ui.view,arch_db:account_insurance.account_Insurance_Journal_form_view
@@ -202,6 +223,7 @@ msgstr ""
 #. module: account_insurance
 #: model:ir.actions.act_window,name:account_insurance.account_insurance_action
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance_journal__insurance_id
+#: model:ir.model.fields.selection,name:account_insurance.selection__account_insurance__insurance_stage__insurance
 #: model:ir.ui.menu,name:account_insurance.menu_insurance
 #: model:ir.ui.menu,name:account_insurance.menu_insurance_root
 msgid "Insurance"
@@ -222,6 +244,21 @@ msgstr ""
 #: model:ir.model,name:account_insurance.model_account_insurance_journal_line
 msgid "Insurance Journal Product Line"
 msgstr ""
+
+#. module: account_insurance
+#: model:ir.model.fields,field_description:account_insurance.field_account_insurance__inv_date
+msgid "Invoice Date"
+msgstr ""
+
+#. module: account_insurance
+#: model_terms:ir.ui.view,arch_db:account_insurance.account_insurance_view_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: account_insurance
+#: model:ir.model.fields,field_description:account_insurance.field_account_insurance__invoices_count
+msgid "Invoices Count"
+msgstr "عدد الفواتير"
 
 #. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__message_is_follower
@@ -261,11 +298,6 @@ msgstr "عدد المواقع"
 #: model_terms:ir.ui.view,arch_db:account_insurance.view_res_partner_form_inherit
 msgid "Locations"
 msgstr "المواقع"
-
-#. module: account_insurance
-#: model_terms:ir.ui.view,arch_db:account_insurance.account_insurance_view_form
-msgid "MIG"
-msgstr ""
 
 #. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__message_has_error
@@ -328,6 +360,11 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
 #. module: account_insurance
+#: model:ir.model.fields,field_description:account_insurance.field_account_insurance__period
+msgid "Period"
+msgstr "الفترة"
+
+#. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance_journal__product_ids
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance_journal_line__product_id
 #: model_terms:ir.ui.view,arch_db:account_insurance.account_Insurance_Journal_form_view
@@ -364,6 +401,16 @@ msgstr "قيد التشغيل"
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr ""
+
+#. module: account_insurance
+#: model_terms:ir.ui.view,arch_db:account_insurance.account_insurance_view_form
+msgid "Set Insurance"
+msgstr "تعيين التأمين"
+
+#. module: account_insurance
+#: model:ir.model.fields,field_description:account_insurance.field_account_insurance__insurance_stage
+msgid "Stage"
+msgstr "مرحلة"
 
 #. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__start_date

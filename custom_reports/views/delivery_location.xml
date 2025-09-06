@@ -31,6 +31,19 @@
                                 <span class="o_stat_text">Insurance</span>
                             </div>
                         </button>
+                        <button string="Invoices"
+                                name="action_open_invoices"
+                                class="oe_stat_button"
+                                type="object"
+                                icon="fa-pencil-square-o"
+                                invisible="invoices_count == 0">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value d-flex gap-1">
+                                    <field name="invoices_count" widget="statinfo" nolabel="1" class="oe_inline"/>
+                                </span>
+                                <span class="o_stat_text">Invoices</span>
+                            </div>
+                        </button>
                     </div>
                     <group>
                         <group>

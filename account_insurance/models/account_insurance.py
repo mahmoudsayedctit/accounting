@@ -109,6 +109,15 @@ class AccountInsuranceJournal(models.Model):
     _description = 'Account Insurance Journal'
 
     name = fields.Char('Visit')
+    visit_type = fields.Selection(
+        string='Visit Type',
+        selection=[
+            ('maintenance', 'Maintenance'),
+            ('installation', 'Installation'),
+        ],
+        default='maintenance',
+        required=True
+    )
     insurance_id = fields.Many2one('account.insurance')
     journal_date = fields.Date(string="Date")
     note = fields.Html(string="Notes", help='Add any notes', translate=True)

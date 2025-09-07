@@ -11,9 +11,13 @@
                         <group>
                             <group>
                                 <field name="name"/>
-                                <field name="visit_type" readonly="id != False"/>
+                                <field name="parent_selected_visit_types" invisible="1"/>
+                                <field name="visit_type_id"
+                                       domain="['|','&amp;', ('code', '=', 'installation'), ('id', 'not in', parent_selected_visit_types),('code', '=', 'maintenance')]"
+                                       options="{'no_create': True}"/>
                             </group>
                             <group>
+
                                 <field name="journal_date"/>
                             </group>
                         </group>

@@ -1,0 +1,11 @@
+<!-- data/visit_type_data.xml -->
+<odoo>
+    <record id="visit_type_installation" model="visit.type">
+        <field name="name">Installation</field>
+        <field name="code">installation</field>
+    </record>
+    <record id="visit_type_maintenance" model="visit.type">
+        <field name="name">Maintenance</field>
+        <field name="code">maintenance</field>
+    </record>
+</odoo>

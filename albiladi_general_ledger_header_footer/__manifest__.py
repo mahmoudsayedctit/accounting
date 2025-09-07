@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "general_ledger_header_footer",
+    'name': "albiladi_general_ledger_header_footer",
 
     'summary': """Customization For General ledger & Partner ledger""",
 

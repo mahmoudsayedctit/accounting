@@ -13,8 +13,15 @@ edit accounting_partner_ledger
 
     """,
     'data': [
-        'views/view.xml'
+        'views/view.xml',
+        'data/partner_ledger_views.xml',
     ],
+
+    'assets': {
+        'web.assets_backend': [
+            'accounting_partner_ledger/static/src/xml/partner_ledger_filters.xml',
+        ],
+    },
     'installable': True,
     'auto_install': True,
 

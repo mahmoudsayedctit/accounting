@@ -25,4 +25,4 @@ from . import ir_actions
 from . import account_sales_report
 from . import account_move
 from . import account_tax
-from . import executive_summary_report
+from . import executive_summary_reportz

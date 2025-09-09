@@ -24,6 +24,7 @@ Long description of module's purpose
     'data': [
         'security/ir.model.access.csv',
         'data/insurance_seq.xml',
+        'data/visit_type_data.xml',
         'views/res_partner.xml',
         'views/actions_view.xml',
         'views/menus_view.xml',

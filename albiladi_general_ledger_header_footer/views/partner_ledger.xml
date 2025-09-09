@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit the main PDF export template to add custom styles -->
+        <template id="partner_ledger_pdf_export_main_inherit" inherit_id="account_reports.pdf_export_main"
+                  name="PDF Export with Custom Styles">
+            <xpath expr="//head" position="inside">
+                <style>
+                    table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 20px 0;
+                    }
+
+                    /* Table header */
+                    th {
+                    background-color:  #b2babb ;
+                    color: black;
+                    padding: 12px;
+                    text-align: center;
+                    }
+
+                    /* Table data cells */
+                    td {
+                    padding: 12px;
+                    text-align: left;
+                    border: 2px solid #616a6b !important;
+                    }
+
+                    /* Table row hover effect */
+                    tr:hover {
+                    background-color: #f5f5f5;
+                    }
+
+                    /* Alternate row color */
+                    tr:nth-child(even) {
+                    background-color: #f9f9f9;
+                    }
+
+                    /* Make borders consistent */
+                    table {
+                    border: 2px solid #616a6b !important;
+                    }
+
+                    /* Responsive table (for smaller screens) */
+                    @media (max-width: 600px) {
+                    table {
+                    width: 100%;
+                    font-size: 12px;
+                    }
+
+                    th, td {
+                    padding: 8px;
+                    }
+                    }
+                </style>
+            </xpath>
+        </template>
+    </data>
+</odoo>

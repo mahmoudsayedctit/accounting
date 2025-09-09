@@ -103,6 +103,12 @@ class DeliveryLocation(models.Model):
     name = fields.Char('Name',required=True)
     partner_id = fields.Many2one('res.partner',string='Partner')
     insurance_count = fields.Integer(string="Insurance Count", compute="_compute_insurance_count")
+    invoices_count = fields.Integer(string="Invoices Count", compute='_compute_invoices_count')
+
+    def _compute_invoices_count(self):
+        for rec in self:
+            rec.invoices_count = self.env['account.move'].search_count(
+                [('delivery_location_id', '=', self.id)])
 
     def _compute_insurance_count(self):
         for record in self:
@@ -117,6 +123,20 @@ class DeliveryLocation(models.Model):
                 'name': 'Insurance',
                 'domain': [('delivery_location_id', '=', self.id)],
                 'res_model': 'account.insurance',
+                'view_mode': 'tree,form',
+                'target': 'current',
+            }
+        return None
+
+    def action_open_invoices(self):
+        invoices_id = self.env['account.move'].search([('delivery_location_id', '=', self.id)])
+        print('insurance from smart >>', invoices_id)
+        if invoices_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Invoices',
+                'domain': [('delivery_location_id', '=', self.id)],
+                'res_model': 'account.move',
                 'view_mode': 'tree,form',
                 'target': 'current',
             }

@@ -13,13 +13,15 @@
     'category': 'branch',
     'version': '17.0',
 
-     'depends': ['web','account_reports' ,],
+     'depends': ['web','account_reports'],
 
      'data': [
         # 'security/ir.model.access.csv',
-        'views/custom_header_footer.xml',
+        # 'views/custom_header_footer.xml',
+        'views/image_header_footer.xml',
         'views/general_ledger.xml',
         'views/partner_ledger.xml',
+        'views/res_company.xml',
      ],
 
 }

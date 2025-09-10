@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="custom_external_layout_standard_header">
+            <!--
+                        <t t-set="ar_company" t-value="env.company.with_context(lang='ar_001')"/>
+            -->
+            <div class="header">
+                <table t-if="env.company.acc_image_header" style="width:100%">
+                    <img t-att-src="image_data_uri(env.company.acc_image_header)"
+                         t-att-style="'height:' + str(env.company.acc_image_header_height) + 'px;width:' + str(env.company.acc_image_header_width) + '%;'"
+                         alt="Logo"/>
+                </table>
+            </div>
+
+        </template>
+        <template id="custom_external_layout_standard_footer">
+            <hr style="color:#1c9dd9;width:97%;height:2px;background:#1c9dd9"/>
+            <table t-if="env.company.acc_image_footer" style="width:100%">
+                <img t-att-src="image_data_uri(env.company.acc_image_footer)"
+                     t-att-style="'height:' + str(env.company.acc_image_footer_height) + 'px;width:' + str(env.company.acc_image_footer_width) + '%;'"
+                     alt="Logo"/>
+            </table>
+            <div class="text-end page_number text-center">
+
+                Page:
+                <span class="page"/>
+                of
+                <span class="topage"/>
+
+            </div>
+
+        </template>
+    </data>
+</odoo>

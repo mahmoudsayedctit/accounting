@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Date Type Filter Template -->
+    <t t-name="account_reports.AccountReportFilterDateType">
+        <Dropdown togglerClass="'btn btn-secondary'">
+            <t t-set-slot="toggler">
+                <i class="fa fa-filter me-1"/>
+                <t t-if="controller.options.date_filter_type === 'create_date'">
+                    <span>Create Date</span>
+                </t>
+                <t t-else="">
+                    <span>Invoice Date</span>
+                </t>
+            </t>
+
+            <DropdownItem
+                    class="{ 'selected': (controller.options.date_filter_type === 'invoice_date') }"
+                    onSelected="() => this.updateFilter('date_filter_type', 'invoice_date')"
+            >
+                Invoice Date
+            </DropdownItem>
+
+            <DropdownItem
+                    class="{ 'selected': (controller.options.date_filter_type === 'create_date') }"
+                    onSelected="() => this.updateFilter('date_filter_type', 'create_date')"
+            >
+                Create Date
+            </DropdownItem>
+        </Dropdown>
+    </t>
+
+    <!-- Extend the main filters template -->
+    <t t-name="account_reports.AccountReportFiltersCustomizable"
+       t-inherit="account_reports.AccountReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <div id="filter_date_type" class="filter_date_type">
+                <t t-call="account_reports.AccountReportFilterDateType"/>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

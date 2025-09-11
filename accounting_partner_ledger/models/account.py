@@ -68,9 +68,7 @@ class AccountReport(models.Model):
         else:
             field_name = 'date'
 
-
         scope_domain = [(field_name, '<=', date_to)]
-
         if date_from:
             if allow_include_initial_balance:
                 scope_domain += [
@@ -80,6 +78,4 @@ class AccountReport(models.Model):
                 ]
             else:
                 scope_domain += [(field_name, '>=', date_from)]
-
-        print('scope_domain', scope_domain)
         return scope_domain

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="company_inherit_acc_reports_header_footer" model="ir.ui.view">
+            <field name="name">header.data</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="Accounts Reports Header &amp; Footer"
+                          groups="dynamic_template_design.template_design_manager_group">
+                        <group>
+                            <group string="Header Image">
+                                <field name="acc_image_header" widget="image"/>
+                                <field name="acc_image_header_width" placeholder="100 In %"/>
+                                <field name="acc_image_header_height"
+                                       placeholder="200 In PX"/>
+                            </group>
+                            <group string="Footer Image">
+                                <field name="acc_image_footer" widget="image"/>
+                                <field name="acc_image_footer_width" placeholder="100 In %"/>
+                                <field name="acc_image_footer_height"
+                                       placeholder="200 In PX"/>
+                            </group>
+                        </group>
+                        <!--
+                                                <field name="header_data" invisible="header_style != 'design'">
+                                                    <tree editable="bottom">
+                                                        <field name="sequence"/>
+                                                        <field name="sequence" widget="handle"/>
+                                                        <field name="type"/>
+                                                        <field name="left_label" required="1"/>
+                                                        <field name="field_id" readonly="type=='fixed'"
+                                                               domain="[('model_id.model', '=', 'res.company')]"/>
+                                                        <field name="key" readonly="type=='fixed'" required="relation"/>
+                                                        <field name="relation"/>
+                                                        <field name="right_label" required="1"/>
+                                                        <field name="font_size"/>
+                                                        <field name="font_bold"/>
+                                                    </tree>
+                                                </field>
+                        -->
+
+                    </page>
+                    <!--
+                                        <page string="Footer Design" groups="dynamic_template_design.template_design_manager_group">
+
+                                            <group>
+                                                <field name="footer_style"/>
+                                            </group>
+                                            <group invisible="footer_style != 'image'" required="footer_style == 'image'">
+                                                <field name="acc_image_footer" widget="image" required="footer_style == 'image'"/>
+                                                <field name="acc_image_footer_width" required="footer_style == 'image'" placeholder="100 In %"/>
+                                                <field name="acc_image_footer_height" required="footer_style == 'image'"
+                                                       placeholder="200 In PX"/>
+                                            </group>
+
+
+                                            <field name="footer_data" invisible="footer_style != 'design'">
+                                                <tree editable="bottom">
+                                                    <field name="sequence"/>
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="type"/>
+                                                    <field name="label" placeholder="Label" required="type=='label'"/>
+
+                                                    <field name="field_id" domain="[('model_id.model', '=', 'res.company')]"/>
+                                                    <field name="key"/>
+                                                    <field name="relation"/>
+
+
+                                                </tree>
+                                            </field>
+
+                                        </page>
+                    -->
+                </notebook>
+            </field>
+
+
+        </record>
+
+    </data>
+</odoo>

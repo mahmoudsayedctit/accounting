@@ -9,19 +9,19 @@
             <div dir="ltr"
                  style="font-size:18px;width:100%; border: 1px solid black; border-radius: 8px;margin:5px;"
                  class="row">
-                <div style="width:50%;margin:5px 0px 5px 0px" class="text-left">
+                <div style="width:50%;margin:5px 0px 5px 0px" class="text-left" dir="ltr">
                     <div class="row" style=";margin-left:5px">
-                        <span style="font-size:20px;font-weight:600;color: #0000;">
 
-                            <!--<span class="row" style="font-size:25px;font-weight:600;color:red;">
-                                <div class="col-10" t-out="', '.join(company_names)"/>
-                            </span>-->
-                            <span style="font-size:25px;font-weight:900;color:red;">
-                                Biladi
-                            </span>
-                            Almutamayyizah Commercial Co.
-
+                        <span class="row" style="font-size:25px;font-weight:600;color:red;">
+                            <t t-set="company_en" t-value="env.company.with_context(lang='en_US')"/>
+                            <div class="col-10" t-out="company_en.name or env.company.name"/>
                         </span>
+                        <!--      <span style="font-size:25px;font-weight:900;color:red;">
+                                  Biladi
+                              </span>
+                              Almutamayyizah Commercial Co.
+  -->
+
                     </div>
                     <div class="row" style=";margin-left:30px">
                         <t t-if="env.company.street">
@@ -47,12 +47,12 @@
                         <t t-if="env.company.mobile">
                             <span class="o_text_muted">
                                 Mob:
-                                <span>
-                                    0507154915
-                                </span>
                                 <!--
-                                                                <t t-out="env.company.mobile"/>
+                                                                <span>
+                                                                    0507154915
+                                                                </span>
                                 -->
+                                <t t-out="env.company.mobile"/>
                             </span>
                         </t>
                     </div>
@@ -76,12 +76,8 @@
                 <div style="width:50%;margin:5px 0px 5px 0px" dir="rtl"
                      class="text-right">
                     <div class="row" style=";margin-right:5px">
-                        <span style="font-size:18px;font-weight:600;color: #0000;">
-                            شركة
-                            <span style="font-size:25px;font-weight:600;color:red;">
-                                بلادي
-                            </span>
-                            المتميزة التجارية
+                        <span class="row" style="font-size:25px;font-weight:600;color:red;">
+                            <div class="col-10" t-out="env.company.ar_name"/>
                         </span>
                     </div>
                     <div class="row" style=";margin-right:30px">
@@ -108,10 +104,12 @@
                         <t t-if="ar_company.mobile">
                             <span class="o_text_muted">
                                 جوال :
-                                <!--                                <t t-out="ar_company.mobile"/>-->
-                                <span>
-                                    0507154915
-                                </span>
+                                <t t-out="ar_company.mobile"/>
+                                <!--
+                                                                <span>
+                                                                    0507154915
+                                                                </span>
+                                -->
 
                             </span>
                         </t>
@@ -143,11 +141,15 @@
                      class="row">
 
                     <div style="width:60%;margin:5px 0px 5px 25px" class="text-left">
+<!--
                         <span style="color: white;">NCB بنك الاهلي</span>
+-->
                     </div>
 
                     <div style="width:40%;margin:5px 0px 0px 30px " class="text-right">
+<!--
                         <span style="color: white;">مصرف الراجحي AL Rajhi Bank</span>
+-->
                     </div>
 
                 </div>
@@ -155,20 +157,24 @@
                      class="row">
 
                     <div style="width:70%;margin:0px 0px 5px 15px" class="text-left">
-                        <span>12555039000109</span>
+                        <!--<span>12555039000109</span>-->
                     </div>
 
                     <div style="width:30%;margin:0px 0px 0px 30px " class="text-right">
+<!--
                         <span>391608010085501</span>
+-->
                     </div>
 
                 </div>
-                <div style="font-size:10px;width:100%; color:red;text-align:center" class="text-center">
+<!--
+                <div style="font-size:15px;width:100%; color:red;text-align:center" class="text-center">
                     <span>سياسة الاسترجاع والاستبدال:يمكن ارجاع المشتريات خلال 2 أيام واستبدال المشتريات خلال 5 أيام
                         من
                         تاريخ الشراء بشرط ان تكون في حالتها الاصليه ومنتجات العناية الشخصية لا تسترجع
                     </span>
                 </div>
+-->
                 <table style="width:100%;">
                     <tr>
                         <td>

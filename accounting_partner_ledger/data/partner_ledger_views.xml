@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- إضافة العمود الجديد Create Date إلى تقرير Partner Ledger -->
+        <record id="partner_ledger_report_create_date" model="account.report.column">
+            <field name="report_id" ref="account_reports.partner_ledger_report"/>
+            <field name="name">Create Date</field>
+            <field name="expression_label">create_date</field>
+            <field name="figure_type">date</field>
+            <field name="sequence">3</field>
+        </record>
+    </data>
+</odoo>

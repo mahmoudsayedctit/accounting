@@ -57,7 +57,7 @@
                             icon="fa-pencil-square-o"
                             name="action_standard_partner_ledger"
                             title="Standard Partner Ledger"
-                            >
+                    >
                         <div class="o_stat_info">
                             <span class="o_stat_text">Standard Partner Ledger</span>
                         </div>
@@ -65,11 +65,7 @@
                         context="{'default_partner_id': id}"-->
                     </button>
                 </div>
-
-
             </field>
         </record>
-
-
     </data>
 </odoo>

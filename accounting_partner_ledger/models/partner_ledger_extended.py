@@ -1,6 +1,7 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 from odoo.tools.misc import get_lang
+from collections import defaultdict
 
 
 class PartnerLedgerExtendedHandler(models.AbstractModel):
@@ -35,7 +36,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         """الحصول على حقل التاريخ المناسب بناءً على نوع التصفية"""
         date_filter_type = options.get('date_filter_type', 'invoice_date')
         if date_filter_type == 'create_date':
-            return 'account_move_line.create_date'
+            return 'account_move_line.filter_create_date'
         else:
             return 'COALESCE(account_move_line.invoice_date, account_move_line.date)'
 
@@ -58,6 +59,8 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
 
         return date_condition, date_params
 
+
+
     def _get_query_sums(self, options):
         """تعديل الاستعلام ليدعم كلا نوعي التصفية"""
         params = []
@@ -72,19 +75,9 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         ct_query = report._get_query_currency_table(options)
         for column_group_key, column_group_options in report._split_options_per_column_group(options).items():
             tables, where_clause, where_params = report._query_get(column_group_options, 'normal')
-
-            # إزالة شرط التاريخ الافتراضي من where_clause لأننا سنستخدم شرطنا الخاص
-            where_clause = where_clause.replace("AND account_move_line.date >= %s", "")
-            where_clause = where_clause.replace("AND account_move_line.date <= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) >= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) <= %s", "")
-
             params.append(column_group_key)
             params += where_params
             params += date_params  # إضافة معاملات التاريخ
-
             queries.append(f"""
                 SELECT
                     account_move_line.partner_id                                                          AS groupby,
@@ -97,7 +90,6 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                 WHERE {where_clause} {date_condition}
                 GROUP BY account_move_line.partner_id
             """)
-
         return ' UNION ALL '.join(queries), params
 
     def _get_initial_balance_values(self, partner_ids, options):
@@ -115,15 +107,6 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
             new_options = self._get_options_initial_balance(column_group_options)
             tables, where_clause, where_params = report._query_get(new_options, 'normal',
                                                                    domain=[('partner_id', 'in', partner_ids)])
-
-            # إزالة شرط التاريخ الافتراضي
-            where_clause = where_clause.replace("AND account_move_line.date >= %s", "")
-            where_clause = where_clause.replace("AND account_move_line.date <= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) >= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) <= %s", "")
-
             params.append(column_group_key)
             params += where_params
             params += date_params  # إضافة معاملات التاريخ
@@ -165,15 +148,6 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
 
         for column_group_key, column_group_options in report._split_options_per_column_group(options).items():
             tables, where_clause, where_params = report._query_get(column_group_options, 'normal')
-
-            # إزالة شرط التاريخ الافتراضي
-            where_clause = where_clause.replace("AND account_move_line.date >= %s", "")
-            where_clause = where_clause.replace("AND account_move_line.date <= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) >= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) <= %s", "")
-
             params += [
                 column_group_key,
                 column_group_options['date']['date_to'],
@@ -242,15 +216,6 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         for column_group_key, group_options in report._split_options_per_column_group(options).items():
             tables, where_clause, where_params = report._query_get(group_options, 'strict_range')
 
-            # إزالة شرط التاريخ الافتراضي
-            where_clause = where_clause.replace("AND account_move_line.date >= %s", "")
-            where_clause = where_clause.replace("AND account_move_line.date <= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) >= %s", "")
-            where_clause = where_clause.replace(
-                "AND COALESCE(account_move_line.invoice_date, account_move_line.date) <= %s", "")
-
-            # إضافة معاملات التاريخ
             all_params += [
                 column_group_key,
                 *where_params,
@@ -273,7 +238,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     account_move_line.matching_number,
                     account_move_line.move_id,
                     COALESCE(account_move_line.invoice_date, account_move_line.date) AS invoice_date,
-                    account_move_line.create_date AS create_date,
+                    account_move_line.filter_create_date AS create_date,
                     ROUND(account_move_line.debit * currency_table.rate, currency_table.precision) AS debit,
                     ROUND(account_move_line.credit * currency_table.rate, currency_table.precision) AS credit,
                     ROUND(account_move_line.balance * currency_table.rate, currency_table.precision) AS balance,
@@ -322,7 +287,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     account_move_line.matching_number,
                     account_move_line.move_id,
                     COALESCE(account_move_line.invoice_date, account_move_line.date) AS invoice_date,
-                    account_move_line.create_date AS create_date,
+                    account_move_line.filter_create_date AS create_date,
                     CASE WHEN aml_with_partner.balance > 0 THEN 0 ELSE ROUND(
                         partial.amount * currency_table.rate, currency_table.precision
                     ) END AS debit,

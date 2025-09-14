@@ -35,8 +35,8 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
     def _get_date_field(self, options):
         """الحصول على حقل التاريخ المناسب بناءً على نوع التصفية"""
         date_filter_type = options.get('date_filter_type', 'invoice_date')
-        if date_filter_type == 'create_date':
-            return 'account_move_line.filter_create_date'
+        if date_filter_type == 'invoice_create_date':
+            return 'account_move.invoice_create_date'
         else:
             return 'COALESCE(account_move_line.invoice_date, account_move_line.date)'
 
@@ -59,8 +59,6 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
 
         return date_condition, date_params
 
-
-
     def _get_query_sums(self, options):
         """تعديل الاستعلام ليدعم كلا نوعي التصفية"""
         params = []
@@ -70,6 +68,11 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         # تحديد حقل التاريخ المناسب
         date_field = self._get_date_field(options)
         date_condition, date_params = self._get_date_condition(options, date_field)
+
+        # إضافة JOIN لجدول account_move إذا كنا نستخدم invoice_create_date
+        move_join = ""
+        if 'invoice_create_date' in date_field:
+            move_join = "JOIN account_move ON account_move.id = account_move_line.move_id"
 
         # Create the currency table.
         ct_query = report._get_query_currency_table(options)
@@ -86,6 +89,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     SUM(ROUND(account_move_line.credit * currency_table.rate, currency_table.precision))  AS credit,
                     SUM(ROUND(account_move_line.balance * currency_table.rate, currency_table.precision)) AS balance
                 FROM {tables}
+                {move_join}
                 LEFT JOIN {ct_query} ON currency_table.company_id = account_move_line.company_id
                 WHERE {where_clause} {date_condition}
                 GROUP BY account_move_line.partner_id
@@ -101,6 +105,11 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         # تحديد حقل التاريخ المناسب
         date_field = self._get_date_field(options)
         date_condition, date_params = self._get_date_condition(options, date_field)
+
+        # إضافة JOIN لجدول account_move إذا كنا نستخدم invoice_create_date
+        move_join = ""
+        if 'invoice_create_date' in date_field:
+            move_join = "JOIN account_move ON account_move.id = account_move_line.move_id"
 
         for column_group_key, column_group_options in report._split_options_per_column_group(options).items():
             # Get sums for the initial balance.
@@ -119,6 +128,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     SUM(ROUND(account_move_line.credit * currency_table.rate, currency_table.precision))  AS credit,
                     SUM(ROUND(account_move_line.balance * currency_table.rate, currency_table.precision)) AS balance
                 FROM {tables}
+                {move_join}
                 LEFT JOIN {ct_query} ON currency_table.company_id = account_move_line.company_id
                 WHERE {where_clause} {date_condition}
                 GROUP BY account_move_line.partner_id
@@ -146,6 +156,11 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         date_field = self._get_date_field(options)
         date_condition, date_params = self._get_date_condition(options, date_field)
 
+        # إضافة JOIN لجدول account_move إذا كنا نستخدم invoice_create_date
+        move_join = ""
+        if 'invoice_create_date' in date_field:
+            move_join = "JOIN account_move ON account_move.id = account_move_line.move_id"
+
         for column_group_key, column_group_options in report._split_options_per_column_group(options).items():
             tables, where_clause, where_params = report._query_get(column_group_options, 'normal')
             params += [
@@ -166,6 +181,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     COALESCE(SUM(- sign(aml_with_partner.balance) * ROUND(
                             partial.amount * currency_table.rate, currency_table.precision)), 0)                          AS balance
                 FROM {tables}
+                {move_join}
                 JOIN account_partial_reconcile partial
                     ON account_move_line.id = partial.debit_move_id OR account_move_line.id = partial.credit_move_id
                 JOIN account_move_line aml_with_partner ON
@@ -213,6 +229,11 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
         date_field = self._get_date_field(options)
         date_condition, date_params = self._get_date_condition(options, date_field)
 
+        # إضافة JOIN إضافي لجدول account_move إذا كنا نستخدم invoice_create_date
+        additional_join = ""
+        if 'invoice_create_date' in date_field:
+            additional_join = "JOIN account_move am ON am.id = account_move_line.move_id"
+
         for column_group_key, group_options in report._split_options_per_column_group(options).items():
             tables, where_clause, where_params = report._query_get(group_options, 'strict_range')
 
@@ -238,7 +259,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     account_move_line.matching_number,
                     account_move_line.move_id,
                     COALESCE(account_move_line.invoice_date, account_move_line.date) AS invoice_date,
-                    account_move_line.filter_create_date AS create_date,
+                    account_move.invoice_create_date AS invoice_create_date,
                     ROUND(account_move_line.debit * currency_table.rate, currency_table.precision) AS debit,
                     ROUND(account_move_line.credit * currency_table.rate, currency_table.precision) AS credit,
                     ROUND(account_move_line.balance * currency_table.rate, currency_table.precision) AS balance,
@@ -252,6 +273,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     'directly_linked_aml' AS key
                 FROM {tables}
                 JOIN account_move ON account_move.id = account_move_line.move_id
+                {additional_join}
                 LEFT JOIN {ct_query} ON currency_table.company_id = account_move_line.company_id
                 LEFT JOIN res_company company ON company.id = account_move_line.company_id
                 LEFT JOIN res_partner partner ON partner.id = account_move_line.partner_id
@@ -287,7 +309,7 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                     account_move_line.matching_number,
                     account_move_line.move_id,
                     COALESCE(account_move_line.invoice_date, account_move_line.date) AS invoice_date,
-                    account_move_line.filter_create_date AS create_date,
+                    account_move.invoice_create_date AS invoice_create_date,
                     CASE WHEN aml_with_partner.balance > 0 THEN 0 ELSE ROUND(
                         partial.amount * currency_table.rate, currency_table.precision
                     ) END AS debit,
@@ -348,4 +370,3 @@ class PartnerLedgerExtendedHandler(models.AbstractModel):
                 rslt[aml_result['partner_id']].append(aml_result)
 
         return rslt
-

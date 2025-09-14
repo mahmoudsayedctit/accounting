@@ -59,7 +59,7 @@ class AccountInsurance(models.Model):
     def _compute_invoices_count(self):
         for rec in self:
             if rec.delivery_location_id:
-              rec.invoices_count = rec.move_id.search_count([('delivery_location_id', '=', self.delivery_location_id.id)])
+              rec.invoices_count = rec.move_id.search_count([('id', '=', self.move_id.id)])
             else:
                 rec.invoices_count = 0
 
@@ -81,14 +81,34 @@ class AccountInsurance(models.Model):
         for rec in self:
             rec.insurance_stage = 'draft'
 
+    @api.onchange('move_id')
+    def _onchange_invoice_data(self):
+        for rec in self:
+            if rec.move_id:
+                rec.partner_id = rec.move_id.partner_id
+                rec.delivery_location_id = rec.move_id.delivery_location_id
+
+    @api.onchange('partner_id', 'delivery_location_id')
+    def _onchange_invoice_data(self):
+        for rec in self:
+            rec.move_id = False
+            if rec.partner_id and rec.delivery_location_id:
+                move = self.env['account.move'].search([
+                    ('partner_id', '=', rec.partner_id.id),
+                    ('delivery_location_id', '=', rec.delivery_location_id.id),
+                    ('move_type', '=', 'out_invoice'),
+                    ('state', 'in', ['posted', 'draft']),
+                ], order='invoice_date desc, id desc', limit=1)
+                rec.move_id = move.id
+
     def action_open_invoices(self):
-        invoices_id = self.env['account.move'].search([('delivery_location_id', '=', self.delivery_location_id.id)])
+        invoices_id = self.env['account.move'].search([('id', '=', self.move_id.id)])
         print('insurance from smart >>', invoices_id)
         if invoices_id:
             return {
                 'type': 'ir.actions.act_window',
                 'name': 'Invoices',
-                'domain': [('delivery_location_id', '=', self.delivery_location_id.id)],
+                'domain': [('id', '=', self.move_id.id)],
                 'res_model': 'account.move',
                 'view_mode': 'tree,form',
                 'target': 'current',

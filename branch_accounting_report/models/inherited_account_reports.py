@@ -39,11 +39,17 @@ class AccountReport(models.AbstractModel):
 
         return domain
 
-    
     def _get_options_domain(self, options, date_scope):
-        domain = super(AccountReport, self)._get_options_domain(options, date_scope)
+        self.ensure_one()
+        try:
+            domain = super()._get_options_domain(options, date_scope)
+        except TypeError:
+            domain = super()._get_options_domain(options, date_scope)
 
         domain += self._get_options_branch_domain(options)
-
         return domain
+
+
+
+
 

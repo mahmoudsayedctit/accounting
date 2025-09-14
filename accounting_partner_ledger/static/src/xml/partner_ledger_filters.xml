@@ -6,8 +6,8 @@
         <Dropdown togglerClass="'btn btn-secondary'">
             <t t-set-slot="toggler">
                 <i class="fa fa-filter me-1"/>
-                <t t-if="controller.options.date_filter_type === 'create_date'">
-                    <span>Create Date</span>
+                <t t-if="controller.options.date_filter_type === 'invoice_create_date'">
+                    <span>Proforma Invoice Date</span>
                 </t>
                 <t t-else="">
                     <span>Invoice Date</span>
@@ -22,10 +22,10 @@
             </DropdownItem>
 
             <DropdownItem
-                    class="{ 'selected': (controller.options.date_filter_type === 'create_date') }"
-                    onSelected="() => this.updateFilter('date_filter_type', 'create_date')"
+                    class="{ 'selected': (controller.options.date_filter_type === 'invoice_create_date') }"
+                    onSelected="() => this.updateFilter('date_filter_type', 'invoice_create_date')"
             >
-                Create Date
+                Proforma Invoice Date
             </DropdownItem>
         </Dropdown>
     </t>

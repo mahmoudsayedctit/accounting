@@ -50,7 +50,11 @@ class AccountInsurance(models.Model):
     )
     start_date = fields.Date(string="Start Date", tracking=True)
     inv_expiry_date = fields.Date(string="Expiry Date", tracking=True)
-    move_id = fields.Many2one('account.move', string='Related Invoice')
+    move_id = fields.Many2one(
+        'account.move',
+        domain="[('move_type','=','out_invoice')]",
+        string='Related Invoice'
+    )
 
     address = fields.Char(string="Address", tracking=True)
     inv_date = fields.Date(string="Invoice Date", tracking=True)
@@ -82,14 +86,14 @@ class AccountInsurance(models.Model):
             rec.insurance_stage = 'draft'
 
     @api.onchange('move_id')
-    def _onchange_invoice_data(self):
+    def _onchange_move_id_fill_from_invoice(self):
         for rec in self:
             if rec.move_id:
                 rec.partner_id = rec.move_id.partner_id
                 rec.delivery_location_id = rec.move_id.delivery_location_id
 
     @api.onchange('partner_id', 'delivery_location_id')
-    def _onchange_invoice_data(self):
+    def _onchange_partner_or_location_pick_latest_invoice(self):
         for rec in self:
             rec.move_id = False
             if rec.partner_id and rec.delivery_location_id:

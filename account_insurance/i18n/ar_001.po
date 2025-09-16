@@ -397,7 +397,7 @@ msgstr "التقييمات"
 #. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__move_id
 msgid "Related Invoice"
-msgstr ""
+msgstr "الفاتورة المرتبطة"
 
 #. module: account_insurance
 #: model:ir.model.fields,field_description:account_insurance.field_account_insurance__activity_user_id

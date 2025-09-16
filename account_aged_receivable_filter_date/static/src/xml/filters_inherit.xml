@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="account_reports.ARDateBasisToggle">
+        <Dropdown togglerClass="'btn btn-secondary'">
+            <t t-set-slot="toggler">
+                <i class="fa fa-filter me-1"/>
+                <t t-if="controller.options.ar_date_filter_type === 'invoice_date'">
+                    <span>Invoice Date</span>
+                </t>
+                <t t-else="">
+                    <span>Due Date</span>
+                </t>
+            </t>
+
+            <DropdownItem
+                class="{ 'selected': (controller.options.ar_date_filter_type === 'due_date') }"
+                onSelected="() => this.updateFilter('ar_date_filter_type', 'due_date')">
+                Due Date
+            </DropdownItem>
+
+            <DropdownItem
+                class="{ 'selected': (controller.options.ar_date_filter_type === 'invoice_date') }"
+                onSelected="() => this.updateFilter('ar_date_filter_type', 'invoice_date')">
+                Invoice Date
+            </DropdownItem>
+        </Dropdown>
+    </t>
+
+    <t t-name="account_reports.AccountReportFiltersCustomizable"
+       t-inherit="account_reports.AccountReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-if="controller.options.has_ar_date_basis">
+                <div id="ar_date_basis" class="ar_date_basis">
+                    <t t-call="account_reports.ARDateBasisToggle"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

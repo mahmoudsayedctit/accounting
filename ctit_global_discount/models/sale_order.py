@@ -7,16 +7,16 @@ class SaleOrder(models.Model):
 
     global_discount_percent = fields.Float(
         string='Global Discount (%)',
-        required=False, digits=(16, 4))
+        required=False, digits=(16, 4), help='Powered By Ctit')
 
     global_discount_amount = fields.Float(
         string='Global Discount Amount',
-        required=False, digits=(16, 4))
+        required=False, digits=(16, 4), help='Powered By Ctit')
     global_discount_type = fields.Selection(
         string='Global Discount Type',
         selection=[('percent', 'Percent'),
                    ('amount', 'Amount'), ],
-        required=False, default='amount')
+        required=False, default='amount', help='Powered By Ctit')
 
     def _prepare_invoice(self):
         res = super(SaleOrder, self)._prepare_invoice()

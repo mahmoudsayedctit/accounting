@@ -7,16 +7,16 @@ class AccountMove(models.Model):
 
     global_discount_percent = fields.Float(
         string='Global Discount (%)',
-        required=False, digits=(16, 4))
+        required=False, digits=(16, 4), help='Powered By Ctit')
 
     global_discount_amount = fields.Float(
         string='Global Discount Amount',
-        required=False, digits=(16, 4))
+        required=False, digits=(16, 4), help='Powered By Ctit')
     global_discount_type = fields.Selection(
         string='Global Discount Type',
         selection=[('percent', 'Percent'),
                    ('amount', 'Amount'), ],
-        required=False, default='amount')
+        required=False, default='amount', help='Powered By Ctit')
 
     @api.model
     def create(self, values):
@@ -94,7 +94,7 @@ class AccountMove(models.Model):
                 print('lllllkkkkkkkkkkkkkkkkkkk')
                 discount_line = discount_line[0]
                 discount_line._compute_tax_ids()
-                print('mmmmm',discount_line)
+                print('mmmmm', discount_line)
                 discount_line.with_context(check_move_validity=False).write(
                     {'price_unit': -global_discount_amount, 'quantity': 1})
                 print('ffffffffffffff')
@@ -165,7 +165,6 @@ class AccountMoveLine(models.Model):
 
         return lines
 
-
     def write(self, vals):
         if 'product_id' in vals:
             current_product = self.env['product.product'].sudo().browse(vals['product_id'])
@@ -174,4 +173,4 @@ class AccountMoveLine(models.Model):
         if current_product == self.env.ref('ctit_global_discount.ctit_global_discount_product'):
             if vals.get('quantity') and vals.get('quantity') < 0:
                 vals['quantity'] = abs(vals.get('quantity'))
-        res = super(AccountMoveLine,self).write(vals)
+        res = super(AccountMoveLine, self).write(vals)

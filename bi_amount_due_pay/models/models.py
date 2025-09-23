@@ -53,19 +53,37 @@ class Amountdue(models.Model):
 
             partner.payment_amount_due_amt = amount_due + opening_balance_amount
 
-            for aml in partner.supplier_invoice_ids:
-                date_maturity = aml.invoice_date_due or aml.date
-                supplier_amount_due += aml.result
-                if date_maturity:
-                    if date_maturity <= current_date:
-                        supplier_amount_overdue += aml.result
-            partner.payment_amount_due_amt_supplier = supplier_amount_due + opening_balance_amount
+            # for aml in partner.supplier_invoice_ids:
+            #     date_maturity = aml.invoice_date_due or aml.date
+            #     supplier_amount_due += aml.result
+            #     if date_maturity:
+            #         if date_maturity <= current_date:
+            #             supplier_amount_overdue += aml.result
+            # partner.payment_amount_due_amt_supplier = supplier_amount_due + opening_balance_amount
+
+
+    def _compute_amount_due_amt_supplier(self):
+        """Compute the partner’s final balance (Debit − Credit) from all posted
+            receivable/payable move lines (includes invoices, payments, and opening entries)
+            and set it on `payment_amount_due_amt_supplier`."""
+        for partner in self:
+            move_lines = self.env['account.move.line'].search([
+                ('partner_id', '=', partner.id),
+                ('parent_state', '=', 'posted'),
+                ('account_id.account_type', 'in', ['asset_receivable','liability_payable']),
+           ])
+
+            total_debit = sum(move_lines.mapped('debit'))
+            total_credit = sum(move_lines.mapped('credit'))
+            final_balance = total_debit - total_credit
+            print("customer", partner.name,">","total_debit = ",total_debit,">", "total_credit = ",total_credit)
+            partner.payment_amount_due_amt_supplier = final_balance
 
 
     supplier_invoice_ids = fields.One2many('account.move', 'partner_id', 'Supplier move lines', domain=[('move_type', 'in', ['in_invoice','in_refund','entry']),('state', 'in', ['posted'])])
     balance_invoice_ids = fields.One2many('account.move', 'partner_id', 'Customer move lines', domain=[('move_type', 'in', ['out_invoice','out_refund','entry']),('state', 'in', ['posted'])])
     payment_amount_due_amt = fields.Float(string ='Amount Due',compute ='_compute_amount_due')
-    payment_amount_due_amt_supplier = fields.Float(compute='_compute_amount_due', string="Amount To Pay")
+    payment_amount_due_amt_supplier = fields.Float(compute='_compute_amount_due_amt_supplier', string="Amount To Pay")
 
 
     def action_view_amount_due(self):

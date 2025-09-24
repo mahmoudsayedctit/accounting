@@ -3,6 +3,7 @@ from odoo import models, fields, api, _
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
+    lang = fields.Selection(readonly=True)
 
     @api.model
     def default_get(self, fields_list):

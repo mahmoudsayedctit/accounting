@@ -45,6 +45,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
             'ar_date_filter_type',
             options.get('ar_date_filter_type', 'due_date')
         )
+        print("Initialized AR options with filter_type=%s", options["ar_date_filter_type"])
 
     # -------- Tiny helpers ----------
     def _get_aging_base_date_expr(self, options):

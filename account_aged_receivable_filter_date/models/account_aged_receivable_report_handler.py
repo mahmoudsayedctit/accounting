@@ -1,6 +1,8 @@
 from odoo import models, _
 
-
+# =========================
+# Receivable thin wrappers
+# =========================
 class AgedReceivableCustomHandler(models.AbstractModel):
     _name = 'account.aged.receivable.report.handler'
     _inherit = 'account.aged.partner.balance.report.handler'

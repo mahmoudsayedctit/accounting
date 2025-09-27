@@ -150,6 +150,12 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
         base_date_expr = self._get_aging_base_date_expr(options)
         tail_query, tail_params = report._get_engine_query_tail(offset, limit)
 
+        # ====== Branches of branches (selective) ======
+        has_branch_field = 'branch_id' in self.env['account.move.line']._fields
+
+        select_branch = "ARRAY_AGG(DISTINCT branch.name) AS branch_name," if has_branch_field else "ARRAY[]::varchar[] AS branch_name,"
+        join_branch = "LEFT JOIN res_branch AS branch ON branch.id = account_move_line.branch_id" if has_branch_field else ""
+
         query = f"""
             WITH period_table(date_start, date_stop, period_index) AS ({period_table})
             SELECT
@@ -168,6 +174,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
 
                 ARRAY_AGG(DISTINCT account_move_line.expected_pay_date) AS expected_date,
                 ARRAY_AGG(DISTINCT account.code) AS account_name,
+                {select_branch}
                 ARRAY_AGG(DISTINCT COALESCE(account_move_line.date_maturity, account_move_line.date)) AS due_date,
 
                 ARRAY_AGG(DISTINCT account_move_line.currency_id) AS currency_id,
@@ -180,6 +187,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
             JOIN account_journal journal ON journal.id = account_move_line.journal_id
             JOIN account_account account ON account.id = account_move_line.account_id
             JOIN account_move move ON move.id = account_move_line.move_id
+            {join_branch}
             JOIN {currency_table} ON currency_table.company_id = account_move_line.company_id
 
             LEFT JOIN LATERAL (
@@ -250,6 +258,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
                 r0 = chunk[0]
                 currency = self.env['res.currency'].browse(r0['currency_id'][0]) if len(r0['currency_id']) == 1 else None
                 expected = (len(r0['expected_date']) == 1 and r0['expected_date'][0]) or (len(r0['due_date']) == 1 and r0['due_date'][0])
+                branch_arr = r0.get('branch_name') or []
                 result.update({
                     'invoice_date': r0['invoice_date'][0] if len(r0['invoice_date']) == 1 else None,
                     'due_date': r0['due_date'][0] if len(r0['due_date']) == 1 else None,
@@ -257,6 +266,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
                     'currency_id': r0['currency_id'][0] if len(r0['currency_id']) == 1 else None,
                     'currency': currency.display_name if currency else None,
                     'account_name': r0['account_name'][0] if len(r0['account_name']) == 1 else None,
+                    'branch_name': (branch_arr[0] if len(branch_arr) == 1 else None),
                     'expected_date': expected or None,
                     'total': None,
                     'has_sublines': r0['aml_count'] > 0,
@@ -270,6 +280,7 @@ class AgedPartnerBalanceCustomHandler(models.AbstractModel):
                     'currency_id': None,
                     'currency': None,
                     'account_name': None,
+                    'branch_name': None,
                     'expected_date': None,
                     'total': sum(result[f'period{i}'] for i in range(len(periods))),
                     'has_sublines': False,

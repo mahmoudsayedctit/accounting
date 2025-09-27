@@ -2,7 +2,7 @@ from odoo import models, _
 
 
 # =========================
-# Payable / Receivable thin wrappers
+# Payable thin wrappers
 # =========================
 class AgedPayableCustomHandler(models.AbstractModel):
     _name = 'account.aged.payable.report.handler'

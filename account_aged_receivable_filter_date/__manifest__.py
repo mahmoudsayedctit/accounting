@@ -29,12 +29,12 @@ Developed by CTIT (M7HAM6D).
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'account', 'account_reports'],
+    'depends': ['base', 'account', 'account_reports','branch_accounting_report'],
 
     # always loaded
     'data': [
         # 'security/ir.model.access.csv',
-        'views/templates.xml',
+        # 'views/templates.xml',
     ],
     'assets': {
         'web.assets_backend': [

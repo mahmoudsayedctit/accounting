@@ -7,7 +7,7 @@ class AccountInsurance(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Account Insurance'
 
-    name = fields.Char(string="Name" , readonly=True)
+    name = fields.Char(string="Name")
     partner_id = fields.Many2one(
         comodel_name='res.partner',
         string='Customer',
